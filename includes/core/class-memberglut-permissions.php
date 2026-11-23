@@ -74,6 +74,7 @@ class MemberGlut_Permissions {
 			'memberglut-payments'     => 'memberglut_view_payments',
 			'memberglut-coupons'      => 'memberglut_manage_payments',
 			'memberglut-emails'       => 'memberglut_manage_emails',
+			'memberglut-mail-log'     => 'memberglut_manage_emails',
 			'memberglut-forms'        => 'memberglut_manage_settings',
 			'memberglut-tools'        => 'memberglut_manage_settings',
 			'memberglut-settings'     => 'memberglut_manage_settings',

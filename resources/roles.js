@@ -1,20 +1,20 @@
-import { bc as faCheck, bM as faMinus, b1 as faBan, ag as __, dl as jsxRuntimeExports, P as Page, b as App, dB as reactExports, a6 as Skeleton, O as PageHeader, d as Button, u as FontAwesomeIcon, bv as faFileImport, bu as faFileExport, bV as faPlus, bJ as faLock, bo as faEllipsis, bk as faCopy, cl as faUserShield, cb as faTrashCan, bx as faFloppyDisk, bg as faCircleInfo, bK as faMagnifyingGlass, cr as faXmark } from "./chunks/client-CTTyQOnd.js";
+import { bc as faCheck, bN as faMinus, b1 as faBan, ag as __, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, a6 as Skeleton, O as PageHeader, d as Button, u as FontAwesomeIcon, bw as faFileImport, bv as faFileExport, bW as faPlus, bK as faLock, bo as faEllipsis, bk as faCopy, cn as faUserShield, cd as faTrashCan, by as faFloppyDisk, bg as faCircleInfo, bL as faMagnifyingGlass, ct as faXmark } from "./chunks/client-CXQCJcAM.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { am as getRoles, a3 as getCapabilities, al as getRoleOptions, T as Tooltip, E as Empty, W as exportRoles, aT as saveRoleOptions, aE as makeDefaultRole, aS as saveRole, y as deleteCapability, m as addCapability, S as Select, u as cloneRole, x as createRole, aJ as previewRoleImport, I as deleteRole, aw as importRoles } from "./chunks/api-BoF1RtIE.js";
-import { U as Upload } from "./chunks/index-B04HEf0N.js";
-import { T as Tag } from "./chunks/index-42CDOxMR.js";
-import { S as Switch } from "./chunks/index-DNVHX8xZ.js";
-import { D as Dropdown, F as ForwardTable } from "./chunks/Table-DscmDL3I.js";
-import { T as TypedInputNumber } from "./chunks/index-C6h9-TWP.js";
-import { S as Segmented } from "./chunks/index-BoUobS93.js";
-import { I as Input } from "./chunks/index-D-VkJOw2.js";
-import { F as Form } from "./chunks/index-Cb3PZqfZ.js";
-import { M as Modal } from "./chunks/index-BYeBYKdc.js";
-import { A as Alert } from "./chunks/index-DBTNcr8l.js";
-import { b as boot } from "./chunks/boot-Di0iJtho.js";
-import "./chunks/progress-Dds9qb8O.js";
-import "./chunks/useBreakpoint-CN6HiEl_.js";
-import "./chunks/index-n8Z4Xk8Z.js";
+import { ao as getRoles, a4 as getCapabilities, an as getRoleOptions, T as Tooltip, E as Empty, X as exportRoles, aV as saveRoleOptions, aG as makeDefaultRole, aU as saveRole, z as deleteCapability, m as addCapability, S as Select, v as cloneRole, y as createRole, aL as previewRoleImport, J as deleteRole, ay as importRoles } from "./chunks/api-D3pCcIhq.js";
+import { U as Upload } from "./chunks/index-IIGDDmda.js";
+import { T as Tag } from "./chunks/index-DaSLHpbg.js";
+import { S as Switch } from "./chunks/index-wb_oYAmD.js";
+import { D as Dropdown, F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
+import { T as TypedInputNumber } from "./chunks/index--DGdBh8_.js";
+import { S as Segmented } from "./chunks/index-B1DDnouv.js";
+import { I as Input } from "./chunks/index-BdEI9yZI.js";
+import { F as Form } from "./chunks/index-BsytWfIB.js";
+import { M as Modal } from "./chunks/index-DbJIp47U.js";
+import { A as Alert } from "./chunks/index-CMB2nnls.js";
+import { b as boot } from "./chunks/boot-CbCazIKA.js";
+import "./chunks/progress-D47F8DsY.js";
+import "./chunks/useBreakpoint-Ck_jmB6E.js";
+import "./chunks/index-D8lQN59U.js";
 const STATE_OPTS = [
   { value: "grant", icon: faCheck, label: __("Grant", "memberglut") },
   { value: "unset", icon: faMinus, label: __("Not set", "memberglut") },

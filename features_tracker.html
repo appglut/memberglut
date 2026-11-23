@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemberGlut Feature Roadmap</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --text:#1d2330; --muted:#667085; --line:#e4e7ec;
+  --accent:#4f46e5; --accent-soft:#eef2ff; --done:#12805c; --done-soft:#e7f6ef;
+  --warn:#9a6700; --warn-soft:#fff6e0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#11141a; --card:#1a1f28; --text:#e6e9ef; --muted:#98a2b3; --line:#2a313d;
+    --accent:#8b8cf8; --accent-soft:#25264a; --done:#4cc796; --done-soft:#173328;
+    --warn:#e3b341; --warn-soft:#3a2f12;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 22px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{font-size:22px}
+.stat span{color:var(--muted);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--done);width:0;transition:width .25s}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px}
+.toolbar input[type=search]{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.seg button,.btn{font:inherit;font-size:14px;border:0;background:transparent;color:var(--text);padding:8px 12px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.btn{border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.btn:hover{border-color:var(--accent)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--muted);padding:8px 16px;border-radius:99px;cursor:pointer}
+.tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.group{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.group h3{margin:0;padding:12px 16px;font-size:15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.group h3 small{color:var(--muted);font-weight:500}
+ul{list-style:none;margin:0;padding:0}
+li{border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+label{display:flex;gap:12px;align-items:flex-start;padding:11px 16px;cursor:pointer}
+label:hover{background:var(--bg)}
+input[type=checkbox]{width:18px;height:18px;margin:2px 0 0;accent-color:var(--done);flex:none}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;min-width:22px;font-size:13px;padding-top:1px}
+.txt{flex:1}
+.txt strong{font-weight:600}
+.txt p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+li.checked .txt strong{color:var(--done)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:1px}
+.tag.new{background:var(--accent-soft);color:var(--accent)}
+.tag.test{background:var(--warn-soft);color:var(--warn)}
+.empty{color:var(--muted);padding:20px;text-align:center}
+.foot{color:var(--muted);font-size:13px;margin-top:22px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MemberGlut Feature Roadmap</h1>
+  <p class="sub">40 new features for the free plugin and 60 for MemberGlut Pro. None of them exist yet. Tick a box once a feature is implemented. Your ticks are saved in this browser.</p>
+
+  <div class="summary">
+    <div class="stat"><span>Free plugin</span><br><b id="free-count">0 / 40</b><div class="bar"><i id="free-bar"></i></div></div>
+    <div class="stat"><span>Pro plugin</span><br><b id="pro-count">0 / 60</b><div class="bar"><i id="pro-bar"></i></div></div>
+    <div class="stat"><span>Overall</span><br><b id="all-count">0 / 100</b><div class="bar"><i id="all-bar"></i></div></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button data-tab="all" class="on">All</button>
+    <button data-tab="free">Free (40)</button>
+    <button data-tab="pro">Pro (60)</button>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search features…">
+    <div class="seg" id="filter">
+      <button data-f="all" class="on">All</button>
+      <button data-f="done">Implemented</button>
+      <button data-f="todo">Not yet</button>
+    </div>
+    <button class="btn" id="export">Export</button>
+    <button class="btn" id="import">Import</button>
+    <button class="btn" id="reset" title="Untick everything">Reset</button>
+    <input type="file" id="file" accept="application/json" hidden>
+  </div>
+
+  <div id="list"></div>
+  <p class="empty" id="empty" hidden>No features match.</p>
+
+  <p class="foot">Checked against both plugins' code on 11 Nov 2026: none of these features are built yet. Export saves your ticks to a JSON file; Import loads one back.</p>
+</div>
+
+<script>
+// [title, description]. Every item starts unticked.
+const DATA = {
+  free: [
+    ["Plans & billing", [
+      ["Braintree gateway", "One-time card and PayPal payments through Braintree."],
+      ["Plan waitlist", "When a plan hits its member limit, visitors join a waitlist and get emailed when a seat opens."],
+      ["Monthly / yearly toggle", "Pricing table switch that flips every plan between monthly and yearly prices."],
+      ["Membership numbers", "A unique, formatted member ID (e.g. MG-00042) shown in the account and usable in emails."],
+      ["Stripe Customer Portal link", "One button in My Account that opens Stripe's hosted billing portal."],
+      ["Card-expiring reminders", "Email members a month before their saved card expires, with an update link."],
+      ["Cancellation reason survey", "Ask why when a member cancels; show the answers in reports."],
+    ]],
+    ["Content restriction", [
+      ["Divi visibility", "Show or hide Divi sections and modules by plan, role or login status."],
+      ["“View as” preview", "Admins browse the site as a visitor or as a member of any plan."],
+      ["Bulk restrict from the Posts list", "Bulk action to restrict or open many posts at once."],
+      ["Restricted content overview", "One table of every restricted post, the rule that protects it and who can see it."],
+      ["Back-catalogue control", "Option to only unlock content published while the member's plan was active."],
+      ["Copy protection", "Optionally block text selection, right-click and printing on restricted content."],
+      ["Member info blocks", "Blocks and shortcodes for member since, plan name and an expiry countdown."],
+      ["Paywall hit log", "Record which restricted pages non-members try to open most."],
+    ]],
+    ["Registration & account", [
+      ["Username blocklist", "Stop sign-ups with reserved names like admin, support or your brand."],
+      ["Registration rate limit", "Cap sign-ups per IP address per hour to slow down bots."],
+      ["Breached password check", "Reject passwords found in known data breaches (Have I Been Pwned, k-anonymity)."],
+      ["Profile privacy", "Members choose to hide their profile from the directory."],
+      ["Account deactivation", "Members pause their account instead of deleting it, and can come back later."],
+      ["Onboarding checklist", "A welcome checklist in My Account: complete profile, read the guide, and so on."],
+      ["Guest pass links", "Time-limited links that open restricted content without an account."],
+      ["Log in as member", "Admins switch into a member's account to troubleshoot, then switch back."],
+    ]],
+    ["Admin & emails", [
+      ["Dashboard widget", "New members, active members and revenue on the WordPress dashboard."],
+      ["Test email and live preview", "Send any email template to yourself and preview it with sample data."],
+      ["Birthday and anniversary emails", "Automatic emails on a member's birthday and membership anniversary."],
+      ["Emails in the member's language", "Send each email in the member's own locale on multilingual sites."],
+      ["Member tags", "Label members (VIP, beta, staff) and filter or email by tag."],
+      ["Staging mode", "Detect staging copies and stop real emails and payments there."],
+      ["Migration importer", "Import plans, members and expiry dates from MemberPress, Paid Memberships Pro, Restrict Content Pro and Ultimate Member."],
+      ["Saved member filters", "Save Members-list filters as named segments for reuse."],
+    ]],
+    ["Integrations & developer", [
+      ["SureCart bridge", "Give a plan when a SureCart product is bought; remove it on refund."],
+      ["SureForms bridge", "Grant a plan or role when a SureForms form is submitted."],
+      ["FluentCRM", "Add tags and lists in FluentCRM when members join, renew or expire."],
+      ["LearnPress", "Enrol members in LearnPress courses by plan."],
+      ["GA4 and Meta Pixel events", "Send sign-up and purchase conversions to Google Analytics 4 and Meta."],
+      ["Block patterns", "Ready-made patterns for pricing, login, register and account pages."],
+      ["wp-admin menu by role", "Hide admin menu items for chosen roles."],
+      ["Accessible forms (WCAG 2.2 AA)", "Proper labels, error announcements and keyboard focus on every form."],
+      ["Page cache conflict check", "Detect page caches that could serve restricted pages to visitors, with fix tips."],
+    ]],
+  ],
+  pro: [
+    ["Billing & monetization", [
+      ["Square gateway", "Card payments and subscriptions through Square."],
+      ["GoCardless direct debit", "Bank debit subscriptions (SEPA, BACS, ACH)."],
+      ["Lemon Squeezy gateway", "Merchant-of-record checkout that handles global sales tax."],
+      ["Crypto payments", "Accept crypto through Coinbase Commerce."],
+      ["Braintree subscriptions", "Recurring billing on Braintree, on top of the free one-time gateway."],
+      ["Stripe Tax", "Automatic tax calculation through Stripe Tax."],
+      ["Retention offers", "Offer a discount or pause when a member clicks cancel."],
+      ["Abandoned checkout recovery", "Email people who started checkout but didn't pay."],
+      ["Limited-time sale pricing", "Sale prices with start and end dates and a countdown."],
+      ["Usage-based billing", "Charge per seat, per unit or per usage each period."],
+      ["Quotes and purchase orders", "B2B quotes that turn into paid memberships on approval."],
+      ["Price change controls", "Change a plan's price and choose to grandfather or migrate existing members."],
+      ["Monthly-to-yearly upsell", "Offer monthly members a yearly switch at renewal time."],
+    ]],
+    ["Content protection", [
+      ["Private member feeds", "Personal RSS and podcast feed URLs that only work for active members."],
+      ["Video protection", "Signed, hidden embeds for Vimeo, YouTube and Bunny Stream."],
+      ["PDF watermarking", "Stamp each download with the member's name and email."],
+      ["IP range access", "Automatic access for visitors from a company or university network."],
+      ["Email domain auto-enrolment", "Anyone who signs up with @company.com joins that company's plan."],
+      ["Course-style series", "Ordered lessons with “mark complete” and progress tracking, no LMS needed."],
+      ["Members-only library page", "A filterable page of everything the member's plan unlocks."],
+      ["Content recommendations", "Suggest unread content from the member's plan."],
+      ["Paywall A/B testing", "Test teaser length and paywall messages; report which converts better."],
+      ["Smart paywall popups", "Exit-intent and scroll-depth popups with plan offers."],
+    ]],
+    ["Login & security", [
+      ["Passkeys", "Passwordless login with Face ID, Touch ID or security keys (WebAuthn)."],
+      ["OAuth / OpenID provider", "Members sign in to your other apps with their MemberGlut account."],
+      ["SAML and Workspace SSO", "Team members log in with Azure AD, Okta or Google Workspace."],
+      ["Country blocking", "Block logins or sign-ups from chosen countries."],
+      ["JWT auth for apps", "Token login for mobile and headless front ends."],
+      ["Member device manager", "Members see their active sessions and sign out other devices."],
+    ]],
+    ["Community & member experience", [
+      ["Members-only events", "Events with RSVP, seat limits and reminders."],
+      ["Polls and surveys", "Run polls for members and show the results."],
+      ["Badges and achievements", "Award badges for milestones such as one year as a member."],
+      ["Leaderboards", "Rank members by activity, points or badges."],
+      ["Membership certificates", "PDF certificates for completing a series or a membership level."],
+      ["Digital membership card", "A card with a QR code, plus a check-in scanner for in-person events."],
+      ["Refer-a-friend rewards", "Built-in referral links that reward members with credit or free time."],
+      ["Reporting and moderation", "Members report posts or profiles; moderators review a queue."],
+      ["Installable member app (PWA)", "Add-to-home-screen app with push notifications."],
+      ["My Account layout builder", "Drag-and-drop the tabs and widgets on the account page."],
+    ]],
+    ["Integrations", [
+      ["Discord role sync", "Give and remove Discord roles by plan."],
+      ["Slack invites", "Invite members to a Slack workspace or channel by plan."],
+      ["Telegram group access", "Add and remove members from private Telegram groups."],
+      ["HubSpot and Pipedrive", "Sync members and deals to HubSpot or Pipedrive."],
+      ["Form plugin bridges", "Grant plans from Gravity Forms, WPForms, Fluent Forms and Elementor Pro forms."],
+      ["WooCommerce Subscriptions bridge", "Keep plans in sync with WooCommerce Subscriptions status."],
+      ["Dokan and WCFM vendor plans", "Sell vendor memberships with product limits on marketplaces."],
+      ["Zoom and Google Meet", "Register members for webinars and send them the join link."],
+      ["Make and n8n apps", "Native triggers and actions for Make and n8n."],
+      ["Server-side conversions", "Meta Conversions API and GA4 Measurement Protocol events from the server."],
+    ]],
+    ["AI tools", [
+      ["AI teaser writer", "Generate a teaser excerpt for each restricted post."],
+      ["AI members assistant", "A chat assistant that answers questions from members-only content."],
+      ["AI churn risk", "Flag members who are likely to cancel, with reasons."],
+      ["AI email writer", "Draft automation and broadcast emails from a short prompt."],
+      ["AI report summaries", "A plain-language summary of what changed in your reports."],
+    ]],
+    ["Reporting & admin", [
+      ["MRR, ARR and LTV", "Recurring revenue, lifetime value and churn by monthly cohort."],
+      ["Revenue forecast", "Projected revenue from active subscriptions and churn trends."],
+      ["Paywall conversion funnel", "From paywall view to checkout to paid, by page and plan."],
+      ["Scheduled report emails", "Weekly or monthly PDF reports emailed to admins."],
+      ["Segment builder", "Build member segments by plan, activity and fields for emails and automations."],
+      ["Network dashboard", "Members and revenue from every site in a multisite network in one place."],
+    ]],
+  ],
+};
+
+const KEY = "memberglut-feature-roadmap-v1";
+const items = [];
+for (const side of ["free", "pro"]) {
+  let n = 0;
+  for (const [, list] of DATA[side]) for (const f of list) {
+    n++;
+    items.push({ id: side + "-" + n, side, n, title: f[0], desc: f[1], def: false, tags: [] });
+  }
+}
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+const isOn = it => (it.id in saved ? saved[it.id] : it.def);
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
+
+let tab = "all", filter = "all", q = "";
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const TAGS = { new: '<span class="tag new">New</span>', test: '<span class="tag test">Needs live test</span>' };
+
+function render() {
+  const out = [];
+  let shown = 0;
+  for (const side of ["free", "pro"]) {
+    if (tab !== "all" && tab !== side) continue;
+    let i = 0;
+    for (const [group, list] of DATA[side]) {
+      const groupItems = items.filter(it => it.side === side).slice(i, i + list.length);
+      i += list.length;
+      const visible = groupItems.filter(it => {
+        if (filter === "done" && !isOn(it)) return false;
+        if (filter === "todo" && isOn(it)) return false;
+        return !q || (it.title + " " + it.desc).toLowerCase().includes(q);
+      });
+      if (!visible.length) continue;
+      shown += visible.length;
+      const done = groupItems.filter(isOn).length;
+      out.push(`<section class="group"><h3>${side === "pro" ? "Pro · " : "Free · "}${esc(group)}<small>${done} / ${groupItems.length}</small></h3><ul>` +
+        visible.map(it => `<li class="${isOn(it) ? "checked" : ""}"><label>
+          <input type="checkbox" data-id="${it.id}" ${isOn(it) ? "checked" : ""}>
+          <span class="num">${it.n}</span>
+          <span class="txt"><strong>${esc(it.title)}</strong>${it.tags.map(t => TAGS[t]).join("")}<p>${esc(it.desc)}</p></span>
+        </label></li>`).join("") + `</ul></section>`);
+    }
+  }
+  document.getElementById("list").innerHTML = out.join("");
+  document.getElementById("empty").hidden = shown > 0;
+  stats();
+}
+
+function stats() {
+  const set = (id, list) => {
+    const d = list.filter(isOn).length;
+    document.getElementById(id + "-count").textContent = d + " / " + list.length;
+    document.getElementById(id + "-bar").style.width = (list.length ? (100 * d / list.length) : 0) + "%";
+  };
+  set("free", items.filter(i => i.side === "free"));
+  set("pro", items.filter(i => i.side === "pro"));
+  set("all", items);
+}
+
+document.getElementById("list").addEventListener("change", e => {
+  const id = e.target.dataset.id;
+  if (!id) return;
+  saved[id] = e.target.checked;
+  persist();
+  render();
+});
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+document.querySelectorAll("#filter button").forEach(b => b.onclick = () => {
+  filter = b.dataset.f;
+  document.querySelectorAll("#filter button").forEach(x => x.classList.toggle("on", x === b));
+  render();
+});
+document.getElementById("q").oninput = e => { q = e.target.value.trim().toLowerCase(); render(); };
+document.getElementById("reset").onclick = () => { saved = {}; persist(); render(); };
+document.getElementById("export").onclick = () => {
+  const state = {};
+  items.forEach(it => state[it.id] = isOn(it));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }));
+  a.download = "memberglut-roadmap.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+};
+document.getElementById("import").onclick = () => document.getElementById("file").click();
+document.getElementById("file").onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  f.text().then(t => {
+    try {
+      const data = JSON.parse(t);
+      saved = {};
+      items.forEach(it => { if (typeof data[it.id] === "boolean") saved[it.id] = data[it.id]; });
+      persist();
+      render();
+    } catch (err) { console.warn("Not a valid tracker file"); }
+  });
+  e.target.value = "";
+};
+
+render();
+</script>
+</body>
+</html>

@@ -1,19 +1,19 @@
-import { ag as __, dl as jsxRuntimeExports, P as Page, b as App, dB as reactExports, a6 as Skeleton, O as PageHeader, d as Button, dm as link, u as FontAwesomeIcon, bz as faGear, bx as faFloppyDisk, cl as faUserShield, cd as faUser, bR as faPen, bs as faEye, bQ as faPaperPlane, c0 as faRotateLeft } from "./chunks/client-CTTyQOnd.js";
+import { ag as __, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, a6 as Skeleton, O as PageHeader, d as Button, dp as link, u as FontAwesomeIcon, bA as faGear, by as faFloppyDisk, cn as faUserShield, cf as faUser, bS as faPen, bt as faEye, bR as faPaperPlane, c1 as faRotateLeft } from "./chunks/client-CXQCJcAM.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { d as SmartTags } from "./chunks/SettingsPanel-CL4JwW_5.js";
-import { a5 as getEmails, aO as saveEmails, aL as resetEmail, aI as previewEmail, b4 as testEmail } from "./chunks/api-BoF1RtIE.js";
-import "./chunks/lookups-2moJUDPH.js";
-import { S as Switch } from "./chunks/index-DNVHX8xZ.js";
-import { T as Tag } from "./chunks/index-42CDOxMR.js";
-import { S as Segmented } from "./chunks/index-BoUobS93.js";
-import { T as TypedInputNumber } from "./chunks/index-C6h9-TWP.js";
-import { I as Input } from "./chunks/index-D-VkJOw2.js";
-import { M as Modal } from "./chunks/index-BYeBYKdc.js";
-import { b as boot } from "./chunks/boot-Di0iJtho.js";
+import { d as SmartTags } from "./chunks/SettingsPanel-Deg-9sZL.js";
+import { a6 as getEmails, aQ as saveEmails, aN as resetEmail, aK as previewEmail, b6 as testEmail } from "./chunks/api-D3pCcIhq.js";
+import "./chunks/lookups-D33jbRfC.js";
+import { S as Switch } from "./chunks/index-wb_oYAmD.js";
+import { T as Tag } from "./chunks/index-DaSLHpbg.js";
+import { S as Segmented } from "./chunks/index-B1DDnouv.js";
+import { T as TypedInputNumber } from "./chunks/index--DGdBh8_.js";
+import { I as Input } from "./chunks/index-BdEI9yZI.js";
+import { M as Modal } from "./chunks/index-DbJIp47U.js";
+import { b as boot } from "./chunks/boot-CbCazIKA.js";
 import "./chunks/registry-Cs5PTTmS.js";
-import "./chunks/index-BedyQTUQ.js";
-import "./chunks/index-d8vYGx8q.js";
-import "./chunks/index-DLAXZnY0.js";
+import "./chunks/index-Cw5hvG0g.js";
+import "./chunks/index-CEzeyhZe.js";
+import "./chunks/index-CJsbyNxj.js";
 const GROUPS = [
   ["account", __("Account", "memberglut")],
   ["subscription", __("Subscription", "memberglut")],

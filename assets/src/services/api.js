@@ -145,6 +145,8 @@ export const deleteCoupon = (id) => del(`coupons/${id}`);
 export const importCoupons = (csv) => post('coupons/import', { csv });
 
 /* Emails */
+export const getMailLog = (query) => get('mail-log', query);
+export const clearMailLog = () => del('mail-log');
 export const getEmails = () => get('emails');
 export const saveEmails = (list) => put('emails', { emails: list });
 export const resetEmail = (key) => post(`emails/${key}/reset`);

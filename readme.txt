@@ -3,7 +3,7 @@ Contributors: appglut
 Tags: membership, subscriptions, content restriction, paywall, user roles
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -22,7 +22,8 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * ✅ A ready-made “My Account” page for members
 * ✅ Registration, login and pricing pages in one click
 * ✅ Full user role & capability editor
-* ✅ 23 ready-to-use emails
+* ✅ 25 ready-to-use emails, with an email log
+* ✅ WooCommerce Subscriptions, Easy Digital Downloads and GiveWP work with your plans
 * ✅ Everything below is free — no locked features
 
 = 📦 Membership Plans =
@@ -73,7 +74,8 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * Make the whole site members-only (with public pages you choose)
 * Per-post access settings in the block editor and classic editor
 * Show a teaser, a custom message, a login form, or redirect
-* Hide locked posts from blog lists, archives, search, sitemaps and the REST API
+* Hide locked posts from blog lists, archives, search, RSS feeds, sitemaps and the REST API
+* Restrict who can comment, or allow comments for members only
 * Show or hide menu items and widgets by plan, role or login state
 * Show or hide any block by plan or role
 * “Members-only content” block and shortcode
@@ -85,10 +87,13 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * Dashboard with current memberships
 * Edit profile (with email change confirmation)
 * Change password
-* View, cancel, renew and upgrade memberships
+* View, cancel, renew, upgrade and downgrade memberships
+* Remove a membership from the list
 * Update payment card
 * Payment history with receipts
 * Login activity and “log out other devices”
+* Emails tab: every email sent to the member, with Sent or Failed
+* Members choose when reminders arrive: 1 day, 3 days, 1 week, 2 weeks, 1 month, or none
 * Delete account (optional)
 * Turn each tab on or off
 
@@ -97,9 +102,11 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * Registration, login, lost password, account, pricing and thank-you pages created in one click
 * Custom registration fields (text, select, checkbox, date, country and more)
 * Login with email, username or both
-* Password strength rules and strength meter
+* Password strength rules, strength meter and show/hide password button
 * Terms, privacy and GDPR consent checkboxes
 * Approve new members manually or by email confirmation
+* Allow or block email domains at sign-up
+* Sign-up and login by AJAX, with a plan picker on the registration form
 * Custom login URL and redirect away from wp-login.php
 * Redirects after login, logout and registration (also per role)
 * Pricing table with cards, comparison or list layout
@@ -109,6 +116,7 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 
 * Limit how many devices a member can use at once
 * Lock out after too many failed logins
+* Log members out when the browser closes
 * Honeypot spam protection
 * Google reCAPTCHA (v2 / v3), hCaptcha or Cloudflare Turnstile
 * Hide the admin bar by role
@@ -130,6 +138,7 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * Add members and give or remove plans by hand
 * Extend, put on hold, cancel or change a member’s plan
 * Private notes on members
+* Emails sent to each member, shown on their WordPress profile
 * Full activity history for every member
 * Send an email to members of chosen plans
 * Export members to CSV
@@ -145,13 +154,17 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * Per role: allow or block editing the profile and deleting the account
 * Restrict this page from the front-end toolbar
 
-= ✉️ Emails =
+= ✉️ Emails & Email Log =
 
-* 23 emails for members and admins (welcome, receipt, renewal, expiry, cancel…)
-* Edit subject and text with smart tags
+* 25 emails for members and admins (welcome, receipt, renewal, expiry, cancel, new-device login…)
+* One text for all members: edit subject and body once, with smart tags, and every member gets it
 * Live preview and test send
 * Reminders before expiry, renewal and trial end
-* Your own sender name, address and footer
+* Your own sender name, address, logo, colour and footer
+* **Email Log** screen: every email MemberGlut sent, to whom, when, and whether it went out or failed (with the error)
+* Filter the log by status, email, members or admins, date and search; clear it any time
+* Choose how long the log is kept
+* The log is also on each member’s profile, and members see their own emails in My Account
 
 = 📊 Dashboard & Tools =
 
@@ -173,14 +186,21 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * [memberglut_member], [memberglut_expiry], [memberglut_members], [memberglut_count] and more
 * Every shortcode is also a block
 
+= 🔌 Integrations =
+
+* **WooCommerce Subscriptions:** pick a MemberGlut plan on any subscription product
+* A paid subscription gives the plan, each renewal extends it, a failed payment pauses it, and a cancelled or expired subscription ends it
+* Cancel the membership in MemberGlut and the WooCommerce subscription is cancelled too
+* Easy Digital Downloads and GiveWP: give a plan on purchase or donation (removed on refund)
+* Elementor widget, and show or hide elements by plan or role in Elementor, Beaver Builder and Bricks
+* WPML and Polylang compatible
+
 = ⚙️ For Developers =
 
 * REST API
 * WP-CLI commands (wp memberglut plans, members, grant, revoke, run)
 * WordPress Abilities API (AI / MCP): list plans and members, give and remove plans
-* Elementor widget and show/hide by plan for Elementor, Beaver Builder and Bricks elements
-* Easy Digital Downloads and GiveWP: give a plan on purchase or donation
-* Template overrides in your theme
+* Template overrides in your theme (including the My Account Emails tab)
 * 100+ actions and filters
 * Background jobs with Action Scheduler
 * Translation ready, RTL ready, WPML and Polylang compatible
@@ -202,6 +222,22 @@ Only for paid plans. Free plans, content restriction, member accounts and the ro
 = Which pages does MemberGlut need? =
 
 Registration, Login, My Account and Lost password (Pricing and Thank-you are optional). Forms & Pages › “Create pages” makes them for you.
+
+= Does it work with WooCommerce Subscriptions? =
+
+Yes. Choose a MemberGlut plan in Product data › General on a subscription product. WooCommerce Subscriptions keeps taking the payments; MemberGlut follows it: the plan is given when the subscription becomes active, extended on every renewal, paused when it goes on hold, and ended when it is cancelled or expires. Existing subscriptions are picked up the next time they become active or renew.
+
+= Can I see which emails were sent? =
+
+Yes. MemberGlut › Email Log lists every email with the date, the member, the subject and whether it was sent or failed. Members see their own emails in My Account › Emails, where they can also choose when reminders are sent.
+
+= Can members choose when reminders are sent? =
+
+Yes, if you leave Global Settings › Member account › “Members choose when reminders are sent” on. They can pick 1 day, 3 days, 1 week, 2 weeks or 1 month before, or turn reminders off. Everyone else gets the default set in Emails.
+
+= Can I write a different email for each member? =
+
+In the free plugin every member gets the same text, which you edit once in Emails. Writing a different subject and text for one member is in MemberGlut Pro.
 
 = Can I override the templates? =
 
@@ -255,6 +291,16 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 
 == Changelog ==
 
+= 2.1.0 =
+* New: Email Log screen — every email sent, to whom, when, and whether it was sent or failed, with filters and search.
+* New: members see the emails sent to them in My Account › Emails.
+* New: members choose when expiry, renewal and trial reminders are sent (1 day to 1 month before, or none).
+* New: WooCommerce Subscriptions bridge — a subscription product gives a plan; renewals, failed payments, cancellations and expiry follow it, and cancelling in MemberGlut cancels in WooCommerce.
+* New: emails sent to a member are listed on their WordPress profile; setting to keep the email log for a number of days.
+* Tweak: the MemberGlut menu in the WordPress sidebar now shows only the main screens; every screen stays in the MemberGlut sidebar.
+* Fix: Abilities API calls are made only when available, keeping compatibility with WordPress 6.2+.
+* Dev: filters memberglut_email_definition, memberglut_member_reminder_days, memberglut_reminder_choices, memberglut_wcs_item_plan and memberglut_wcs_put_on_hold.
+
 = 2.0.1 =
 * New: role hierarchy — users can only manage users with a lower role level.
 * New: per-role switches to allow or block editing the profile and deleting the account.
@@ -289,6 +335,9 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds the Email Log, member-chosen reminder times and a WooCommerce Subscriptions bridge. A new database table is created automatically.
 
 = 2.0.1 =
 Adds role hierarchy, login page branding, security alert emails, page-builder visibility, WP-CLI and more.

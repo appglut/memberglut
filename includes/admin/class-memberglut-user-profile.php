@@ -47,6 +47,17 @@ class MemberGlut_User_Profile {
 			}
 			echo '<tr><th>' . esc_html__( 'Plans', 'memberglut' ) . '</th><td>' . ( $plans ? implode( ', ', $plans ) : '—' ) . ' &nbsp; <a href="' . esc_url( admin_url( 'admin.php?page=memberglut-member&user=' . $user->ID ) ) . '">' . esc_html__( 'Manage membership', 'memberglut' ) . '</a></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 		}
+		if ( current_user_can( 'memberglut_manage_members' ) ) {
+			$log = MemberGlut_Mail_Log::for_user( $user->ID, 10, true );
+			echo '<tr><th>' . esc_html__( 'Emails sent', 'memberglut' ) . '</th><td>';
+			if ( ! $log ) {
+				echo '—';
+			}
+			foreach ( $log as $m ) {
+				echo '<div>' . esc_html( memberglut_format_date( $m['created_at'], get_option( 'date_format' ) . ' ' . get_option( 'time_format' ) ) ) . ' · ' . esc_html( MemberGlut_Mail_Log::name( $m['email_key'] ) ) . ' · <strong>' . ( 'sent' === $m['status'] ? esc_html__( 'Sent', 'memberglut' ) : esc_html__( 'Failed', 'memberglut' ) ) . '</strong>' . ( $m['error'] ? ' <span class="description">' . esc_html( $m['error'] ) . '</span>' : '' ) . '</div>';
+			}
+			echo '</td></tr>';
+		}
 		wp_nonce_field( 'memberglut_profile_fields', 'memberglut_profile_nonce' );
 		foreach ( $fields as $f ) {
 			$value = get_user_meta( $user->ID, $f['key'], true );

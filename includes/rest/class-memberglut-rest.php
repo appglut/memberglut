@@ -36,6 +36,7 @@ class MemberGlut_REST {
 				'MemberGlut_REST_Roles',
 				'MemberGlut_REST_Members',
 				'MemberGlut_REST_Emails',
+				'MemberGlut_REST_Mail_Log',
 				'MemberGlut_REST_Rules',
 				'MemberGlut_REST_Forms',
 				'MemberGlut_REST_Payments',

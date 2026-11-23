@@ -9,6 +9,7 @@ plans
 Errors_from_team.txt
 free_features.html
 pro_features.html
+features_tracker.html
 vite.config.js
 package.json
 package-lock.json

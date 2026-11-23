@@ -15,6 +15,7 @@ export const _pg = admin.pages || {
   payments: 'payments.html',
   coupons: 'coupons.html',
   emails: 'emails.html',
+  mail_log: 'mail-log.html',
   forms: 'forms-pages.html',
   settings: 'settings.html',
   tools: 'tools.html',

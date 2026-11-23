@@ -1,20 +1,20 @@
-import { dl as jsxRuntimeExports, P as Page, dB as reactExports, O as PageHeader, d as Button, ag as __, dm as link, u as FontAwesomeIcon, c3 as faShieldHalved, bH as faLayerGroup, bV as faPlus, a6 as Skeleton, a7 as StatCard, co as faUsers, c1 as faSackDollar, cj as faUserPlus, bD as faHourglassHalf, aX as faArrowRight, bf as faCircleCheck, be as faCircle, b_ as faRightToBracket, cf as faUserClock, cn as faUserXmark, bl as faCreditCard, bi as faClockRotateLeft } from "./chunks/client-CTTyQOnd.js";
+import { dn as jsxRuntimeExports, P as Page, dD as reactExports, O as PageHeader, d as Button, ag as __, dp as link, u as FontAwesomeIcon, c4 as faShieldHalved, bI as faLayerGroup, bW as faPlus, a6 as Skeleton, a7 as StatCard, cq as faUsers, c2 as faSackDollar, cl as faUserPlus, bE as faHourglassHalf, aX as faArrowRight, bf as faCircleCheck, be as faCircle, b$ as faRightToBracket, ch as faUserClock, cp as faUserXmark, bl as faCreditCard, bi as faClockRotateLeft } from "./chunks/client-CXQCJcAM.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { a as CopyCode } from "./chunks/SettingsPanel-CL4JwW_5.js";
-import { as as getStats, ak as getPlans, a6 as getEvents, ar as getSetupChecklist, E as Empty, T as Tooltip } from "./chunks/api-BoF1RtIE.js";
-import { d as dayjs } from "./chunks/lookups-2moJUDPH.js";
-import { m as money, b as fromNow } from "./chunks/format-CXuEAMXg.js";
-import { S as Segmented } from "./chunks/index-BoUobS93.js";
-import { P as Progress } from "./chunks/progress-Dds9qb8O.js";
-import { b as boot } from "./chunks/boot-Di0iJtho.js";
+import { a as CopyCode } from "./chunks/SettingsPanel-Deg-9sZL.js";
+import { au as getStats, am as getPlans, a7 as getEvents, at as getSetupChecklist, E as Empty, T as Tooltip } from "./chunks/api-D3pCcIhq.js";
+import { d as dayjs } from "./chunks/lookups-D33jbRfC.js";
+import { m as money, b as fromNow } from "./chunks/format-CWCzI5Gp.js";
+import { S as Segmented } from "./chunks/index-B1DDnouv.js";
+import { P as Progress } from "./chunks/progress-D47F8DsY.js";
+import { b as boot } from "./chunks/boot-CbCazIKA.js";
 import "./chunks/registry-Cs5PTTmS.js";
-import "./chunks/index-BedyQTUQ.js";
-import "./chunks/index-D-VkJOw2.js";
-import "./chunks/index-d8vYGx8q.js";
-import "./chunks/index-C6h9-TWP.js";
-import "./chunks/index-DLAXZnY0.js";
-import "./chunks/index-DNVHX8xZ.js";
-import "./chunks/index-42CDOxMR.js";
+import "./chunks/index-Cw5hvG0g.js";
+import "./chunks/index-BdEI9yZI.js";
+import "./chunks/index-CEzeyhZe.js";
+import "./chunks/index--DGdBh8_.js";
+import "./chunks/index-CJsbyNxj.js";
+import "./chunks/index-wb_oYAmD.js";
+import "./chunks/index-DaSLHpbg.js";
 function BarChart({ data, field, format }) {
   const max = Math.max(...data.map((d) => d[field]), 1);
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-bars", children: data.map((d, i) => {

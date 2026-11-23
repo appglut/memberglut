@@ -436,6 +436,16 @@ class MemberGlut_Mailer {
 			return false;
 		}
 		$email = $email ? array_merge( $def, $email ) : $def;
+		if ( ! $force ) {
+			/**
+			 * Final subject / heading / body of an email for this member (Pro: text set per member).
+			 *
+			 * @param array  $email   Definition.
+			 * @param string $key     Email key.
+			 * @param array  $context Context.
+			 */
+			$email = (array) apply_filters( 'memberglut_email_definition', $email, $key, $context );
+		}
 		if ( ! $force && empty( $email['enabled'] ) ) {
 			return false;
 		}
@@ -464,6 +474,20 @@ class MemberGlut_Mailer {
 		$attachments = array_filter( (array) apply_filters( 'memberglut_email_attachments', array(), $key, $context ), 'is_readable' );
 		$ok          = self::mail( $to, $subject, $body, $html, $attachments );
 		$uid = ! empty( $context['user_id'] ) ? (int) $context['user_id'] : ( isset( $context['user'] ) && $context['user'] instanceof WP_User ? $context['user']->ID : null );
+		if ( ! $force && $uid ) {
+			MemberGlut_Mail_Log::record(
+				array(
+					'user_id'         => $uid,
+					'subscription_id' => isset( $context['subscription']['id'] ) ? (int) $context['subscription']['id'] : 0,
+					'email_key'       => $key,
+					'recipient'       => 'admin' === $def['recipient'] ? 'admin' : 'member',
+					'to_email'        => is_array( $to ) ? implode( ', ', $to ) : $to,
+					'subject'         => $subject,
+					'status'          => $ok,
+					'error'           => $ok ? '' : self::$last_error,
+				)
+			);
+		}
 		if ( $ok ) {
 			if ( ! $force ) {
 				/* translators: %s: email name */
@@ -584,7 +608,7 @@ class MemberGlut_Mailer {
 			if ( ! $email || empty( $email['enabled'] ) ) {
 				continue;
 			}
-			$until = gmdate( 'Y-m-d H:i:s', time() + (int) $email['days'] * DAY_IN_SECONDS );
+			$until = gmdate( 'Y-m-d H:i:s', time() + MemberGlut_Mail_Log::max_days( (int) $email['days'] ) * DAY_IN_SECONDS );
 			$where = array_merge( $job['where'], array( $job['column'] . ' >' => $now, $job['column'] . ' <=' => $until ) );
 			foreach ( $repo->query( array( 'where' => $where, 'per_page' => 500 ) ) as $sub ) {
 				$plan = MemberGlut_Plans::get( $sub['plan_id'] );
@@ -601,6 +625,11 @@ class MemberGlut_Mailer {
 				}
 				$meta   = is_array( $sub['meta'] ) ? $sub['meta'] : array();
 				$target = $sub[ $job['column'] ];
+				// The member (or, in Pro, an admin) can pick how long before the date the reminder goes out.
+				$lead = MemberGlut_Mail_Log::lead_days( $sub['user_id'], $key, (int) $email['days'] );
+				if ( $lead < 1 || strtotime( $target . ' UTC' ) > time() + $lead * DAY_IN_SECONDS ) {
+					continue;
+				}
 				if ( isset( $meta['reminders'][ $key ] ) && $meta['reminders'][ $key ] === $target ) {
 					continue;
 				}

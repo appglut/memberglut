@@ -1081,7 +1081,7 @@ body {
 
 /* Status badges */
 .mg-status-badge { white-space: nowrap; }
-.mg-status-badge.s-active, .mg-status-badge.s-completed { background: #ecfdf5; color: #059669; }
+.mg-status-badge.s-active, .mg-status-badge.s-completed, .mg-status-badge.s-sent { background: #ecfdf5; color: #059669; }
 .mg-status-badge.s-trialing, .mg-status-badge.s-scheduled { background: #eff6ff; color: #2563eb; }
 .mg-status-badge.s-pending { background: #fffbeb; color: #d97706; }
 .mg-status-badge.s-on_hold { background: #fff7ed; color: #ea580c; }

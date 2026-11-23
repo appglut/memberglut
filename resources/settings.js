@@ -1,20 +1,20 @@
-import { ag as __, bz as faGear, c3 as faShieldHalved, b_ as faRightToBracket, b0 as faArrowsTurnRight, bh as faCircleUser, bl as faCreditCard, bp as faEnvelope, ch as faUserLock, bP as faPalette, cl as faUserShield, c2 as faScaleBalanced, c4 as faSliders, dl as jsxRuntimeExports, P as Page, b as App, dB as reactExports } from "./chunks/client-CTTyQOnd.js";
-import { a as CopyCode, S as SettingsPanel } from "./chunks/SettingsPanel-CL4JwW_5.js";
-import { S as Select, aq as getSettings, aV as saveSettings } from "./chunks/api-BoF1RtIE.js";
-import { c as roleOptions$1, L, p as pageOptions$1 } from "./chunks/lookups-2moJUDPH.js";
-import { F as ForwardTable } from "./chunks/Table-DscmDL3I.js";
-import { I as Input } from "./chunks/index-D-VkJOw2.js";
-import { S as Spin } from "./chunks/index-n8Z4Xk8Z.js";
-import { b as boot } from "./chunks/boot-Di0iJtho.js";
+import { ag as __, bA as faGear, c4 as faShieldHalved, b$ as faRightToBracket, b0 as faArrowsTurnRight, bh as faCircleUser, bl as faCreditCard, bp as faEnvelope, cj as faUserLock, bQ as faPalette, cn as faUserShield, c3 as faScaleBalanced, c5 as faSliders, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports } from "./chunks/client-CXQCJcAM.js";
+import { a as CopyCode, S as SettingsPanel } from "./chunks/SettingsPanel-Deg-9sZL.js";
+import { S as Select, as as getSettings, aX as saveSettings } from "./chunks/api-D3pCcIhq.js";
+import { c as roleOptions$1, L, p as pageOptions$1 } from "./chunks/lookups-D33jbRfC.js";
+import { F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
+import { I as Input } from "./chunks/index-BdEI9yZI.js";
+import { S as Spin } from "./chunks/index-D8lQN59U.js";
+import { b as boot } from "./chunks/boot-CbCazIKA.js";
 import "./chunks/registry-Cs5PTTmS.js";
-import "./chunks/index-BedyQTUQ.js";
-import "./chunks/index-d8vYGx8q.js";
-import "./chunks/index-BoUobS93.js";
-import "./chunks/index-C6h9-TWP.js";
-import "./chunks/index-DLAXZnY0.js";
-import "./chunks/index-DNVHX8xZ.js";
-import "./chunks/index-42CDOxMR.js";
-import "./chunks/useBreakpoint-CN6HiEl_.js";
+import "./chunks/index-Cw5hvG0g.js";
+import "./chunks/index-CEzeyhZe.js";
+import "./chunks/index-B1DDnouv.js";
+import "./chunks/index--DGdBh8_.js";
+import "./chunks/index-CJsbyNxj.js";
+import "./chunks/index-wb_oYAmD.js";
+import "./chunks/index-DaSLHpbg.js";
+import "./chunks/useBreakpoint-Ck_jmB6E.js";
 const roleOptions = roleOptions$1();
 const freePlanOptions = L.plans.filter((p) => p.type === "free" && p.status === "active").map((p) => ({ value: p.id, label: p.name }));
 const pageOptions = pageOptions$1();
@@ -74,6 +74,9 @@ const DEFAULTS = {
   tab_subscriptions: true,
   tab_payments: true,
   tab_activity: true,
+  tab_emails: true,
+  reminder_member_choice: true,
+  mail_log_days: 365,
   tab_delete: false,
   allow_cancel: true,
   allow_renew: true,
@@ -340,6 +343,9 @@ const SECTIONS = [
       { key: "tab_subscriptions", type: "switch", label: __("Subscriptions", "memberglut"), tip: __("Plans with status, dates and actions.", "memberglut") },
       { key: "tab_payments", type: "switch", label: __("Payment history", "memberglut") },
       { key: "tab_activity", type: "switch", label: __("Login activity", "memberglut"), tip: __("Recent logins with device and IP.", "memberglut") },
+      { key: "tab_emails", type: "switch", label: __("Emails", "memberglut"), tip: __("The emails sent to the member, with sent / failed, and when their reminders go out.", "memberglut") },
+      { key: "reminder_member_choice", type: "switch", label: __("Members choose when reminders are sent", "memberglut"), tip: __("Expiry, renewal and trial reminders: 1 day, 3 days, 1 week, 2 weeks or 1 month before, or none. Off = every member gets the default set in Emails.", "memberglut"), show: (v) => v.tab_emails },
+      { key: "mail_log_days", type: "number", min: 0, max: 3650, suffix: __("days", "memberglut"), label: __("Keep the mail log", "memberglut"), tip: __("0 = keep forever.", "memberglut") },
       { key: "tab_delete", type: "switch", label: __("Delete account", "memberglut"), tip: __("Members can delete their own account after entering their password.", "memberglut") },
       { type: "heading", key: "h_self", label: __("Self-service", "memberglut") },
       { key: "allow_cancel", type: "switch", label: __("Members can cancel", "memberglut"), tip: __("Stops automatic renewal.", "memberglut") },

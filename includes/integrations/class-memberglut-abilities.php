@@ -42,7 +42,12 @@ class MemberGlut_Abilities {
 	 * @return void
 	 */
 	public static function category() {
-		wp_register_ability_category(
+		// Abilities API (WordPress 6.9+); called dynamically because the plugin supports older versions.
+		$register = 'wp_register_ability_category';
+		if ( ! function_exists( $register ) ) {
+			return;
+		}
+		$register(
 			'memberglut',
 			array(
 				'label'       => __( 'Memberships', 'memberglut' ),
@@ -86,13 +91,18 @@ class MemberGlut_Abilities {
 	 * @return void
 	 */
 	public static function register() {
+		// Abilities API (WordPress 6.9+), called dynamically as the plugin supports older versions.
+		$ability = 'wp_register_ability';
+		if ( ! function_exists( $ability ) ) {
+			return;
+		}
 		$read  = array( 'readonly' => true, 'destructive' => false, 'idempotent' => true );
 		$write = array( 'readonly' => false, 'destructive' => false, 'idempotent' => true );
 		$meta  = static function ( $annotations ) {
 			return array( 'annotations' => $annotations, 'show_in_rest' => true );
 		};
 
-		wp_register_ability(
+		$ability(
 			'memberglut/list-plans',
 			array(
 				'label'               => __( 'List membership plans', 'memberglut' ),
@@ -109,7 +119,7 @@ class MemberGlut_Abilities {
 				'meta'                => $meta( $read ),
 			)
 		);
-		wp_register_ability(
+		$ability(
 			'memberglut/list-members',
 			array(
 				'label'               => __( 'List members', 'memberglut' ),
@@ -132,7 +142,7 @@ class MemberGlut_Abilities {
 				'meta'                => $meta( $read ),
 			)
 		);
-		wp_register_ability(
+		$ability(
 			'memberglut/get-member',
 			array(
 				'label'               => __( 'Get a member', 'memberglut' ),
@@ -149,7 +159,7 @@ class MemberGlut_Abilities {
 				'meta'                => $meta( $read ),
 			)
 		);
-		wp_register_ability(
+		$ability(
 			'memberglut/get-stats',
 			array(
 				'label'               => __( 'Membership statistics', 'memberglut' ),
@@ -161,7 +171,7 @@ class MemberGlut_Abilities {
 				'meta'                => $meta( $read ),
 			)
 		);
-		wp_register_ability(
+		$ability(
 			'memberglut/grant-plan',
 			array(
 				'label'               => __( 'Give a member a plan', 'memberglut' ),
@@ -174,7 +184,7 @@ class MemberGlut_Abilities {
 				'meta'                => $meta( $write ),
 			)
 		);
-		wp_register_ability(
+		$ability(
 			'memberglut/revoke-plan',
 			array(
 				'label'               => __( 'Remove a plan from a member', 'memberglut' ),

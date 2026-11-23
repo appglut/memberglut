@@ -1,24 +1,24 @@
-import { ag as __, dl as jsxRuntimeExports, P as Page, b as App, dB as reactExports, bw as faFileLines, cj as faUserPlus, b_ as faRightToBracket, bE as faIdCard, c7 as faTableColumns, bj as faCode, d as Button, u as FontAwesomeIcon, cq as faWandMagicSparkles, bc as faCheck, cc as faTriangleExclamation, a_ as faArrowUpRightFromSquare, aZ as faArrowUp, aW as faArrowDown, bJ as faLock, bR as faPen, cb as faTrashCan, bV as faPlus } from "./chunks/client-CTTyQOnd.js";
+import { ag as __, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, bx as faFileLines, cl as faUserPlus, b$ as faRightToBracket, bF as faIdCard, c8 as faTableColumns, bj as faCode, d as Button, u as FontAwesomeIcon, cs as faWandMagicSparkles, bc as faCheck, ce as faTriangleExclamation, a_ as faArrowUpRightFromSquare, aZ as faArrowUp, aW as faArrowDown, bK as faLock, bS as faPen, cd as faTrashCan, bW as faPlus } from "./chunks/client-CXQCJcAM.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { S as SettingsPanel, a as CopyCode } from "./chunks/SettingsPanel-CL4JwW_5.js";
-import { a8 as getFormsConfig, aP as saveFormsConfig, S as Select, T as Tooltip, w as createPages } from "./chunks/api-BoF1RtIE.js";
-import { L, b as planOptions } from "./chunks/lookups-2moJUDPH.js";
-import { c as planPrice } from "./chunks/format-CXuEAMXg.js";
+import { S as SettingsPanel, a as CopyCode } from "./chunks/SettingsPanel-Deg-9sZL.js";
+import { a9 as getFormsConfig, aR as saveFormsConfig, S as Select, T as Tooltip, x as createPages } from "./chunks/api-D3pCcIhq.js";
+import { L, b as planOptions } from "./chunks/lookups-D33jbRfC.js";
+import { c as planPrice } from "./chunks/format-CWCzI5Gp.js";
 import { f as fieldOptions } from "./chunks/registry-Cs5PTTmS.js";
-import { S as Spin } from "./chunks/index-n8Z4Xk8Z.js";
-import { T as Tag } from "./chunks/index-42CDOxMR.js";
-import { A as Alert } from "./chunks/index-DBTNcr8l.js";
-import { F as Form } from "./chunks/index-Cb3PZqfZ.js";
-import { I as Input } from "./chunks/index-D-VkJOw2.js";
-import { S as Switch } from "./chunks/index-DNVHX8xZ.js";
-import { M as Modal } from "./chunks/index-BYeBYKdc.js";
-import { b as boot } from "./chunks/boot-Di0iJtho.js";
-import "./chunks/index-BedyQTUQ.js";
-import "./chunks/index-d8vYGx8q.js";
-import "./chunks/index-BoUobS93.js";
-import "./chunks/index-C6h9-TWP.js";
-import "./chunks/index-DLAXZnY0.js";
-import "./chunks/useBreakpoint-CN6HiEl_.js";
+import { S as Spin } from "./chunks/index-D8lQN59U.js";
+import { T as Tag } from "./chunks/index-DaSLHpbg.js";
+import { A as Alert } from "./chunks/index-CMB2nnls.js";
+import { F as Form } from "./chunks/index-BsytWfIB.js";
+import { I as Input } from "./chunks/index-BdEI9yZI.js";
+import { S as Switch } from "./chunks/index-wb_oYAmD.js";
+import { M as Modal } from "./chunks/index-DbJIp47U.js";
+import { b as boot } from "./chunks/boot-CbCazIKA.js";
+import "./chunks/index-Cw5hvG0g.js";
+import "./chunks/index-CEzeyhZe.js";
+import "./chunks/index-B1DDnouv.js";
+import "./chunks/index--DGdBh8_.js";
+import "./chunks/index-CJsbyNxj.js";
+import "./chunks/useBreakpoint-Ck_jmB6E.js";
 const PAGE_SLOTS = [
   ["page_register", __("Registration & checkout", "memberglut"), "[memberglut_register]", __("Account fields, plan choice and payment. Plan signup links open this page.", "memberglut")],
   ["page_login", __("Login", "memberglut"), "[memberglut_login]", __("Replaces wp-login.php when “Use MemberGlut pages” is on.", "memberglut")],

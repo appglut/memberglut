@@ -82,6 +82,7 @@ class MemberGlut_Account {
 			'subscriptions' => __( 'Memberships', 'memberglut' ),
 			'payments'      => __( 'Payments', 'memberglut' ),
 			'activity'      => __( 'Activity', 'memberglut' ),
+			'emails'        => __( 'Emails', 'memberglut' ),
 			'delete'        => __( 'Delete account', 'memberglut' ),
 		);
 		$tabs = array();
@@ -234,6 +235,9 @@ class MemberGlut_Account {
 				break;
 			case 'activity':
 				$html = self::tab_activity( $user );
+				break;
+			case 'emails':
+				$html = self::tab_emails( $user );
 				break;
 			case 'delete':
 				$html = self::tab_delete( $user );
@@ -512,6 +516,62 @@ class MemberGlut_Account {
 	}
 
 	/**
+	 * Emails: what was sent to the member and when reminders go out.
+	 *
+	 * @param WP_User $user User.
+	 * @return string
+	 */
+	private static function tab_emails( $user ) {
+		$rows = array();
+		foreach ( MemberGlut_Mail_Log::for_user( $user->ID, 50 ) as $m ) {
+			$rows[] = array(
+				'date'    => $m['created_at'],
+				'name'    => MemberGlut_Mail_Log::name( $m['email_key'] ),
+				'subject' => $m['subject'],
+				'to'      => $m['to_email'],
+				'sent'    => 'sent' === $m['status'],
+			);
+		}
+		$choice = MemberGlut_Mail_Log::member_choice();
+		return memberglut_get_template(
+			'account/emails.php',
+			array(
+				'user'    => $user,
+				'rows'    => $rows,
+				'choice'  => $choice,
+				'choices' => MemberGlut_Mail_Log::choices(),
+				'saved'   => MemberGlut_Mail_Log::saved_days( $user->ID ),
+				'default' => (int) ( MemberGlut_Mailer::get( 'renewal_reminder' )['days'] ),
+				'hidden'  => $choice ? MemberGlut_Shortcodes::form_hidden( 'account_email_prefs' ) : '',
+			)
+		);
+	}
+
+	/**
+	 * Save the reminder lead time.
+	 *
+	 * @param WP_User $user User.
+	 * @param array   $data Form data.
+	 * @return array|WP_Error
+	 */
+	public static function save_email_prefs( $user, $data ) {
+		if ( ! memberglut_setting( 'tab_emails', true ) || ! MemberGlut_Mail_Log::member_choice() ) {
+			return self::disabled();
+		}
+		$v = isset( $data['reminder_days'] ) ? sanitize_text_field( (string) $data['reminder_days'] ) : '';
+		if ( '' === $v ) {
+			delete_user_meta( $user->ID, MemberGlut_Mail_Log::DAYS_META );
+		} elseif ( 'off' === $v ) {
+			update_user_meta( $user->ID, MemberGlut_Mail_Log::DAYS_META, 0 );
+		} elseif ( isset( MemberGlut_Mail_Log::choices()[ (int) $v ] ) ) {
+			update_user_meta( $user->ID, MemberGlut_Mail_Log::DAYS_META, (int) $v );
+		} else {
+			return new WP_Error( 'memberglut_bad_choice', __( 'Please pick one of the options.', 'memberglut' ) );
+		}
+		return self::done( 'emails', __( 'Your reminder setting was saved.', 'memberglut' ) );
+	}
+
+	/**
 	 * Delete account.
 	 *
 	 * @param WP_User $user User.
@@ -592,6 +652,8 @@ class MemberGlut_Account {
 				MemberGlut_Security::end_all_sessions( $user->ID, true );
 				memberglut_event( 'logout_all', __( 'Logged out of other devices', 'memberglut' ), array( 'user_id' => $user->ID, 'object_type' => 'user', 'object_id' => $user->ID ) );
 				return self::done( 'activity', __( 'You were logged out of your other devices.', 'memberglut' ) );
+			case 'account_email_prefs':
+				return self::save_email_prefs( $user, $data );
 			case 'account_delete':
 				return self::delete_account( $user, $data );
 		}

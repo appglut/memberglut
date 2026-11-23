@@ -71,6 +71,7 @@ class MemberGlut_App {
 			'memberglut-payments'     => array( 'payments', __( 'Payments', 'memberglut' ), true ),
 			'memberglut-coupons'      => array( 'coupons', __( 'Coupons', 'memberglut' ), true ),
 			'memberglut-emails'       => array( 'emails', __( 'Emails', 'memberglut' ), true ),
+			'memberglut-mail-log'     => array( 'mail-log', __( 'Email Log', 'memberglut' ), true ),
 			'memberglut-forms'        => array( 'forms-pages', __( 'Forms & Pages', 'memberglut' ), true ),
 			'memberglut-tools'        => array( 'tools', __( 'Data & Logs', 'memberglut' ), true ),
 			'memberglut-settings'     => array( 'settings', __( 'Global Settings', 'memberglut' ), true ),
@@ -127,13 +128,19 @@ class MemberGlut_App {
 			30
 		);
 
+		// The WordPress flyout stays short; every screen is in the MemberGlut sidebar.
+		$flyout = (array) apply_filters(
+			'memberglut_wp_menu_pages',
+			array( 'memberglut', 'memberglut-members', 'memberglut-plans', 'memberglut-payments', 'memberglut-settings', 'memberglut-pro-features' )
+		);
+
 		foreach ( $this->pages() as $slug => $page ) {
 			$label = $page[1];
 			if ( 'memberglut-pro-features' === $slug && ! memberglut_is_pro_active() ) {
 				$label = '<span style="color:#fbbf24;">' . esc_html__( '⭐ Pro Features', 'memberglut' ) . '</span>';
 			}
 			add_submenu_page(
-				$page[2] ? 'memberglut' : '__memberglut_hidden',
+				( $page[2] && in_array( $slug, $flyout, true ) ) ? 'memberglut' : '__memberglut_hidden',
 				$page[1],
 				$label,
 				MemberGlut_Permissions::screen_cap( $slug ),
@@ -277,6 +284,7 @@ class MemberGlut_App {
 				'payments'      => $url( 'memberglut-payments' ),
 				'coupons'       => $url( 'memberglut-coupons' ),
 				'emails'        => $url( 'memberglut-emails' ),
+				'mail_log'      => $url( 'memberglut-mail-log' ),
 				'forms'         => $url( 'memberglut-forms' ),
 				'settings'      => $url( 'memberglut-settings' ),
 				'tools'         => $url( 'memberglut-tools' ),

@@ -27,6 +27,7 @@ class MemberGlut_Install {
 			1 => 'migration_create_tables',
 			2 => 'migration_legacy_data',
 			3 => 'migration_legacy_post_meta',
+			4 => 'migration_create_tables', // Mail log table (dbDelta is safe to repeat).
 		);
 	}
 
@@ -168,7 +169,7 @@ class MemberGlut_Install {
 	 * @return string[]
 	 */
 	public static function tables() {
-		return array( 'plans', 'subscriptions', 'payments', 'coupons', 'coupon_uses', 'rules', 'events', 'logs', 'logins', 'stats_daily' );
+		return array( 'plans', 'subscriptions', 'payments', 'coupons', 'coupon_uses', 'rules', 'events', 'logs', 'logins', 'stats_daily', 'mail_log' );
 	}
 
 	/**
@@ -395,6 +396,22 @@ class MemberGlut_Install {
 			object_id bigint(20) unsigned NOT NULL DEFAULT 0,
 			value decimal(16,4) NOT NULL DEFAULT 0,
 			PRIMARY KEY  (stat_date, metric, object_id)
+		) $c;";
+
+		$sql[] = "CREATE TABLE {$t['mail_log']} (
+			id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+			user_id bigint(20) unsigned NOT NULL DEFAULT 0,
+			subscription_id bigint(20) unsigned NULL,
+			email_key varchar(40) NOT NULL DEFAULT '',
+			recipient varchar(10) NOT NULL DEFAULT 'member',
+			to_email varchar(190) NOT NULL DEFAULT '',
+			subject varchar(250) NOT NULL DEFAULT '',
+			status varchar(10) NOT NULL DEFAULT 'sent',
+			error varchar(250) NOT NULL DEFAULT '',
+			created_at datetime NULL,
+			PRIMARY KEY  (id),
+			KEY user_created (user_id, created_at),
+			KEY created_at (created_at)
 		) $c;";
 
 		foreach ( $sql as $statement ) {

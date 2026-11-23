@@ -1,7 +1,7 @@
-import { c3 as faShieldHalved, bl as faCreditCard, bX as faRectangleList, ch as faUserLock, bT as faPeopleGroup, bq as faEnvelopesBulk, bU as faPlug, b3 as faBell, bb as faChartLine, dl as jsxRuntimeExports, P as Page, dB as reactExports, u as FontAwesomeIcon, bm as faCrown, ag as __, d as Button, c5 as faStar, bK as faMagnifyingGlass, bc as faCheck } from "./chunks/client-CTTyQOnd.js";
+import { c4 as faShieldHalved, bl as faCreditCard, bY as faRectangleList, cj as faUserLock, bU as faPeopleGroup, br as faEnvelopesBulk, bV as faPlug, b3 as faBell, bb as faChartLine, dn as jsxRuntimeExports, P as Page, dD as reactExports, u as FontAwesomeIcon, bm as faCrown, ag as __, d as Button, c6 as faStar, bL as faMagnifyingGlass, bc as faCheck } from "./chunks/client-CXQCJcAM.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { I as Input } from "./chunks/index-D-VkJOw2.js";
-import { b as boot } from "./chunks/boot-Di0iJtho.js";
+import { I as Input } from "./chunks/index-BdEI9yZI.js";
+import { b as boot } from "./chunks/boot-CbCazIKA.js";
 const PRO_GROUPS = [
   {
     key: "protection",
@@ -109,6 +109,8 @@ const PRO_GROUPS = [
     features: [
       { name: "LMS plugins", desc: "Sell LearnDash, LifterLMS, Sensei, MasterStudy, Tutor LMS and Academy LMS courses with your plans, enroll on purchase and unenroll on expiry.", top: true },
       { name: "WooCommerce memberships", desc: "Members-only products and prices, free shipping for members, and MemberGlut forms in WooCommerce checkout and My Account." },
+      { name: "WooCommerce Subscriptions+", desc: "A different plan per variation, a grace period after a failed renewal and plan switches that follow upgrades and downgrades." },
+      { name: "Emails per member", desc: "Write a different subject and text for one member’s emails and set that member’s reminder lead time." },
       { name: "Communities", desc: "Give access to BuddyBoss groups, FluentCommunity spaces, SureDash portals and bbPress forums by plan." },
       { name: "Affiliates", desc: "Pay affiliates for membership sales with AffiliateWP, SliceWP, Affiliates Manager or iDevAffiliate." },
       { name: "Points & wallets", desc: "Award myCRED points for joining and renewing, and pay for plans with points or WooCommerce wallet credit." },

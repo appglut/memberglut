@@ -1,18 +1,18 @@
-import { aY as faArrowRightFromBracket, ag as __, b_ as faRightToBracket, bL as faMessage, dl as jsxRuntimeExports, P as Page, b as App, dB as reactExports, dm as link, u as FontAwesomeIcon, bI as faLink, c7 as faTableColumns, ci as faUserPen, b4 as faBoxArchive, by as faFolderTree, bw as faFileLines, bB as faGlobe, bS as faPenToSquare, bk as faCopy, cb as faTrashCan, O as PageHeader, d as Button, bV as faPlus, a7 as StatCard, c3 as faShieldHalved, ch as faUserLock, bK as faMagnifyingGlass, bn as faCubes, b2 as faBars, bj as faCode, c4 as faSliders } from "./chunks/client-CTTyQOnd.js";
+import { aY as faArrowRightFromBracket, ag as __, b$ as faRightToBracket, bM as faMessage, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, dp as link, u as FontAwesomeIcon, bJ as faLink, c8 as faTableColumns, ck as faUserPen, b4 as faBoxArchive, bz as faFolderTree, bx as faFileLines, bC as faGlobe, bT as faPenToSquare, bk as faCopy, cd as faTrashCan, O as PageHeader, d as Button, bW as faPlus, a7 as StatCard, c4 as faShieldHalved, cj as faUserLock, bL as faMagnifyingGlass, bn as faCubes, b2 as faBars, bj as faCode, c5 as faSliders } from "./chunks/client-CXQCJcAM.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { ao as getRuleStats, ag as getPerPostRules, ap as getRules, O as duplicateRule, J as deleteRule, a_ as setRuleStatus } from "./chunks/api-BoF1RtIE.js";
-import { b as fromNow } from "./chunks/format-CXuEAMXg.js";
-import { L, r as roleName, a as planById } from "./chunks/lookups-2moJUDPH.js";
-import { P as Popconfirm } from "./chunks/index-CmZYsh7n.js";
-import { S as Switch } from "./chunks/index-DNVHX8xZ.js";
-import { T as Tabs } from "./chunks/index-BedyQTUQ.js";
-import { I as Input } from "./chunks/index-D-VkJOw2.js";
-import { F as ForwardTable } from "./chunks/Table-DscmDL3I.js";
-import { T as Tag } from "./chunks/index-42CDOxMR.js";
-import { b as boot } from "./chunks/boot-Di0iJtho.js";
-import "./chunks/index-d8vYGx8q.js";
-import "./chunks/useBreakpoint-CN6HiEl_.js";
-import "./chunks/index-n8Z4Xk8Z.js";
+import { aq as getRuleStats, ai as getPerPostRules, ar as getRules, Q as duplicateRule, K as deleteRule, b0 as setRuleStatus } from "./chunks/api-D3pCcIhq.js";
+import { b as fromNow } from "./chunks/format-CWCzI5Gp.js";
+import { L, r as roleName, a as planById } from "./chunks/lookups-D33jbRfC.js";
+import { P as Popconfirm } from "./chunks/index-lfKf6Wlr.js";
+import { S as Switch } from "./chunks/index-wb_oYAmD.js";
+import { T as Tabs } from "./chunks/index-Cw5hvG0g.js";
+import { I as Input } from "./chunks/index-BdEI9yZI.js";
+import { F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
+import { T as Tag } from "./chunks/index-DaSLHpbg.js";
+import { b as boot } from "./chunks/boot-CbCazIKA.js";
+import "./chunks/index-CEzeyhZe.js";
+import "./chunks/useBreakpoint-Ck_jmB6E.js";
+import "./chunks/index-D8lQN59U.js";
 const PROTECT_ICON = {
   site: faGlobe,
   post_type: faFileLines,

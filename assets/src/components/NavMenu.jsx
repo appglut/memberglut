@@ -3,7 +3,7 @@ import { Drawer } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faGaugeHigh, faUsers, faLayerGroup, faShieldHalved, faUserGear, faCreditCard, faTicket,
-  faEnvelope, faGear, faToolbox, faStar, faHouse,
+  faEnvelope, faEnvelopeOpenText, faGear, faToolbox, faStar, faHouse,
 } from '@fortawesome/free-solid-svg-icons';
 import { faFileLines } from '@fortawesome/free-regular-svg-icons';
 import { __ } from '@wordpress/i18n';
@@ -24,6 +24,7 @@ const CURRENT = {
   'memberglut-payments': 'payments',
   'memberglut-coupons': 'coupons',
   'memberglut-emails': 'emails',
+  'memberglut-mail-log': 'mail_log',
   'memberglut-forms': 'forms',
   'memberglut-settings': 'settings',
   'memberglut-tools': 'tools',
@@ -39,6 +40,7 @@ const CORE_MENU = [
   { key: 'payments', label: __( 'Payments', 'memberglut' ), icon: faCreditCard, href: _pg.payments },
   { key: 'coupons', label: __( 'Coupons', 'memberglut' ), icon: faTicket, href: _pg.coupons },
   { key: 'emails', label: __( 'Emails', 'memberglut' ), icon: faEnvelope, href: _pg.emails },
+  { key: 'mail_log', label: __( 'Email Log', 'memberglut' ), icon: faEnvelopeOpenText, href: _pg.mail_log },
   { key: 'forms', label: __( 'Forms & Pages', 'memberglut' ), icon: faFileLines, href: _pg.forms },
   { key: 'tools', label: __( 'Data & Logs', 'memberglut' ), icon: faToolbox, href: _pg.tools },
   { key: 'settings', label: __( 'Global Settings', 'memberglut' ), icon: faGear, href: _pg.settings },

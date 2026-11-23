@@ -92,6 +92,8 @@ export const PRO_GROUPS = [
     key: 'integrations', icon: faPlug, title: 'Integrations', features: [
       { name: 'LMS plugins', desc: 'Sell LearnDash, LifterLMS, Sensei, MasterStudy, Tutor LMS and Academy LMS courses with your plans, enroll on purchase and unenroll on expiry.', top: true },
       { name: 'WooCommerce memberships', desc: 'Members-only products and prices, free shipping for members, and MemberGlut forms in WooCommerce checkout and My Account.' },
+      { name: 'WooCommerce Subscriptions+', desc: 'A different plan per variation, a grace period after a failed renewal and plan switches that follow upgrades and downgrades.' },
+      { name: 'Emails per member', desc: 'Write a different subject and text for one member’s emails and set that member’s reminder lead time.' },
       { name: 'Communities', desc: 'Give access to BuddyBoss groups, FluentCommunity spaces, SureDash portals and bbPress forums by plan.' },
       { name: 'Affiliates', desc: 'Pay affiliates for membership sales with AffiliateWP, SliceWP, Affiliates Manager or iDevAffiliate.' },
       { name: 'Points & wallets', desc: 'Award myCRED points for joining and renewing, and pay for plans with points or WooCommerce wallet credit.' },

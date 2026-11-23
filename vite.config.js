@@ -16,6 +16,7 @@ const PAGES = {
   payments: 'Payments',
   coupons: 'Coupons',
   emails: 'Emails',
+  'mail-log': 'MailLog',
   'forms-pages': 'FormsPages',
   settings: 'Settings',
   tools: 'Tools',
