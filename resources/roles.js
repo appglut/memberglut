@@ -1,20 +1,20 @@
-import { bc as faCheck, bN as faMinus, b1 as faBan, ag as __, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, a6 as Skeleton, O as PageHeader, d as Button, u as FontAwesomeIcon, bw as faFileImport, bv as faFileExport, bW as faPlus, bK as faLock, bo as faEllipsis, bk as faCopy, cn as faUserShield, cd as faTrashCan, by as faFloppyDisk, bg as faCircleInfo, bL as faMagnifyingGlass, ct as faXmark } from "./chunks/client-CXQCJcAM.js";
+import { bc as faCheck, bM as faMinus, b1 as faBan, ag as __, de as jsxRuntimeExports, P as Page, b as App, du as reactExports, a6 as Skeleton, O as PageHeader, d as Button, u as FontAwesomeIcon, bw as faFileImport, bv as faFileExport, bU as faPlus, bJ as faLock, bq as faEllipsis, bl as faCopy, c2 as faShield, cg as faTrashCan, by as faFloppyDisk, bg as faCircleInfo, bK as faMagnifyingGlass, ck as faXmark } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { ao as getRoles, a4 as getCapabilities, an as getRoleOptions, T as Tooltip, E as Empty, X as exportRoles, aV as saveRoleOptions, aG as makeDefaultRole, aU as saveRole, z as deleteCapability, m as addCapability, S as Select, v as cloneRole, y as createRole, aL as previewRoleImport, J as deleteRole, ay as importRoles } from "./chunks/api-D3pCcIhq.js";
-import { U as Upload } from "./chunks/index-IIGDDmda.js";
-import { T as Tag } from "./chunks/index-DaSLHpbg.js";
-import { S as Switch } from "./chunks/index-wb_oYAmD.js";
-import { D as Dropdown, F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
-import { T as TypedInputNumber } from "./chunks/index--DGdBh8_.js";
-import { S as Segmented } from "./chunks/index-B1DDnouv.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { F as Form } from "./chunks/index-BsytWfIB.js";
-import { M as Modal } from "./chunks/index-DbJIp47U.js";
-import { A as Alert } from "./chunks/index-CMB2nnls.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/progress-D47F8DsY.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
-import "./chunks/index-D8lQN59U.js";
+import { ao as getRoles, a4 as getCapabilities, an as getRoleOptions, T as Tooltip, E as Empty, X as exportRoles, aV as saveRoleOptions, aG as makeDefaultRole, aU as saveRole, z as deleteCapability, m as addCapability, S as Select, v as cloneRole, y as createRole, aL as previewRoleImport, J as deleteRole, ay as importRoles } from "./chunks/api-B-GsO6A3.js";
+import { U as Upload } from "./chunks/index-9pFdJPsM.js";
+import { T as Tag } from "./chunks/index-D5ruxSxb.js";
+import { S as Switch } from "./chunks/index-Cu52Tzlv.js";
+import { D as Dropdown, F as ForwardTable } from "./chunks/Table-DTi7ltWQ.js";
+import { T as TypedInputNumber } from "./chunks/index-CjnHDT4I.js";
+import { S as Segmented } from "./chunks/index-ilCn0rNq.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { F as Form } from "./chunks/index-BwMCRuJF.js";
+import { M as Modal } from "./chunks/index-D4h4xRh0.js";
+import { A as Alert } from "./chunks/index-BI_3zg60.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/progress-DORR4x8Z.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
+import "./chunks/index-DGruVG5r.js";
 const STATE_OPTS = [
   { value: "grant", icon: faCheck, label: __("Grant", "memberglut") },
   { value: "unset", icon: faMinus, label: __("Not set", "memberglut") },
@@ -353,7 +353,7 @@ function Roles() {
             /* @__PURE__ */ jsxRuntimeExports.jsx(Dropdown, { trigger: ["click"], menu: {
               items: [
                 { key: "clone", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faCopy }), label: __("Clone role", "memberglut") },
-                { key: "default", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserShield }), label: __("Make default for new users", "memberglut"), disabled: role.isDefault || locked },
+                { key: "default", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faShield }), label: __("Make default for new users", "memberglut"), disabled: role.isDefault || locked },
                 { type: "divider" },
                 { key: "delete", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faTrashCan }), label: __("Delete role", "memberglut"), danger: true, disabled: role.builtin || role.isDefault }
               ],

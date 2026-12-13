@@ -1,16 +1,16 @@
-import { ag as __, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, dB as queryArg, dp as link, a8 as StatusBadge, O as PageHeader, d as Button, u as FontAwesomeIcon, cc as faTrash, a7 as StatCard, bq as faEnvelopeCircleCheck, ce as faTriangleExclamation, bL as faMagnifyingGlass } from "./chunks/client-CXQCJcAM.js";
+import { ag as __, de as jsxRuntimeExports, P as Page, b as App, du as reactExports, ds as queryArg, df as link, a8 as StatusBadge, O as PageHeader, d as Button, u as FontAwesomeIcon, cf as faTrash, a7 as StatCard, bs as faEnvelopeCircleCheck, ch as faTriangleExclamation, bK as faMagnifyingGlass } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { ac as getMailLog, T as Tooltip, S as Select, u as clearMailLog } from "./chunks/api-D3pCcIhq.js";
-import { a as dateTime } from "./chunks/format-CWCzI5Gp.js";
-import { L } from "./chunks/lookups-D33jbRfC.js";
-import { P as Popconfirm } from "./chunks/index-lfKf6Wlr.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { D as DatePicker } from "./chunks/index-CJsbyNxj.js";
-import { F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
-import "./chunks/index-D8lQN59U.js";
+import { ac as getMailLog, T as Tooltip, S as Select, u as clearMailLog } from "./chunks/api-B-GsO6A3.js";
+import { a as dateTime } from "./chunks/format-BWj7CE-w.js";
+import { L } from "./chunks/lookups-DDNN6qCJ.js";
+import { P as Popconfirm } from "./chunks/index-9_4iA7-D.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { D as DatePicker } from "./chunks/index-DPBlurF5.js";
+import { F as ForwardTable } from "./chunks/Table-DTi7ltWQ.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
+import "./chunks/index-DGruVG5r.js";
 const STATUS = { sent: __("Sent", "memberglut"), failed: __("Failed", "memberglut") };
 const canClear = L.can ? L.can.manage_settings !== false : true;
 function MailLog() {

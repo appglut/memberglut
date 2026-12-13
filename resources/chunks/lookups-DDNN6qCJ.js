@@ -1,4 +1,4 @@
-import { aJ as commonjsGlobal, d0 as getDefaultExportFromCjs } from "./client-CXQCJcAM.js";
+import { aJ as commonjsGlobal, cT as getDefaultExportFromCjs } from "./client-BWMRZ2A5.js";
 var dayjs_min = { exports: {} };
 (function(module, exports) {
   !function(t, e) {

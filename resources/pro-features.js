@@ -1,7 +1,7 @@
-import { c4 as faShieldHalved, bl as faCreditCard, bY as faRectangleList, cj as faUserLock, bU as faPeopleGroup, br as faEnvelopesBulk, bV as faPlug, b3 as faBell, bb as faChartLine, dn as jsxRuntimeExports, P as Page, dD as reactExports, u as FontAwesomeIcon, bm as faCrown, ag as __, d as Button, c6 as faStar, bL as faMagnifyingGlass, bc as faCheck } from "./chunks/client-CXQCJcAM.js";
+import { c3 as faShieldHalved, bm as faCreditCard, bW as faRectangleList, bJ as faLock, c4 as faSitemap, bt as faEnvelopesBulk, bT as faPlug, b3 as faBell, bb as faChartLine, de as jsxRuntimeExports, P as Page, du as reactExports, u as FontAwesomeIcon, bn as faCrown, ag as __, d as Button, c9 as faStar, bK as faMagnifyingGlass, bc as faCheck } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
 const PRO_GROUPS = [
   {
     key: "protection",
@@ -61,7 +61,7 @@ const PRO_GROUPS = [
   },
   {
     key: "login",
-    icon: faUserLock,
+    icon: faLock,
     title: "Login & security",
     features: [
       { name: "Social login", desc: "Sign up and log in with Google, Facebook, X, LinkedIn, Microsoft, GitHub, Amazon, Yahoo, VK and WordPress.com.", top: true },
@@ -75,7 +75,7 @@ const PRO_GROUPS = [
   },
   {
     key: "community",
-    icon: faPeopleGroup,
+    icon: faSitemap,
     title: "Community",
     features: [
       { name: "Advanced member directory", desc: "Searchable directories with filters on any profile field, tags and online status, several layouts and a map view.", top: true },
@@ -142,7 +142,7 @@ const PRO_GROUPS = [
     ]
   }
 ];
-const UPGRADE_URL = "https://appglut.com/memberglut-pro/";
+const UPGRADE_URL = "https://www.appglut.com/memberglut/#pricing";
 function ProFeatures() {
   const [q, setQ] = reactExports.useState("");
   const [group, setGroup] = reactExports.useState("all");

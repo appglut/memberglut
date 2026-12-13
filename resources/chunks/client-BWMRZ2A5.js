@@ -31259,11 +31259,6 @@ var faEnvelope = {
   iconName: "envelope",
   icon: [512, 512, [128386, 9993, 61443], "f0e0", "M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"]
 };
-var faUserCheck = {
-  prefix: "fas",
-  iconName: "user-check",
-  icon: [640, 512, [], "f4fc", "M286 304c98.5 0 178.3 79.8 178.3 178.3 0 16.4-13.3 29.7-29.7 29.7L78 512c-16.4 0-29.7-13.3-29.7-29.7 0-98.5 79.8-178.3 178.3-178.3l59.4 0zM585.7 105.9c7.8-10.7 22.8-13.1 33.5-5.3s13.1 22.8 5.3 33.5L522.1 274.9c-4.2 5.7-10.7 9.4-17.7 9.8s-14-2.2-18.9-7.3l-46.4-48c-9.2-9.5-9-24.7 .6-33.9 9.5-9.2 24.7-8.9 33.9 .6l26.5 27.4 85.6-117.7zM256.3 248a120 120 0 1 1 0-240 120 120 0 1 1 0 240z"]
-};
 var faBell = {
   prefix: "fas",
   iconName: "bell",
@@ -31324,10 +31319,15 @@ var faKey = {
   iconName: "key",
   icon: [512, 512, [128273], "f084", "M336 352c97.2 0 176-78.8 176-176S433.2 0 336 0 160 78.8 160 176c0 18.7 2.9 36.8 8.3 53.7L7 391c-4.5 4.5-7 10.6-7 17l0 80c0 13.3 10.7 24 24 24l80 0c13.3 0 24-10.7 24-24l0-40 40 0c13.3 0 24-10.7 24-24l0-40 40 0c6.4 0 12.5-2.5 17-7l33.3-33.3c16.9 5.4 35 8.3 53.7 8.3zM376 96a40 40 0 1 1 0 80 40 40 0 1 1 0-80z"]
 };
-var faEye = {
+var faDoorOpen = {
   prefix: "fas",
-  iconName: "eye",
-  icon: [576, 512, [128065], "f06e", "M288 32c-80.8 0-145.5 36.8-192.6 80.6-46.8 43.5-78.1 95.4-93 131.1-3.3 7.9-3.3 16.7 0 24.6 14.9 35.7 46.2 87.7 93 131.1 47.1 43.7 111.8 80.6 192.6 80.6s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1 3.3-7.9 3.3-16.7 0-24.6-14.9-35.7-46.2-87.7-93-131.1-47.1-43.7-111.8-80.6-192.6-80.6zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64-11.5 0-22.3-3-31.7-8.4-1 10.9-.1 22.1 2.9 33.2 13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-12.2-45.7-55.5-74.8-101.1-70.8 5.3 9.3 8.4 20.1 8.4 31.7z"]
+  iconName: "door-open",
+  icon: [448, 512, [], "f52b", "M288 64l64 0 0 416c0 17.7 14.3 32 32 32l32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-384c0-35.3-28.7-64-64-64l-96 0 0 0-160 0C60.7 0 32 28.7 32 64l0 384c-17.7 0-32 14.3-32 32s14.3 32 32 32l224 0c17.7 0 32-14.3 32-32l0-416zM160 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"]
+};
+var faSitemap = {
+  prefix: "fas",
+  iconName: "sitemap",
+  icon: [512, 512, [], "f0e8", "M192 64c0-17.7 14.3-32 32-32l64 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-8 0 0 64 120 0c39.8 0 72 32.2 72 72l0 56 8 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l8 0 0-56c0-13.3-10.7-24-24-24l-120 0 0 80 8 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l8 0 0-80-120 0c-13.3 0-24 10.7-24 24l0 56 8 0c17.7 0 32 14.3 32 32l0 64c0 17.7-14.3 32-32 32l-64 0c-17.7 0-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32l8 0 0-56c0-39.8 32.2-72 72-72l120 0 0-64-8 0c-17.7 0-32-14.3-32-32l0-64z"]
 };
 var faTrash = {
   prefix: "fas",
@@ -31354,10 +31354,10 @@ var faPenToSquare = {
   iconName: "pen-to-square",
   icon: [512, 512, ["edit"], "f044", "M471.6 21.7c-21.9-21.9-57.3-21.9-79.2 0L368 46.1 465.9 144 490.3 119.6c21.9-21.9 21.9-57.3 0-79.2L471.6 21.7zm-299.2 220c-6.1 6.1-10.8 13.6-13.5 21.9l-29.6 88.8c-2.9 8.6-.6 18.1 5.8 24.6s15.9 8.7 24.6 5.8l88.8-29.6c8.2-2.7 15.7-7.4 21.9-13.5L432 177.9 334.1 80 172.4 241.7zM96 64C43 64 0 107 0 160L0 416c0 53 43 96 96 96l256 0c53 0 96-43 96-96l0-96c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 96c0 17.7-14.3 32-32 32L96 448c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 64z"]
 };
-var faPeopleGroup = {
+var faClock = {
   prefix: "fas",
-  iconName: "people-group",
-  icon: [512, 512, [], "e533", "M256 0a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm96 312c0 25-12.7 47-32 59.9l0 92.1c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-92.1C172.7 359 160 337 160 312l0-40c0-53 43-96 96-96s96 43 96 96l0 40zM96 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112zm16 240l0 32c0 32.5 12.1 62.1 32 84.7l0 75.3c0 1.2 0 2.5 .1 3.7-8.5 7.6-19.7 12.3-32.1 12.3l-32 0c-26.5 0-48-21.5-48-48l0-56.6C12.9 364.4 0 343.7 0 320l0-32c0-53 43-96 96-96 12.7 0 24.8 2.5 35.9 6.9-12.6 21.4-19.9 46.4-19.9 73.1zM368 464l0-75.3c19.9-22.5 32-52.2 32-84.7l0-32c0-26.7-7.3-51.6-19.9-73.1 11.1-4.5 23.2-6.9 35.9-6.9 53 0 96 43 96 96l0 32c0 23.7-12.9 44.4-32 55.4l0 56.6c0 26.5-21.5 48-48 48l-32 0c-12.3 0-23.6-4.6-32.1-12.3 0-1.2 .1-2.5 .1-3.7zM416 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112z"]
+  iconName: "clock",
+  icon: [512, 512, [128339, "clock-four"], "f017", "M256 0a256 256 0 1 1 0 512 256 256 0 1 1 0-512zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"]
 };
 var faPaperPlane = {
   prefix: "fas",
@@ -31369,30 +31369,25 @@ var faInfinity = {
   iconName: "infinity",
   icon: [640, 512, [8734, 9854], "f534", "M0 256c0-88.4 71.6-160 160-160 50.4 0 97.8 23.7 128 64l32 42.7 32-42.7c30.2-40.3 77.6-64 128-64 88.4 0 160 71.6 160 160S568.4 416 480 416c-50.4 0-97.8-23.7-128-64l-32-42.7-32 42.7c-30.2 40.3-77.6 64-128 64-88.4 0-160-71.6-160-160zm280 0l-43.2-57.6c-18.1-24.2-46.6-38.4-76.8-38.4-53 0-96 43-96 96s43 96 96 96c30.2 0 58.7-14.2 76.8-38.4L280 256zm80 0l43.2 57.6c18.1 24.2 46.6 38.4 76.8 38.4 53 0 96-43 96-96s-43-96-96-96c-30.2 0-58.7 14.2-76.8 38.4L360 256z"]
 };
-var faUsers = {
-  prefix: "fas",
-  iconName: "users",
-  icon: [640, 512, [], "f0c0", "M320 16a104 104 0 1 1 0 208 104 104 0 1 1 0-208zM96 88a72 72 0 1 1 0 144 72 72 0 1 1 0-144zM0 416c0-70.7 57.3-128 128-128 12.8 0 25.2 1.9 36.9 5.4-32.9 36.8-52.9 85.4-52.9 138.6l0 16c0 11.4 2.4 22.2 6.7 32L32 480c-17.7 0-32-14.3-32-32l0-32zm521.3 64c4.3-9.8 6.7-20.6 6.7-32l0-16c0-53.2-20-101.8-52.9-138.6 11.7-3.5 24.1-5.4 36.9-5.4 70.7 0 128 57.3 128 128l0 32c0 17.7-14.3 32-32 32l-86.7 0zM472 160a72 72 0 1 1 144 0 72 72 0 1 1 -144 0zM160 432c0-88.4 71.6-160 160-160s160 71.6 160 160l0 16c0 17.7-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32l0-16z"]
-};
 var faRepeat = {
   prefix: "fas",
   iconName: "repeat",
   icon: [512, 512, [128257], "f363", "M470.6 118.6c12.5-12.5 12.5-32.8 0-45.3l-64-64c-9.2-9.2-22.9-11.9-34.9-6.9S352 19.1 352 32l0 32-160 0C86 64 0 150 0 256 0 273.7 14.3 288 32 288s32-14.3 32-32c0-70.7 57.3-128 128-128l160 0 0 32c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l64-64zM41.4 393.4c-12.5 12.5-12.5 32.8 0 45.3l64 64c9.2 9.2 22.9 11.9 34.9 6.9S160 492.9 160 480l0-32 160 0c106 0 192-86 192-192 0-17.7-14.3-32-32-32s-32 14.3-32 32c0 70.7-57.3 128-128 128l-160 0 0-32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9l-64 64z"]
+};
+var faSquareXmark = {
+  prefix: "fas",
+  iconName: "square-xmark",
+  icon: [448, 512, [10062, "times-square", "xmark-square"], "f2d3", "M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm71 135c9.4-9.4 24.6-9.4 33.9 0l55 55 55-55c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-55 55 55 55c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-55-55-55 55c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l55-55-55-55c-9.4-9.4-9.4-24.6 0-33.9z"]
 };
 var faCalendarPlus = {
   prefix: "fas",
   iconName: "calendar-plus",
   icon: [448, 512, [], "f271", "M128 0c17.7 0 32 14.3 32 32l0 32 128 0 0-32c0-17.7 14.3-32 32-32s32 14.3 32 32l0 32 32 0c35.3 0 64 28.7 64 64l0 288c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 128C0 92.7 28.7 64 64 64l32 0 0-32c0-17.7 14.3-32 32-32zm96 192c-13.3 0-24 10.7-24 24l0 48-48 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l48 0 0 48c0 13.3 10.7 24 24 24s24-10.7 24-24l0-48 48 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-48 0 0-48c0-13.3-10.7-24-24-24z"]
 };
-var faUserShield = {
+var faClipboard = {
   prefix: "fas",
-  iconName: "user-shield",
-  icon: [576, 512, [], "f505", "M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l251.5 0C261 469.4 240 414.5 240 356.4l0-31.1c0-7.3 1-14.5 2.9-21.3l-48.6 0zm251 184.5l-13.3 6.3 0-188.1 96 32 0 19.6c0 55.8-32.2 106.5-82.7 130.3zM421.9 259.5l-112 37.3c-13.1 4.4-21.9 16.6-21.9 30.4l0 31.1c0 74.4 43 142.1 110.2 173.7l18.5 8.7c4.8 2.2 10 3.4 15.2 3.4s10.5-1.2 15.2-3.4l18.5-8.7C533 500.3 576 432.6 576 358.2l0-31.1c0-13.8-8.8-26-21.9-30.4l-112-37.3c-6.6-2.2-13.7-2.2-20.2 0z"]
-};
-var faUserXmark = {
-  prefix: "fas",
-  iconName: "user-xmark",
-  icon: [576, 512, ["user-times"], "f235", "M254.1 304c98.5 0 178.3 79.8 178.3 178.3 0 16.4-13.3 29.7-29.7 29.7L46.1 512c-16.4 0-29.7-13.3-29.7-29.7 0-98.5 79.8-178.3 178.3-178.3l59.4 0zM530.3 108.1c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9l-33.9 33.9 33.9 33.9c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0l-33.9-33.9-33.9 33.9c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l33.9-33.9-33.9-33.9c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l33.9 33.9 33.9-33.9zM224.4 248a120 120 0 1 1 0-240 120 120 0 1 1 0 240z"]
+  iconName: "clipboard",
+  icon: [384, 512, [128203], "f328", "M320 32l-8.6 0C300.4 12.9 279.7 0 256 0L128 0C104.3 0 83.6 12.9 72.6 32L64 32C28.7 32 0 60.7 0 96L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-352c0-35.3-28.7-64-64-64zM136 112c-13.3 0-24-10.7-24-24s10.7-24 24-24l112 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-112 0z"]
 };
 var faBroom = {
   prefix: "fas",
@@ -31404,20 +31399,15 @@ var faFileImport = {
   iconName: "file-import",
   icon: [384, 512, ["arrow-right-to-file"], "f56f", "M64 0C28.7 0 0 28.7 0 64l0 240 182.1 0-31-31c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l72 72c9.4 9.4 9.4 24.6 0 33.9l-72 72c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l31-31-182.1 0 0 96c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-277.5c0-17-6.7-33.3-18.7-45.3L258.7 18.7C246.7 6.7 230.5 0 213.5 0L64 0zM325.5 176L232 176c-13.3 0-24-10.7-24-24L208 58.5 325.5 176z"]
 };
+var faSquareCheck = {
+  prefix: "fas",
+  iconName: "square-check",
+  icon: [448, 512, [9745, 9989, 61510, "check-square"], "f14a", "M384 32c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96C0 60.7 28.7 32 64 32l320 0zM342 145.7c-10.7-7.8-25.7-5.4-33.5 5.3L189.1 315.2 137 263.1c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l72 72c5 5 11.9 7.5 18.8 7s13.4-4.1 17.5-9.8L347.3 179.2c7.8-10.7 5.4-25.7-5.3-33.5z"]
+};
 var faCrown = {
   prefix: "fas",
   iconName: "crown",
   icon: [576, 512, [128081], "f521", "M313 87.2c9.2-7.3 15-18.6 15-31.2 0-22.1-17.9-40-40-40s-40 17.9-40 40c0 12.6 5.9 23.9 15 31.2L194.6 194.8c-10 15.7-31.3 19.6-46.2 8.4L88.9 158.7c4.5-6.4 7.1-14.3 7.1-22.7 0-22.1-17.9-40-40-40s-40 17.9-40 40c0 21.8 17.5 39.6 39.2 40L87.8 393.5c4.7 31.3 31.6 54.5 63.3 54.5l273.8 0c31.7 0 58.6-23.2 63.3-54.5L520.8 176c21.7-.4 39.2-18.2 39.2-40 0-22.1-17.9-40-40-40s-40 17.9-40 40c0 8.4 2.6 16.3 7.1 22.7l-59.4 44.6c-14.9 11.2-36.2 7.3-46.2-8.4L313 87.2z"]
-};
-var faUserPen = {
-  prefix: "fas",
-  iconName: "user-pen",
-  icon: [640, 512, ["user-edit"], "f4ff", "M256.1 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56c-98.5 0-178.3 79.8-178.3 178.3 0 16.4 13.3 29.7 29.7 29.7l196.5 0 10.9-54.5c4.3-21.7 15-41.6 30.6-57.2l67.3-67.3c-28-18.3-61.4-28.9-97.4-28.9l-59.4 0zM332.3 466.9l-11.9 59.6c-.2 .9-.3 1.9-.3 2.9 0 8 6.5 14.6 14.6 14.6 1 0 1.9-.1 2.9-.3l59.6-11.9c12.4-2.5 23.8-8.6 32.7-17.5l118.9-118.9-80-80-118.9 118.9c-8.9 8.9-15 20.3-17.5 32.7zm267.8-123c22.1-22.1 22.1-57.9 0-80s-57.9-22.1-80 0l-28.8 28.8 80 80 28.8-28.8z"]
-};
-var faUserClock = {
-  prefix: "fas",
-  iconName: "user-clock",
-  icon: [576, 512, [], "f4fd", "M224 8a120 120 0 1 1 0 240 120 120 0 1 1 0-240zM194.3 304l59.4 0c3.9 0 7.9 .1 11.8 .4-16.2 28.2-25.5 60.8-25.5 95.6 0 41.8 13.4 80.5 36 112L45.7 512C29.3 512 16 498.7 16 482.3 16 383.8 95.8 304 194.3 304zM288 400a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-80c-8.8 0-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16l48 0c8.8 0 16-7.2 16-16s-7.2-16-16-16l-32 0 0-48c0-8.8-7.2-16-16-16z"]
 };
 var faSackDollar = {
   prefix: "fas",
@@ -31444,11 +31434,6 @@ var faCode = {
   iconName: "code",
   icon: [576, 512, [], "f121", "M360.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm64.6 136.1c-12.5 12.5-12.5 32.8 0 45.3l73.4 73.4-73.4 73.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l96-96c12.5-12.5 12.5-32.8 0-45.3l-96-96c-12.5-12.5-32.8-12.5-45.3 0zm-274.7 0c-12.5-12.5-32.8-12.5-45.3 0l-96 96c-12.5 12.5-12.5 32.8 0 45.3l96 96c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 150.6 182.6c12.5-12.5 12.5-32.8 0-45.3z"]
 };
-var faUserPlus = {
-  prefix: "fas",
-  iconName: "user-plus",
-  icon: [640, 512, [], "f234", "M285.7 304c98.5 0 178.3 79.8 178.3 178.3 0 16.4-13.3 29.7-29.7 29.7L77.7 512C61.3 512 48 498.7 48 482.3 48 383.8 127.8 304 226.3 304l59.4 0zM528 80c13.3 0 24 10.7 24 24l0 48 48 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-48 0 0 48c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-48-48 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l48 0 0-48c0-13.3 10.7-24 24-24zM256 248a120 120 0 1 1 0-240 120 120 0 1 1 0 240z"]
-};
 var faCircle = {
   prefix: "fas",
   iconName: "circle",
@@ -31463,11 +31448,6 @@ var faLink = {
   prefix: "fas",
   iconName: "link",
   icon: [576, 512, [128279, "chain"], "f0c1", "M419.5 96c-16.6 0-32.7 4.5-46.8 12.7-15.8-16-34.2-29.4-54.5-39.5 28.2-24 64.1-37.2 101.3-37.2 86.4 0 156.5 70 156.5 156.5 0 41.5-16.5 81.3-45.8 110.6l-71.1 71.1c-29.3 29.3-69.1 45.8-110.6 45.8-86.4 0-156.5-70-156.5-156.5 0-1.5 0-3 .1-4.5 .5-17.7 15.2-31.6 32.9-31.1s31.6 15.2 31.1 32.9c0 .9 0 1.8 0 2.6 0 51.1 41.4 92.5 92.5 92.5 24.5 0 48-9.7 65.4-27.1l71.1-71.1c17.3-17.3 27.1-40.9 27.1-65.4 0-51.1-41.4-92.5-92.5-92.5zM275.2 173.3c-1.9-.8-3.8-1.9-5.5-3.1-12.6-6.5-27-10.2-42.1-10.2-24.5 0-48 9.7-65.4 27.1L91.1 258.2c-17.3 17.3-27.1 40.9-27.1 65.4 0 51.1 41.4 92.5 92.5 92.5 16.5 0 32.6-4.4 46.7-12.6 15.8 16 34.2 29.4 54.6 39.5-28.2 23.9-64 37.2-101.3 37.2-86.4 0-156.5-70-156.5-156.5 0-41.5 16.5-81.3 45.8-110.6l71.1-71.1c29.3-29.3 69.1-45.8 110.6-45.8 86.6 0 156.5 70.6 156.5 156.9 0 1.3 0 2.6 0 3.9-.4 17.7-15.1 31.6-32.8 31.2s-31.6-15.1-31.2-32.8c0-.8 0-1.5 0-2.3 0-33.7-18-63.3-44.8-79.6z"]
-};
-var faCircleUser = {
-  prefix: "fas",
-  iconName: "circle-user",
-  icon: [512, 512, [62142, "user-circle"], "f2bd", "M399 384.2C376.9 345.8 335.4 320 288 320l-64 0c-47.4 0-88.9 25.8-111 64.2 35.2 39.2 86.2 63.8 143 63.8s107.8-24.7 143-63.8zM0 256a256 256 0 1 1 512 0 256 256 0 1 1 -512 0zm256 16a72 72 0 1 0 0-144 72 72 0 1 0 0 144z"]
 };
 var faRectangleList = {
   prefix: "fas",
@@ -31488,11 +31468,6 @@ var faRightFromBracket = {
   prefix: "fas",
   iconName: "right-from-bracket",
   icon: [512, 512, ["sign-out-alt"], "f2f5", "M505 273c9.4-9.4 9.4-24.6 0-33.9L361 95c-6.9-6.9-17.2-8.9-26.2-5.2S320 102.3 320 112l0 80-112 0c-26.5 0-48 21.5-48 48l0 32c0 26.5 21.5 48 48 48l112 0 0 80c0 9.7 5.8 18.5 14.8 22.2s19.3 1.7 26.2-5.2L505 273zM160 96c17.7 0 32-14.3 32-32s-14.3-32-32-32L96 32C43 32 0 75 0 128L0 384c0 53 43 96 96 96l64 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-64 0c-17.7 0-32-14.3-32-32l0-256c0-17.7 14.3-32 32-32l64 0z"]
-};
-var faUserTag = {
-  prefix: "fas",
-  iconName: "user-tag",
-  icon: [640, 512, [], "f507", "M256.1 8a120 120 0 1 1 0 240 120 120 0 1 1 0-240zM226.4 304l59.4 0c6.7 0 13.2 .4 19.7 1.1-.9 4.9-1.4 9.9-1.4 15l0 92.1c0 25.5 10.1 49.9 28.1 67.9l31.9 31.9-286.3 0c-16.4 0-29.7-13.3-29.7-29.7 0-98.5 79.8-178.3 178.3-178.3zM352.1 412.2l0-92.1c0-17.7 14.3-32 32-32l92.1 0c12.7 0 24.9 5.1 33.9 14.1l96 96c18.7 18.7 18.7 49.1 0 67.9l-76.1 76.1c-18.7 18.7-49.1 18.7-67.9 0l-96-96c-9-9-14.1-21.2-14.1-33.9zm104-44.2a24 24 0 1 0 -48 0 24 24 0 1 0 48 0z"]
 };
 var faArrowUp = {
   prefix: "fas",
@@ -31524,11 +31499,6 @@ var faCheck = {
   iconName: "check",
   icon: [448, 512, [10003, 10004], "f00c", "M434.8 70.1c14.3 10.4 17.5 30.4 7.1 44.7l-256 352c-5.5 7.6-14 12.3-23.4 13.1s-18.5-2.7-25.1-9.3l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l101.5 101.5 234-321.7c10.4-14.3 30.4-17.5 44.7-7.1z"]
 };
-var faUserLock = {
-  prefix: "fas",
-  iconName: "user-lock",
-  icon: [576, 512, [], "f502", "M224 8a120 120 0 1 1 0 240 120 120 0 1 1 0-240zM194.3 304l59.4 0c29.7 0 57.7 7.3 82.3 20.1l0 4.3c-19.6 17.6-32 43.1-32 71.5l0 96c0 5.5 .5 10.9 1.3 16.1L45.7 512C29.3 512 16 498.7 16 482.3 16 383.8 95.8 304 194.3 304zm301.7 .1c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 47.9 64 0 0-47.9zM352 400c0-20.9 13.4-38.7 32-45.3l0-50.6c0-44.2 35.8-80 80-80s80 35.8 80 80l0 50.6c18.6 6.6 32 24.4 32 45.3l0 96c0 26.5-21.5 48-48 48l-128 0c-26.5 0-48-21.5-48-48l0-96z"]
-};
 var faHouse = {
   prefix: "fas",
   iconName: "house",
@@ -31538,11 +31508,6 @@ var faSliders = {
   prefix: "fas",
   iconName: "sliders",
   icon: [512, 512, ["sliders-h"], "f1de", "M32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 224zm0 160c-17.7 0-32 14.3-32 32s14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384z"]
-};
-var faUser = {
-  prefix: "fas",
-  iconName: "user",
-  icon: [448, 512, [128100, 62144, 62470, "user-alt", "user-large"], "f007", "M224 248a120 120 0 1 0 0-240 120 120 0 1 0 0 240zm-29.7 56C95.8 304 16 383.8 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-98.5-79.8-178.3-178.3-178.3l-59.4 0z"]
 };
 var faTicket = {
   prefix: "fas",
@@ -31593,11 +31558,6 @@ var faCubes = {
   prefix: "fas",
   iconName: "cubes",
   icon: [512, 512, [], "f1b3", "M284-1.3c-17.3-10-38.7-10-56 0L143.8 47.3c-17.3 10-28 28.5-28 48.5l0 101.9-88.3 51c-17.3 10-28 28.5-28 48.5l0 97.3c0 20 10.7 38.5 28 48.5l84.3 48.6c17.3 10 38.7 10 56 0l88.3-51 88.3 51c17.3 10 38.7 10 56 0L484.5 443c17.3-10 28-28.5 28-48.5l0-97.3c0-20-10.7-38.5-28-48.5l-88.3-51 0-101.9c0-20-10.7-38.5-28-48.5L284-1.3zM232 292.6l0 106.5-88.3 51c-1.2 .7-2.6 1.1-4 1.1l0-105.3 92.3-53.3zm231.4 .6c.7 1.2 1.1 2.6 1.1 4l0 97.3c0 2.9-1.5 5.5-4 6.9l-84.3 48.6c-1.2 .7-2.6 1.1-4 1.1l0-105.3 91.2-52.6zM348.3 95.8l0 101.9-92.3 53.3 0-106.5 91.2-52.6c.7 1.2 1.1 2.6 1.1 4z"]
-};
-var faIdCard = {
-  prefix: "fas",
-  iconName: "id-card",
-  icon: [576, 512, [62147, "drivers-license"], "f2c2", "M0 96C0 60.7 28.7 32 64 32l448 0c35.3 0 64 28.7 64 64L0 96zm0 48l576 0 0 272c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 144zM247.3 416c20.2 0 35.3-19.4 22.4-35-14.7-17.7-36.9-29-61.7-29l-64 0c-24.8 0-47 11.3-61.7 29-12.9 15.6 2.2 35 22.4 35l142.5 0zM176 312a56 56 0 1 0 0-112 56 56 0 1 0 0 112zM360 208c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l112 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-112 0z"]
 };
 var faPlug = {
   prefix: "fas",
@@ -31674,10 +31634,10 @@ var faCopy = {
   iconName: "copy",
   icon: [448, 512, [], "f0c5", "M192 0c-35.3 0-64 28.7-64 64l0 256c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-200.6c0-17.4-7.1-34.1-19.7-46.2L370.6 17.8C358.7 6.4 342.8 0 326.3 0L192 0zM64 128c-35.3 0-64 28.7-64 64L0 448c0 35.3 28.7 64 64 64l192 0c35.3 0 64-28.7 64-64l0-16-64 0 0 16-192 0 0-256 16 0 0-64-16 0z"]
 };
-var faEyeSlash = {
+var faSquarePlus = {
   prefix: "fas",
-  iconName: "eye-slash",
-  icon: [576, 512, [], "f070", "M41-24.9c-9.4-9.4-24.6-9.4-33.9 0S-2.3-.3 7 9.1l528 528c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-96.4-96.4c2.7-2.4 5.4-4.8 8-7.2 46.8-43.5 78.1-95.4 93-131.1 3.3-7.9 3.3-16.7 0-24.6-14.9-35.7-46.2-87.7-93-131.1-47.1-43.7-111.8-80.6-192.6-80.6-56.8 0-105.6 18.2-146 44.2L41-24.9zM204.5 138.7c23.5-16.8 52.4-26.7 83.5-26.7 79.5 0 144 64.5 144 144 0 31.1-9.9 59.9-26.7 83.5l-34.7-34.7c12.7-21.4 17-47.7 10.1-73.7-13.7-51.2-66.4-81.6-117.6-67.9-8.6 2.3-16.7 5.7-24 10l-34.7-34.7zM325.3 395.1c-11.9 3.2-24.4 4.9-37.3 4.9-79.5 0-144-64.5-144-144 0-12.9 1.7-25.4 4.9-37.3L69.4 139.2c-32.6 36.8-55 75.8-66.9 104.5-3.3 7.9-3.3 16.7 0 24.6 14.9 35.7 46.2 87.7 93 131.1 47.1 43.7 111.8 80.6 192.6 80.6 37.3 0 71.2-7.9 101.5-20.6l-64.2-64.2z"]
+  iconName: "square-plus",
+  icon: [448, 512, [61846, "plus-square"], "f0fe", "M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zM200 344l0-64-64 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l64 0 0-64c0-13.3 10.7-24 24-24s24 10.7 24 24l0 64 64 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-64 0 0 64c0 13.3-10.7 24-24 24s-24-10.7-24-24z"]
 };
 var faTag = {
   prefix: "fas",
@@ -31693,16 +31653,6 @@ var faBuildingColumns = {
   prefix: "fas",
   iconName: "building-columns",
   icon: [512, 512, ["bank", "institution", "museum", "university"], "f19c", "M271.9 20.2c-9.8-5.6-21.9-5.6-31.8 0l-224 128c-12.6 7.2-18.8 22-15.1 36S17.5 208 32 208l32 0 0 208 0 0-51.2 38.4C4.7 460.4 0 469.9 0 480 0 497.7 14.3 512 32 512l448 0c17.7 0 32-14.3 32-32 0-10.1-4.7-19.6-12.8-25.6l-51.2-38.4 0-208 32 0c14.5 0 27.2-9.8 30.9-23.8s-2.5-28.8-15.1-36l-224-128zM400 208l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zm-112 0l0 208-64 0 0-208 64 0zM256 96a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"]
-};
-var faUserSecret = {
-  prefix: "fas",
-  iconName: "user-secret",
-  icon: [448, 512, [128373], "f21b", "M171-16c-36.4 0-57.8 58.3-68.3 112L72 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l24 0 0 32c0 17 3.3 33.2 9.3 48l-9.3 0 0 0-20.5 0c-15.2 0-27.5 12.3-27.5 27.5 0 3 .5 5.9 1.4 8.7l28.9 86.6C40.2 379.6 16 428.1 16 482.3 16 498.7 29.3 512 45.7 512l356.6 0c16.4 0 29.7-13.3 29.7-29.7 0-54.2-24.2-102.7-62.3-135.4l28.9-86.6c.9-2.8 1.4-5.7 1.4-8.7 0-15.2-12.3-27.5-27.5-27.5l-20.5 0 0 0-9.3 0c6-14.8 9.3-31 9.3-48l0-32 24 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-30.7 0c-10.4-53.7-31.9-112-68.3-112-9.6 0-19 3.9-27.5 8.2-8.2 4.1-18.4 7.8-25.5 7.8s-17.3-3.7-25.5-7.8C190-12.1 180.6-16 171-16zm93.7 484.4l-24.8-70.9 27.9-32.5c2.7-3.2 4.2-7.2 4.2-11.4 0-9.7-7.8-17.5-17.5-17.5l-61 0c-9.7 0-17.5 7.8-17.5 17.5 0 4.2 1.5 8.2 4.2 11.4l27.9 32.5-24.8 70.9-57-180.4 35.7 0c18.4 10.2 39.5 16 62 16s43.6-5.8 62-16l35.7 0-57 180.4zM224 256c-34.7 0-64.2-22.1-75.3-53 5.7 3.2 12.3 5 19.3 5l12.4 0c16.5 0 31.1-10.6 36.3-26.2 2.3-7 12.2-7 14.5 0 5.2 15.6 19.9 26.2 36.3 26.2l12.4 0c7 0 13.6-1.8 19.3-5-11.1 30.9-40.6 53-75.3 53z"]
-};
-var faUserGear = {
-  prefix: "fas",
-  iconName: "user-gear",
-  icon: [640, 512, ["user-cog"], "f4fe", "M256.5 8a120 120 0 1 1 0 240 120 120 0 1 1 0-240zM226.7 304l59.4 0 1.5 0c-12.9 26.8-7.8 58.2 11.5 79.5-20.2 22.3-24.8 55.8-9.4 83.4l22.5 40.4c.9 1.6 1.9 3.2 2.9 4.7l-237 0c-16.4 0-29.7-13.3-29.7-29.7 0-98.5 79.8-178.3 178.3-178.3zm205.9-56.4c0-13.3 10.7-24 24-24l48 0c13.3 0 24 10.7 24 24l0 6.1c0 18.9 24.1 32.8 40.5 23.4l5-2.9c11.6-6.7 26.5-2.6 33 9.1l22.4 40.2c6.2 11.2 2.6 25.2-8.2 32l-4.7 2.9c-16.2 10.1-16.2 39.9 0 50.1l4.6 2.9c10.8 6.8 14.5 20.8 8.3 32L607 483.8c-6.5 11.7-21.4 15.9-33 9.1l-4.9-2.9c-16.4-9.5-40.5 4.5-40.5 23.4l0 6.1c0 13.3-10.7 24-24 24l-48 0c-13.3 0-24-10.7-24-24l0-5.9c0-19-24.2-33-40.7-23.5l-4.8 2.8c-11.6 6.7-26.4 2.6-33-9.1l-22.6-40.4c-6.2-11.2-2.6-25.3 8.3-32.1l4.4-2.7c16.3-10.1 16.3-40.1 0-50.2l-4.5-2.8c-10.9-6.8-14.5-20.9-8.3-32.1l22.5-40.3c6.5-11.7 21.4-15.8 32.9-9.1l4.8 2.8c16.5 9.5 40.7-4.5 40.7-23.5l0-5.9zm99.9 136.2a52 52 0 1 0 -104 0 52 52 0 1 0 104 0z"]
 };
 var faArrowDown = {
   prefix: "fas",
@@ -31753,6 +31703,11 @@ var faLayerGroup = {
   prefix: "fas",
   iconName: "layer-group",
   icon: [512, 512, [], "f5fd", "M232.5 5.2c14.9-6.9 32.1-6.9 47 0l218.6 101c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 149.8C5.4 145.8 0 137.3 0 128s5.4-17.9 13.9-21.8L232.5 5.2zM48.1 218.4l164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 277.8C5.4 273.8 0 265.3 0 256s5.4-17.9 13.9-21.8l34.1-15.8zM13.9 362.2l34.1-15.8 164.3 75.9c27.7 12.8 59.6 12.8 87.3 0l164.3-75.9 34.1 15.8c8.5 3.9 13.9 12.4 13.9 21.8s-5.4 17.9-13.9 21.8l-218.6 101c-14.9 6.9-32.1 6.9-47 0L13.9 405.8C5.4 401.8 0 393.3 0 384s5.4-17.9 13.9-21.8z"]
+};
+var faShield = {
+  prefix: "fas",
+  iconName: "shield",
+  icon: [512, 512, [128737, "shield-blank"], "f132", "M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0z"]
 };
 const admin = typeof memberglut_admin !== "undefined" ? memberglut_admin : {};
 const _pg = admin.pages || {
@@ -31816,10 +31771,10 @@ const CURRENT = {
 };
 const CORE_MENU = [
   { key: "dashboard", label: __("Dashboard", "memberglut"), icon: faGaugeHigh, href: _pg.dashboard },
-  { key: "members", label: __("Members", "memberglut"), icon: faUsers, href: _pg.members },
+  { key: "members", label: __("Members", "memberglut"), icon: faRectangleList, href: _pg.members },
   { key: "plans", label: __("Membership Plans", "memberglut"), icon: faLayerGroup, href: _pg.plans },
   { key: "rules", label: __("Content Rules", "memberglut"), icon: faShieldHalved, href: _pg.rules },
-  { key: "roles", label: __("Roles & Capabilities", "memberglut"), icon: faUserGear, href: _pg.roles },
+  { key: "roles", label: __("Roles & Capabilities", "memberglut"), icon: faGear, href: _pg.roles },
   { key: "payments", label: __("Payments", "memberglut"), icon: faCreditCard, href: _pg.payments },
   { key: "coupons", label: __("Coupons", "memberglut"), icon: faTicket, href: _pg.coupons },
   { key: "emails", label: __("Emails", "memberglut"), icon: faEnvelope, href: _pg.emails },
@@ -32046,7 +32001,7 @@ export {
   _toArray as ay,
   _toConsumableArray$1 as az,
   App as b,
-  faRightToBracket as b$,
+  faRotateLeft as b$,
   faArrowsTurnRight as b0,
   faBan as b1,
   faBars as b2,
@@ -32062,28 +32017,28 @@ export {
   faGlobe as bC,
   faHourglassEnd as bD,
   faHourglassHalf as bE,
-  faIdCard as bF,
-  faInfinity as bG,
-  faKey as bH,
-  faLayerGroup as bI,
-  faLink as bJ,
-  faLock as bK,
-  faMagnifyingGlass as bL,
-  faMessage as bM,
-  faMinus as bN,
-  faMoneyBill as bO,
-  faNoteSticky as bP,
-  faPalette as bQ,
-  faPaperPlane as bR,
-  faPen as bS,
-  faPenToSquare as bT,
-  faPeopleGroup as bU,
-  faPlug as bV,
-  faPlus as bW,
-  faPuzzlePiece as bX,
-  faRectangleList as bY,
-  faRepeat as bZ,
-  faRightFromBracket as b_,
+  faInfinity as bF,
+  faKey as bG,
+  faLayerGroup as bH,
+  faLink as bI,
+  faLock as bJ,
+  faMagnifyingGlass as bK,
+  faMessage as bL,
+  faMinus as bM,
+  faMoneyBill as bN,
+  faNoteSticky as bO,
+  faPalette as bP,
+  faPaperPlane as bQ,
+  faPen as bR,
+  faPenToSquare as bS,
+  faPlug as bT,
+  faPlus as bU,
+  faPuzzlePiece as bV,
+  faRectangleList as bW,
+  faRepeat as bX,
+  faRightFromBracket as bY,
+  faRightToBracket as bZ,
+  faRotate as b_,
   faCalendarPlus as ba,
   faChartLine as bb,
   faCheck as bc,
@@ -32091,189 +32046,180 @@ export {
   faCircle as be,
   faCircleCheck as bf,
   faCircleInfo as bg,
-  faCircleUser as bh,
-  faClockRotateLeft as bi,
-  faCode as bj,
-  faCopy as bk,
-  faCreditCard as bl,
-  faCrown as bm,
-  faCubes as bn,
-  faEllipsis as bo,
-  faEnvelope as bp,
-  faEnvelopeCircleCheck as bq,
-  faEnvelopesBulk as br,
-  faEraser as bs,
-  faEye as bt,
-  faEyeSlash as bu,
+  faClipboard as bh,
+  faClock as bi,
+  faClockRotateLeft as bj,
+  faCode as bk,
+  faCopy as bl,
+  faCreditCard as bm,
+  faCrown as bn,
+  faCubes as bo,
+  faDoorOpen as bp,
+  faEllipsis as bq,
+  faEnvelope as br,
+  faEnvelopeCircleCheck as bs,
+  faEnvelopesBulk as bt,
+  faEraser as bu,
   faFileExport as bv,
   faFileImport as bw,
   faFileLines$1 as bx,
   faFloppyDisk as by,
   faFolderTree as bz,
   AppConfigContext as c,
-  getDOM as c$,
-  faRotate as c0,
-  faRotateLeft as c1,
-  faSackDollar as c2,
-  faScaleBalanced as c3,
-  faShieldHalved as c4,
+  getTargetScrollBarSize as c$,
+  faSackDollar as c0,
+  faScaleBalanced as c1,
+  faShield as c2,
+  faShieldHalved as c3,
+  faSitemap as c4,
   faSliders as c5,
-  faStar as c6,
-  faTableCellsLarge as c7,
-  faTableColumns as c8,
-  faTableList as c9,
-  genCollapseMotion as cA,
-  genColorMapToken as cB,
-  genCompactItemStyle as cC,
-  genComponentStyleHook as cD,
-  genControlHeight as cE,
-  genDisabledStyle as cF,
-  genFilledGroupStyle as cG,
-  genFilledStyle as cH,
-  genFocusOutline as cI,
-  genFocusStyle as cJ,
-  genFontMapToken as cK,
-  genInputGroupStyle as cL,
-  genInputSmallStyle as cM,
-  genModalMaskStyle as cN,
-  genOutlinedGroupStyle as cO,
-  genOutlinedStyle as cP,
-  genPlaceholderStyle as cQ,
-  genStyleHooks as cR,
-  genSubStyleComponent as cS,
-  genUnderlinedStyle as cT,
-  generate$1 as cU,
-  generateColor$1 as cV,
-  generateColor2 as cW,
-  get as cX,
-  getAllowClear as cY,
-  getColorAlpha as cZ,
-  getComputedToken$1 as c_,
-  faTag as ca,
-  faTags as cb,
-  faTrash as cc,
-  faTrashCan as cd,
-  faTriangleExclamation as ce,
-  faUser as cf,
-  faUserCheck as cg,
-  faUserClock as ch,
-  faUserGear as ci,
-  faUserLock as cj,
-  faUserPen as ck,
-  faUserPlus as cl,
-  faUserSecret as cm,
-  faUserShield as cn,
-  faUserTag as co,
-  faUserXmark as cp,
-  faUsers as cq,
-  faVial as cr,
-  faWandMagicSparkles as cs,
-  faXmark as ct,
-  fillRef as cu,
-  formatToken as cv,
-  genAlphaColor as cw,
-  genBaseOutlinedStyle as cx,
-  genBasicInputStyle as cy,
-  genBorderlessStyle as cz,
+  faSquareCheck as c6,
+  faSquarePlus as c7,
+  faSquareXmark as c8,
+  faStar as c9,
+  genFocusStyle as cA,
+  genFontMapToken as cB,
+  genInputGroupStyle as cC,
+  genInputSmallStyle as cD,
+  genModalMaskStyle as cE,
+  genOutlinedGroupStyle as cF,
+  genOutlinedStyle as cG,
+  genPlaceholderStyle as cH,
+  genStyleHooks as cI,
+  genSubStyleComponent as cJ,
+  genUnderlinedStyle as cK,
+  generate$1 as cL,
+  generateColor$1 as cM,
+  generateColor2 as cN,
+  get as cO,
+  getAllowClear as cP,
+  getColorAlpha as cQ,
+  getComputedToken$1 as cR,
+  getDOM as cS,
+  getDefaultExportFromCjs as cT,
+  getGradientPercentColor as cU,
+  getMergedStatus as cV,
+  getNodeRef as cW,
+  getRoundNumber2 as cX,
+  getScrollBarSize as cY,
+  getShadowRoot as cZ,
+  getStatusClassNames as c_,
+  faTableCellsLarge as ca,
+  faTableColumns as cb,
+  faTableList as cc,
+  faTag as cd,
+  faTags as ce,
+  faTrash as cf,
+  faTrashCan as cg,
+  faTriangleExclamation as ch,
+  faVial as ci,
+  faWandMagicSparkles as cj,
+  faXmark as ck,
+  fillRef as cl,
+  formatToken as cm,
+  genAlphaColor as cn,
+  genBaseOutlinedStyle as co,
+  genBasicInputStyle as cp,
+  genBorderlessStyle as cq,
+  genCollapseMotion as cr,
+  genColorMapToken as cs,
+  genCompactItemStyle as ct,
+  genComponentStyleHook as cu,
+  genControlHeight as cv,
+  genDisabledStyle as cw,
+  genFilledGroupStyle as cx,
+  genFilledStyle as cy,
+  genFocusOutline as cz,
   Button as d,
-  useForm as d$,
-  getDefaultExportFromCjs as d0,
-  getGradientPercentColor as d1,
-  getMergedStatus as d2,
-  getNodeRef as d3,
-  getRoundNumber2 as d4,
-  getScrollBarSize as d5,
-  getShadowRoot as d6,
-  getStatusClassNames as d7,
-  getTargetScrollBarSize as d8,
-  getTransitionName as d9,
-  presetPrimaryColors as dA,
-  queryArg as dB,
-  reactDomExports as dC,
-  reactExports as dD,
-  renderCloseIcon as dE,
-  replaceElement as dF,
-  resetComponent as dG,
-  resetIcon as dH,
-  resolveOnChange as dI,
-  seedToken as dJ,
-  set as dK,
-  supportNodeRef as dL,
-  supportRef as dM,
-  textEllipsis as dN,
-  toArray$2 as dO,
-  toHexFormat as dP,
-  triggerFocus as dQ,
-  unit$1 as dR,
-  unstableSetRender as dS,
-  useCSSVarCls as dT,
-  useClosable as dU,
-  useColStyle as dV,
-  useCompactItemContext as dW,
-  useComponentConfig as dX,
-  useComposeRef as dY,
-  useCount as dZ,
-  useEvent as d_,
-  globalConfig as da,
-  gold as db,
-  index as dc,
-  initCollapseMotion as dd,
-  initComponentToken as de,
-  initFadeMotion as df,
-  initInputToken as dg,
-  initMotion as dh,
-  initZoomMotion as di,
-  isDOM as dj,
-  isEqual as dk,
-  isFragment as dl,
-  isVisible as dm,
-  jsxRuntimeExports as dn,
-  link as dp,
-  locale as dq,
-  locale$3 as dr,
-  localeValues as ds,
-  merge as dt,
-  mergeProps as du,
-  modalGlobalConfig as dv,
-  omit as dw,
-  operationUnit as dx,
-  pickAttrs as dy,
-  pickClosable as dz,
+  useMessage as d$,
+  getTransitionName as d0,
+  globalConfig as d1,
+  gold as d2,
+  index as d3,
+  initCollapseMotion as d4,
+  initComponentToken as d5,
+  initFadeMotion as d6,
+  initInputToken as d7,
+  initMotion as d8,
+  initZoomMotion as d9,
+  seedToken as dA,
+  set as dB,
+  supportNodeRef as dC,
+  supportRef as dD,
+  textEllipsis as dE,
+  toArray$2 as dF,
+  toHexFormat as dG,
+  triggerFocus as dH,
+  unit$1 as dI,
+  unstableSetRender as dJ,
+  useCSSVarCls as dK,
+  useClosable as dL,
+  useColStyle as dM,
+  useCompactItemContext as dN,
+  useComponentConfig as dO,
+  useComposeRef as dP,
+  useCount as dQ,
+  useEvent as dR,
+  useForm as dS,
+  useId as dT,
+  useInternalMessage as dU,
+  useInternalNotification as dV,
+  useLayoutEffect as dW,
+  useLayoutUpdateEffect as dX,
+  useLocale as dY,
+  useMemo as dZ,
+  useMergedState as d_,
+  isDOM as da,
+  isEqual as db,
+  isFragment as dc,
+  isVisible as dd,
+  jsxRuntimeExports as de,
+  link as df,
+  locale as dg,
+  locale$3 as dh,
+  localeValues as di,
+  merge as dj,
+  mergeProps as dk,
+  modalGlobalConfig as dl,
+  omit as dm,
+  operationUnit as dn,
+  pickAttrs as dp,
+  pickClosable as dq,
+  presetPrimaryColors as dr,
+  queryArg as ds,
+  reactDomExports as dt,
+  reactExports as du,
+  renderCloseIcon as dv,
+  replaceElement as dw,
+  resetComponent as dx,
+  resetIcon as dy,
+  resolveOnChange as dz,
   CSSMotionList as e,
-  useId as e0,
-  useInternalMessage as e1,
-  useInternalNotification as e2,
-  useLayoutEffect as e3,
-  useLayoutUpdateEffect as e4,
-  useLocale as e5,
-  useMemo as e6,
-  useMergedState as e7,
-  useMessage as e8,
-  useModal as e9,
-  useNotification as ea,
-  useRemovePasswordTimeout as eb,
-  useRowStyle as ec,
-  useSafeState as ed,
-  useSharedStyle as ee,
-  useSize as ef,
-  useStyle$4 as eg,
-  useStyle$1 as eh,
-  useToken as ei,
-  useVariant as ej,
-  useWatch as ek,
-  useZIndex as el,
-  version$1 as em,
-  warning$2 as en,
-  warningOnce as eo,
-  withConfirm as ep,
-  withError as eq,
-  withInfo as er,
-  withSuccess as es,
-  withWarn as et,
-  wrapPromiseFn as eu,
-  wrapperRaf as ev,
-  zIndexContext as ew,
-  zoomIn as ex,
+  useModal as e0,
+  useNotification as e1,
+  useRemovePasswordTimeout as e2,
+  useRowStyle as e3,
+  useSafeState as e4,
+  useSharedStyle as e5,
+  useSize as e6,
+  useStyle$4 as e7,
+  useStyle$1 as e8,
+  useToken as e9,
+  useVariant as ea,
+  useWatch as eb,
+  useZIndex as ec,
+  version$1 as ed,
+  warning$2 as ee,
+  warningOnce as ef,
+  withConfirm as eg,
+  withError as eh,
+  withInfo as ei,
+  withSuccess as ej,
+  withWarn as ek,
+  wrapPromiseFn as el,
+  wrapperRaf as em,
+  zIndexContext as en,
+  zoomIn as eo,
   Collapse$1 as f,
   Color as g,
   ColorBlock as h,

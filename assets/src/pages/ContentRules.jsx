@@ -3,9 +3,9 @@ import { __, sprintf } from '@wordpress/i18n';
 import { App, Table, Button, Switch, Tag, Popconfirm, Input, Tabs } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faPlus, faPenToSquare, faCopy, faTrashCan, faMagnifyingGlass, faGlobe, faFileLines, faFolderTree, faLink,
-  faCubes, faBars, faCode, faUserLock, faRightToBracket, faArrowRightFromBracket, faMessage, faShieldHalved,
-  faBoxArchive, faUserPen, faTableColumns, faSliders,
+  faPlus, faPenToSquare, faCopy, faTrashCan, faMagnifyingGlass, faGlobe, faFileLines,
+  faFolderTree, faLink, faCubes, faBars, faCode, faLock, faRightToBracket,
+  faArrowRightFromBracket, faMessage, faShieldHalved, faBoxArchive, faTableColumns, faSliders,
 } from '@fortawesome/free-solid-svg-icons';
 import Page, { PageHeader, StatCard } from '../components/Page';
 import { link } from '../components/adminData';
@@ -15,7 +15,7 @@ import { L, planById, roleName } from '../services/lookups';
 
 export const PROTECT_ICON = {
   site: faGlobe, post_type: faFileLines, pages: faFileLines, posts: faFileLines, children: faFileLines,
-  taxonomy: faFolderTree, archive: faBoxArchive, author: faUserPen, template: faTableColumns, url: faLink,
+  taxonomy: faFolderTree, archive: faBoxArchive, author: faPenToSquare, template: faTableColumns, url: faLink,
 };
 
 const ACTION_LABEL = {
@@ -108,7 +108,7 @@ function ContentRules() {
       <div className="mg-stats-row">
         <StatCard icon={<FontAwesomeIcon icon={faShieldHalved} />} label={__( 'Active rules', 'memberglut' )} value={stats ? stats.active : '…'} />
         <StatCard icon={<FontAwesomeIcon icon={faFileLines} />} label={__( 'Protected posts & pages', 'memberglut' )} value={stats ? stats.protected.toLocaleString() : '…'} hint={__( 'by rules + per-post settings', 'memberglut' )} />
-        <StatCard icon={<FontAwesomeIcon icon={faUserLock} />} label={__( 'Blocked views (7 days)', 'memberglut' )} value={stats ? stats.views.toLocaleString() : '…'} hint={__( 'visitors who saw a paywall', 'memberglut' )} />
+        <StatCard icon={<FontAwesomeIcon icon={faLock} />} label={__( 'Blocked views (7 days)', 'memberglut' )} value={stats ? stats.views.toLocaleString() : '…'} hint={__( 'visitors who saw a paywall', 'memberglut' )} />
         <StatCard icon={<FontAwesomeIcon icon={faRightToBracket} />} label={__( 'Joined after a paywall', 'memberglut' )} value={stats ? stats.conversions : '…'} hint={stats ? sprintf( __( '%s%% conversion', 'memberglut' ), stats.rate ) : ''} trend="up" />
       </div>
 

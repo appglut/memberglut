@@ -5,8 +5,8 @@ import {
 } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faFileExport, faFileImport, faMagnifyingGlass, faTrashCan, faCircleCheck, faTriangleExclamation,
-  faUsers, faGear, faUserGear, faRotate, faBroom, faHourglassEnd, faCalculator, faEraser, faCopy,
+  faFileExport, faFileImport, faMagnifyingGlass, faTrashCan, faCircleCheck, faTriangleExclamation, faRectangleList,
+  faGear, faRotate, faBroom, faHourglassEnd, faCalculator, faEraser, faCopy,
 } from '@fortawesome/free-solid-svg-icons';
 import Page, { PageHeader } from '../components/Page';
 import { queryArg } from '../components/adminData';
@@ -119,7 +119,7 @@ function ImportExport() {
   return (
     <div className="mg-tools-grid">
       <div className="mg-card mg-tools-card">
-        <div className="mg-tool-h"><FontAwesomeIcon icon={faUsers} /> {__( 'Export members', 'memberglut' )}</div>
+        <div className="mg-tool-h"><FontAwesomeIcon icon={faRectangleList} /> {__( 'Export members', 'memberglut' )}</div>
         <p className="mg-mig-intro">{__( 'A CSV with profile fields, plans, dates, status and lifetime value. Opens in Excel or Google Sheets.', 'memberglut' )}</p>
         <Select mode="multiple" value={plans} onChange={setPlans} options={planOptions()} placeholder={__( 'All plans', 'memberglut' )} style={{ width: '100%', marginBottom: 10 }} />
         <Checkbox checked={customFields} onChange={(e) => setCustomFields(e.target.checked)}>{__( 'Include custom fields', 'memberglut' )}</Checkbox><br />
@@ -128,7 +128,7 @@ function ImportExport() {
       </div>
 
       <div className="mg-card mg-tools-card">
-        <div className="mg-tool-h"><FontAwesomeIcon icon={faUserGear} /> {__( 'Turn existing users into members', 'memberglut' )}</div>
+        <div className="mg-tool-h"><FontAwesomeIcon icon={faGear} /> {__( 'Turn existing users into members', 'memberglut' )}</div>
         <p className="mg-mig-intro">{__( 'Give a plan to every WordPress user who has a role. Users who already have the plan are skipped.', 'memberglut' )}</p>
         <div className="mg-inline-form">
           <span>{__( 'Users with role', 'memberglut' )}</span>

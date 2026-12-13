@@ -65,7 +65,38 @@ function memberglut_is_pro() {
  * @return string
  */
 function memberglut_get_pro_url() {
-	return 'https://appglut.com/memberglut-pro/';
+	return 'https://www.appglut.com/memberglut/#pricing';
+}
+
+/**
+ * A member's avatar: their picture when they have one, otherwise their initials (no figure placeholder).
+ *
+ * @param int    $user_id User.
+ * @param int    $size    Width and height in pixels.
+ * @param string $class   Extra CSS class.
+ * @return string Escaped HTML, empty for an unknown user.
+ */
+function memberglut_avatar( $user_id, $size = 64, $class = '' ) {
+	$user = get_userdata( (int) $user_id );
+	if ( ! $user ) {
+		return '';
+	}
+	$initials = '';
+	foreach ( array_slice( preg_split( '/\s+/', trim( $user->display_name ), -1, PREG_SPLIT_NO_EMPTY ), 0, 2 ) as $word ) {
+		$initials .= mb_substr( $word, 0, 1 );
+	}
+	$initials = function_exists( 'mb_strtoupper' ) ? mb_strtoupper( $initials ) : strtoupper( $initials );
+	// "blank" is a transparent picture, so the initials show through when the member has none.
+	$image = get_avatar( $user->ID, $size, 'blank' );
+
+	return sprintf(
+		'<span class="mg-avatar %1$s" style="width:%2$dpx;height:%2$dpx;font-size:%3$dpx">%4$s%5$s</span>',
+		esc_attr( $class ),
+		(int) $size,
+		(int) round( $size * .36 ),
+		esc_html( $initials ),
+		(string) $image
+	);
 }
 
 /**

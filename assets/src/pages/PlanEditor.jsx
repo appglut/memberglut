@@ -3,8 +3,9 @@ import { __, sprintf } from '@wordpress/i18n';
 import { App, Spin, Button, Tag, AutoComplete, Alert } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faCircleInfo, faTag, faHourglassHalf, faKey, faArrowUpWideShort, faUserPlus, faChevronLeft,
-  faArrowUp, faArrowDown, faGift, faCalendarDays, faInfinity, faRepeat, faMoneyBill, faCalendarCheck,
+  faCircleInfo, faTag, faHourglassHalf, faKey, faArrowUpWideShort, faSquarePlus, faChevronLeft,
+  faArrowUp, faArrowDown, faGift, faCalendarDays, faInfinity, faRepeat, faMoneyBill,
+  faCalendarCheck,
 } from '@fortawesome/free-solid-svg-icons';
 import Page from '../components/Page';
 import SettingsPanel, { CopyCode } from '../components/SettingsPanel';
@@ -186,7 +187,7 @@ const SECTIONS = [
     render: (ctx) => <UpgradeOrder {...ctx} />,
   },
   {
-    key: 'signup', title: __( 'Sign-up', 'memberglut' ), icon: faUserPlus, desc: __( 'The form, approval and the page members see after joining.', 'memberglut' ), fields: [
+    key: 'signup', title: __( 'Sign-up', 'memberglut' ), icon: faSquarePlus, desc: __( 'The form, approval and the page members see after joining.', 'memberglut' ), fields: [
       { key: 'form', type: 'select', label: __( 'Registration form', 'memberglut' ), tip: __( 'Edit forms in Forms & Pages.', 'memberglut' ), options: formOptions },
       { key: 'approval', type: 'select', label: __( 'Approval', 'memberglut' ), tip: __( 'Overrides Global Settings › Login & registration › New account approval for people joining this plan.', 'memberglut' ), options: [{ value: 'inherit', label: __( 'Use the global setting', 'memberglut' ) }, { value: 'auto', label: __( 'Automatic', 'memberglut' ) }, { value: 'email', label: __( 'Email confirmation', 'memberglut' ) }, { value: 'admin', label: __( 'Admin approval', 'memberglut' ) }] },
       { key: 'redirect', type: 'select', label: __( 'After joining', 'memberglut' ), tip: __( 'A “return to the page they came from” redirect (Global Settings › Redirects) still wins.', 'memberglut' ), options: [{ value: 'inherit', label: __( 'Use the global redirect', 'memberglut' ) }, { value: 'page', label: __( 'Go to a page', 'memberglut' ) }] },

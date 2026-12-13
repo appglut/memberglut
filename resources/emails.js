@@ -1,19 +1,19 @@
-import { ag as __, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, a6 as Skeleton, O as PageHeader, d as Button, dp as link, u as FontAwesomeIcon, bA as faGear, by as faFloppyDisk, cn as faUserShield, cf as faUser, bS as faPen, bt as faEye, bR as faPaperPlane, c1 as faRotateLeft } from "./chunks/client-CXQCJcAM.js";
+import { ag as __, de as jsxRuntimeExports, P as Page, b as App, du as reactExports, a6 as Skeleton, O as PageHeader, d as Button, df as link, u as FontAwesomeIcon, bA as faGear, by as faFloppyDisk, c2 as faShield, br as faEnvelope, bR as faPen, bK as faMagnifyingGlass, bQ as faPaperPlane, b$ as faRotateLeft } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { d as SmartTags } from "./chunks/SettingsPanel-Deg-9sZL.js";
-import { a6 as getEmails, aQ as saveEmails, aN as resetEmail, aK as previewEmail, b6 as testEmail } from "./chunks/api-D3pCcIhq.js";
-import "./chunks/lookups-D33jbRfC.js";
-import { S as Switch } from "./chunks/index-wb_oYAmD.js";
-import { T as Tag } from "./chunks/index-DaSLHpbg.js";
-import { S as Segmented } from "./chunks/index-B1DDnouv.js";
-import { T as TypedInputNumber } from "./chunks/index--DGdBh8_.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { M as Modal } from "./chunks/index-DbJIp47U.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
+import { d as SmartTags } from "./chunks/SettingsPanel-C71lRQ9w.js";
+import { a6 as getEmails, aQ as saveEmails, aN as resetEmail, aK as previewEmail, b6 as testEmail } from "./chunks/api-B-GsO6A3.js";
+import "./chunks/lookups-DDNN6qCJ.js";
+import { S as Switch } from "./chunks/index-Cu52Tzlv.js";
+import { T as Tag } from "./chunks/index-D5ruxSxb.js";
+import { S as Segmented } from "./chunks/index-ilCn0rNq.js";
+import { T as TypedInputNumber } from "./chunks/index-CjnHDT4I.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { M as Modal } from "./chunks/index-D4h4xRh0.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
 import "./chunks/registry-Cs5PTTmS.js";
-import "./chunks/index-Cw5hvG0g.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/index-CJsbyNxj.js";
+import "./chunks/index-CM2M8dCY.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/index-DPBlurF5.js";
 const GROUPS = [
   ["account", __("Account", "memberglut")],
   ["subscription", __("Subscription", "memberglut")],
@@ -136,7 +136,7 @@ function Emails() {
       /* @__PURE__ */ jsxRuntimeExports.jsx("aside", { className: "mg-email-list", children: GROUPS.map(([g, label]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-email-group", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-email-group-title", children: label }),
         emails.filter((e) => e.group === g).map((e) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: `mg-email-item ${e.key === current ? "active" : ""} ${!e.enabled ? "off" : ""}`, onClick: () => setCurrent(e.key), children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: e.recipient === "admin" ? faUserShield : faUser, className: "who" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: e.recipient === "admin" ? faShield : faEnvelope, className: "who" }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: e.name }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Switch, { size: "small", checked: e.enabled, onClick: (v, ev) => ev.stopPropagation(), onChange: (v) => set(e.key, { enabled: v }) })
         ] }, e.key))
@@ -161,7 +161,7 @@ function Emails() {
             ] })
           ] }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-fs-actions", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Segmented, { value: mode, onChange: setMode, options: [{ value: "edit", label: __("Edit", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faPen }) }, { value: "preview", label: __("Preview", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faEye }) }] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Segmented, { value: mode, onChange: setMode, options: [{ value: "edit", label: __("Edit", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faPen }) }, { value: "preview", label: __("Preview", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faMagnifyingGlass }) }] }),
             /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faPaperPlane }), onClick: () => setTestOpen(true), children: __("Send test", "memberglut") })
           ] })
         ] }),

@@ -6,7 +6,7 @@ import { faMagnifyingGlass, faStar, faCrown, faCheck } from '@fortawesome/free-s
 import Page from '../components/Page';
 import { PRO_GROUPS } from './proFeatures';
 
-const UPGRADE_URL = 'https://appglut.com/memberglut-pro/';
+const UPGRADE_URL = 'https://www.appglut.com/memberglut/#pricing';
 
 function ProFeatures() {
   const [q, setQ] = useState('');

@@ -1,21 +1,21 @@
-import { dB as queryArg, ag as __, bg as faCircleInfo, bB as faGift, bO as faMoneyBill, ca as faTag, bG as faInfinity, bZ as faRepeat, b9 as faCalendarDays, b8 as faCalendarCheck, bE as faHourglassHalf, bH as faKey, a$ as faArrowUpWideShort, cl as faUserPlus, dn as jsxRuntimeExports, dp as link, dD as reactExports, d as Button, u as FontAwesomeIcon, aZ as faArrowUp, aW as faArrowDown, P as Page, b as App, bd as faChevronLeft } from "./chunks/client-CXQCJcAM.js";
+import { ds as queryArg, ag as __, bg as faCircleInfo, bB as faGift, bN as faMoneyBill, cd as faTag, bF as faInfinity, bX as faRepeat, b9 as faCalendarDays, b8 as faCalendarCheck, bE as faHourglassHalf, bG as faKey, a$ as faArrowUpWideShort, c7 as faSquarePlus, de as jsxRuntimeExports, df as link, du as reactExports, d as Button, u as FontAwesomeIcon, aZ as faArrowUp, aW as faArrowDown, P as Page, b as App, bd as faChevronLeft } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { a as CopyCode, S as SettingsPanel } from "./chunks/SettingsPanel-Deg-9sZL.js";
-import { al as getPlanRules, ak as getPlan, aS as savePlan, aT as savePlanOrder } from "./chunks/api-D3pCcIhq.js";
-import { c as roleOptions$1, L, p as pageOptions, s as signupUrl } from "./chunks/lookups-D33jbRfC.js";
-import { A as Alert } from "./chunks/index-CMB2nnls.js";
-import { S as Spin } from "./chunks/index-D8lQN59U.js";
-import { T as Tag } from "./chunks/index-DaSLHpbg.js";
-import { A as AutoComplete } from "./chunks/index-RRwJoPgz.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
+import { a as CopyCode, S as SettingsPanel } from "./chunks/SettingsPanel-C71lRQ9w.js";
+import { al as getPlanRules, ak as getPlan, aS as savePlan, aT as savePlanOrder } from "./chunks/api-B-GsO6A3.js";
+import { c as roleOptions$1, L, p as pageOptions, s as signupUrl } from "./chunks/lookups-DDNN6qCJ.js";
+import { A as Alert } from "./chunks/index-BI_3zg60.js";
+import { S as Spin } from "./chunks/index-DGruVG5r.js";
+import { T as Tag } from "./chunks/index-D5ruxSxb.js";
+import { A as AutoComplete } from "./chunks/index-RYd19mpS.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
 import "./chunks/registry-Cs5PTTmS.js";
-import "./chunks/index-Cw5hvG0g.js";
-import "./chunks/index-BdEI9yZI.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/index-B1DDnouv.js";
-import "./chunks/index--DGdBh8_.js";
-import "./chunks/index-CJsbyNxj.js";
-import "./chunks/index-wb_oYAmD.js";
+import "./chunks/index-CM2M8dCY.js";
+import "./chunks/index-CEhkuBvl.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/index-ilCn0rNq.js";
+import "./chunks/index-CjnHDT4I.js";
+import "./chunks/index-DPBlurF5.js";
+import "./chunks/index-Cu52Tzlv.js";
 const NEW_PLAN = {
   name: "",
   slug: "",
@@ -253,7 +253,7 @@ const SECTIONS = [
   {
     key: "signup",
     title: __("Sign-up", "memberglut"),
-    icon: faUserPlus,
+    icon: faSquarePlus,
     desc: __("The form, approval and the page members see after joining.", "memberglut"),
     fields: [
       { key: "form", type: "select", label: __("Registration form", "memberglut"), tip: __("Edit forms in Forms & Pages.", "memberglut"), options: formOptions },

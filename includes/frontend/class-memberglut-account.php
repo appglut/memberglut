@@ -1088,7 +1088,7 @@ class MemberGlut_Account {
 			}
 			$html .= '<li class="mg-member">';
 			if ( in_array( 'avatar', $fields, true ) ) {
-				$html .= get_avatar( $u->ID, 64, '', '', array( 'class' => 'mg-member-avatar' ) );
+				$html .= memberglut_avatar( $u->ID, 64, 'mg-member-avatar' );
 			}
 			if ( in_array( 'name', $fields, true ) ) {
 				$html .= '<span class="mg-member-name">' . esc_html( $u->display_name ) . '</span>';

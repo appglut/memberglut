@@ -1,24 +1,24 @@
-import { ag as __, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, bx as faFileLines, cl as faUserPlus, b$ as faRightToBracket, bF as faIdCard, c8 as faTableColumns, bj as faCode, d as Button, u as FontAwesomeIcon, cs as faWandMagicSparkles, bc as faCheck, ce as faTriangleExclamation, a_ as faArrowUpRightFromSquare, aZ as faArrowUp, aW as faArrowDown, bK as faLock, bS as faPen, cd as faTrashCan, bW as faPlus } from "./chunks/client-CXQCJcAM.js";
+import { ag as __, de as jsxRuntimeExports, P as Page, b as App, du as reactExports, bx as faFileLines, c7 as faSquarePlus, bZ as faRightToBracket, bh as faClipboard, cb as faTableColumns, bk as faCode, d as Button, u as FontAwesomeIcon, cj as faWandMagicSparkles, bc as faCheck, ch as faTriangleExclamation, a_ as faArrowUpRightFromSquare, aZ as faArrowUp, aW as faArrowDown, bJ as faLock, bR as faPen, cg as faTrashCan, bU as faPlus } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { S as SettingsPanel, a as CopyCode } from "./chunks/SettingsPanel-Deg-9sZL.js";
-import { a9 as getFormsConfig, aR as saveFormsConfig, S as Select, T as Tooltip, x as createPages } from "./chunks/api-D3pCcIhq.js";
-import { L, b as planOptions } from "./chunks/lookups-D33jbRfC.js";
-import { c as planPrice } from "./chunks/format-CWCzI5Gp.js";
+import { S as SettingsPanel, a as CopyCode } from "./chunks/SettingsPanel-C71lRQ9w.js";
+import { a9 as getFormsConfig, aR as saveFormsConfig, S as Select, T as Tooltip, x as createPages } from "./chunks/api-B-GsO6A3.js";
+import { L, b as planOptions } from "./chunks/lookups-DDNN6qCJ.js";
+import { c as planPrice } from "./chunks/format-BWj7CE-w.js";
 import { f as fieldOptions } from "./chunks/registry-Cs5PTTmS.js";
-import { S as Spin } from "./chunks/index-D8lQN59U.js";
-import { T as Tag } from "./chunks/index-DaSLHpbg.js";
-import { A as Alert } from "./chunks/index-CMB2nnls.js";
-import { F as Form } from "./chunks/index-BsytWfIB.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { S as Switch } from "./chunks/index-wb_oYAmD.js";
-import { M as Modal } from "./chunks/index-DbJIp47U.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/index-Cw5hvG0g.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/index-B1DDnouv.js";
-import "./chunks/index--DGdBh8_.js";
-import "./chunks/index-CJsbyNxj.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
+import { S as Spin } from "./chunks/index-DGruVG5r.js";
+import { T as Tag } from "./chunks/index-D5ruxSxb.js";
+import { A as Alert } from "./chunks/index-BI_3zg60.js";
+import { F as Form } from "./chunks/index-BwMCRuJF.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { S as Switch } from "./chunks/index-Cu52Tzlv.js";
+import { M as Modal } from "./chunks/index-D4h4xRh0.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/index-CM2M8dCY.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/index-ilCn0rNq.js";
+import "./chunks/index-CjnHDT4I.js";
+import "./chunks/index-DPBlurF5.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
 const PAGE_SLOTS = [
   ["page_register", __("Registration & checkout", "memberglut"), "[memberglut_register]", __("Account fields, plan choice and payment. Plan signup links open this page.", "memberglut")],
   ["page_login", __("Login", "memberglut"), "[memberglut_login]", __("Replaces wp-login.php when “Use MemberGlut pages” is on.", "memberglut")],
@@ -241,7 +241,7 @@ function sections(extra) {
     {
       key: "register",
       title: __("Registration form", "memberglut"),
-      icon: faUserPlus,
+      icon: faSquarePlus,
       desc: __("Fields and text of the sign-up and checkout form.", "memberglut"),
       errorKeys: ["reg_fields"],
       fields: [
@@ -271,7 +271,7 @@ function sections(extra) {
     {
       key: "profile",
       title: __("Profile form", "memberglut"),
-      icon: faIdCard,
+      icon: faClipboard,
       desc: __("What members can change in My Account › Edit profile.", "memberglut"),
       fields: [
         { key: "profile_fields", type: "custom", label: __("Editable fields", "memberglut"), render: ({ value, onChange, values }) => /* @__PURE__ */ jsxRuntimeExports.jsx(Select, { mode: "multiple", value: value || [], onChange, style: { width: "100%" }, options: (values.reg_fields || []).filter((f) => !NO_PROFILE.includes(f.key)).map((f) => ({ value: f.key, label: f.label + (f.custom ? ` (${__("custom", "memberglut")})` : "") })) }) },

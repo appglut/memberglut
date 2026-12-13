@@ -206,3 +206,7 @@ form[data-plan-type]:not([data-plan-type="paid"]) .mg-agreement-paid { display: 
 .mg-period-switch.is-dark { color: #f1f5f9; }
 .mg-pricing-wrap[data-show="month"] [data-period="year"],
 .mg-pricing-wrap[data-show="year"] [data-period="month"] { display: none !important; }
+
+/* Avatars: initials, covered by the member's picture when they have one. */
+.mg-avatar { display: inline-grid; place-items: center; position: relative; flex: none; overflow: hidden; border-radius: 50%; background: #fdeaef; color: #9c1c46; font-weight: 700; line-height: 1; vertical-align: middle; }
+.mg-avatar img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; margin: 0; border-radius: 50%; }

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { App, Switch, Input, InputNumber, Button, Segmented, Skeleton, Tag, Modal } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFloppyDisk, faPaperPlane, faEye, faPen, faUser, faUserShield, faGear, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
+import { faFloppyDisk, faPaperPlane, faMagnifyingGlass, faPen, faEnvelope, faShield, faGear, faRotateLeft } from '@fortawesome/free-solid-svg-icons';
 import Page, { PageHeader } from '../components/Page';
 import { SmartTags } from '../components/SettingsPanel';
 import { link } from '../components/adminData';
@@ -117,7 +117,7 @@ function Emails() {
               <div className="mg-email-group-title">{label}</div>
               {emails.filter((e) => e.group === g).map((e) => (
                 <div key={e.key} className={`mg-email-item ${e.key === current ? 'active' : ''} ${!e.enabled ? 'off' : ''}`} onClick={() => setCurrent(e.key)}>
-                  <FontAwesomeIcon icon={e.recipient === 'admin' ? faUserShield : faUser} className="who" />
+                  <FontAwesomeIcon icon={e.recipient === 'admin' ? faShield : faEnvelope} className="who" />
                   <span>{e.name}</span>
                   <Switch size="small" checked={e.enabled} onClick={(v, ev) => ev.stopPropagation()} onChange={(v) => set(e.key, { enabled: v })} />
                 </div>
@@ -133,7 +133,7 @@ function Emails() {
               <p>{email.desc} <span className="mg-muted">· {email.recipient === 'admin' ? __( 'Sent to the admin', 'memberglut' ) : __( 'Sent to the member', 'memberglut' )}</span></p>
             </div>
             <div className="mg-fs-actions">
-              <Segmented value={mode} onChange={setMode} options={[{ value: 'edit', label: __( 'Edit', 'memberglut' ), icon: <FontAwesomeIcon icon={faPen} /> }, { value: 'preview', label: __( 'Preview', 'memberglut' ), icon: <FontAwesomeIcon icon={faEye} /> }]} />
+              <Segmented value={mode} onChange={setMode} options={[{ value: 'edit', label: __( 'Edit', 'memberglut' ), icon: <FontAwesomeIcon icon={faPen} /> }, { value: 'preview', label: __( 'Preview', 'memberglut' ), icon: <FontAwesomeIcon icon={faMagnifyingGlass} /> }]} />
               <Button icon={<FontAwesomeIcon icon={faPaperPlane} />} onClick={() => setTestOpen(true)}>{__( 'Send test', 'memberglut' )}</Button>
             </div>
           </div>

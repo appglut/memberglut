@@ -3,7 +3,8 @@
  * `top` marks the features to highlight first. Plain text only (shown to customers).
  */
 import {
-  faShieldHalved, faCreditCard, faRectangleList, faUserLock, faPeopleGroup, faEnvelopesBulk, faPlug, faBell, faChartLine,
+  faShieldHalved, faCreditCard, faRectangleList, faLock, faSitemap, faEnvelopesBulk, faPlug,
+  faBell, faChartLine,
 } from '@fortawesome/free-solid-svg-icons';
 
 export const PRO_GROUPS = [
@@ -55,7 +56,7 @@ export const PRO_GROUPS = [
     ],
   },
   {
-    key: 'login', icon: faUserLock, title: 'Login & security', features: [
+    key: 'login', icon: faLock, title: 'Login & security', features: [
       { name: 'Social login', desc: 'Sign up and log in with Google, Facebook, X, LinkedIn, Microsoft, GitHub, Amazon, Yahoo, VK and WordPress.com.', top: true },
       { name: 'Two-factor authentication', desc: 'Authenticator app or email codes, backup codes and a “remember this device” option. Require it for some roles.', top: true },
       { name: 'Passwordless login', desc: 'Members log in with a one-time link sent to their email.' },
@@ -66,7 +67,7 @@ export const PRO_GROUPS = [
     ],
   },
   {
-    key: 'community', icon: faPeopleGroup, title: 'Community', features: [
+    key: 'community', icon: faSitemap, title: 'Community', features: [
       { name: 'Advanced member directory', desc: 'Searchable directories with filters on any profile field, tags and online status, several layouts and a map view.', top: true },
       { name: 'Public profiles', desc: 'Profile pages with cover photo (upload or Unsplash), custom tabs, member tags and privacy controls.' },
       { name: 'Followers & friends', desc: 'Members follow each other and send friend requests.' },

@@ -6,7 +6,8 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faPlus, faMagnifyingGlass, faFileExport, faEnvelope, faCircleCheck, faLayerGroup, faCalendarPlus,
-  faBan, faTrashCan, faXmark, faEye, faUserCheck, faUsers, faUserClock, faHourglassEnd, faEllipsis, faPaperPlane, faUserXmark,
+  faBan, faTrashCan, faXmark, faSquareCheck, faRectangleList, faClock, faHourglassEnd,
+  faEllipsis, faPaperPlane, faSquareXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import dayjs from 'dayjs';
 import Page, { PageHeader, StatCard, StatusBadge } from '../components/Page';
@@ -168,15 +169,15 @@ function Members() {
 
   const rowActions = (r) => (
     <div className="mg-row-actions">
-      <a href={link('member_detail', { user: r.user_id })}><FontAwesomeIcon icon={faEye} /> {__( 'View', 'memberglut' )}</a>
+      <a href={link('member_detail', { user: r.user_id })}><FontAwesomeIcon icon={faMagnifyingGlass} /> {__( 'View', 'memberglut' )}</a>
       <span className="mg-action-sep">|</span>
       {!r.approved
-        ? <a onClick={() => bulk('approve', [r.id], {}, __( 'Approved', 'memberglut' ))}><FontAwesomeIcon icon={faUserCheck} /> {__( 'Approve', 'memberglut' )}</a>
+        ? <a onClick={() => bulk('approve', [r.id], {}, __( 'Approved', 'memberglut' ))}><FontAwesomeIcon icon={faSquareCheck} /> {__( 'Approve', 'memberglut' )}</a>
         : <a href={`mailto:${r.email}`}><FontAwesomeIcon icon={faEnvelope} /> {__( 'Email', 'memberglut' )}</a>}
       <span className="mg-action-sep">|</span>
       {r.account_only ? (
         <Popconfirm title={__( 'Reject this registration?', 'memberglut' )} description={__( 'The account cannot log in. The “Account rejected” email is sent if it is on.', 'memberglut' )} okButtonProps={{ danger: true }} onConfirm={() => bulk('reject', [r.id], {}, __( 'Rejected', 'memberglut' ))}>
-          <a className="mg-action-delete"><FontAwesomeIcon icon={faUserXmark} /> {__( 'Reject', 'memberglut' )}</a>
+          <a className="mg-action-delete"><FontAwesomeIcon icon={faSquareXmark} /> {__( 'Reject', 'memberglut' )}</a>
         </Popconfirm>
       ) : (
         <Popconfirm title={__( 'Remove this membership?', 'memberglut' )} description={__( 'The WordPress user and payments are kept.', 'memberglut' )} okButtonProps={{ danger: true }} onConfirm={() => bulk('remove', [r.id], {}, __( 'Membership removed', 'memberglut' ))}>
@@ -257,9 +258,9 @@ function Members() {
       />
 
       <div className="mg-stats-row">
-        <StatCard icon={<FontAwesomeIcon icon={faUsers} />} label={__( 'All members', 'memberglut' )} value={counts.all || 0} />
+        <StatCard icon={<FontAwesomeIcon icon={faRectangleList} />} label={__( 'All members', 'memberglut' )} value={counts.all || 0} />
         <StatCard icon={<FontAwesomeIcon icon={faCircleCheck} />} label={__( 'Active', 'memberglut' )} value={(counts.active || 0) + (counts.trialing || 0)} hint={sprintf( __( '%d on a free trial', 'memberglut' ), counts.trialing || 0 )} trend="up" />
-        <StatCard icon={<FontAwesomeIcon icon={faUserClock} />} label={__( 'Pending', 'memberglut' )} value={counts.pending || 0} hint={__( 'Waiting for approval or payment', 'memberglut' )} />
+        <StatCard icon={<FontAwesomeIcon icon={faClock} />} label={__( 'Pending', 'memberglut' )} value={counts.pending || 0} hint={__( 'Waiting for approval or payment', 'memberglut' )} />
         <StatCard icon={<FontAwesomeIcon icon={faHourglassEnd} />} label={__( 'Expired or canceled', 'memberglut' )} value={(counts.expired || 0) + (counts.canceled || 0)} trend="down" />
       </div>
 
@@ -275,7 +276,7 @@ function Members() {
         {selected.length > 0 ? (
           <div className="mg-bulk-bar">
             <span>{sprintf( _n( '%d selected', '%d selected', selected.length, 'memberglut' ), selected.length )}</span>
-            <Button className="mg-bulk-btn" icon={<FontAwesomeIcon icon={faUserCheck} />} onClick={() => bulk('approve', selected, {}, __( 'Approve', 'memberglut' ))}>{__( 'Approve', 'memberglut' )}</Button>
+            <Button className="mg-bulk-btn" icon={<FontAwesomeIcon icon={faSquareCheck} />} onClick={() => bulk('approve', selected, {}, __( 'Approve', 'memberglut' ))}>{__( 'Approve', 'memberglut' )}</Button>
             <Button className="mg-bulk-btn" icon={<FontAwesomeIcon icon={faLayerGroup} />} onClick={() => setPlanModal({ ids: selected.filter((id) => id > 0) })}>{__( 'Change plan', 'memberglut' )}</Button>
             <Button className="mg-bulk-btn" icon={<FontAwesomeIcon icon={faCalendarPlus} />} onClick={() => setExtendModal({ ids: selected.filter((id) => id > 0) })}>{__( 'Extend', 'memberglut' )}</Button>
             <Button className="mg-bulk-btn" icon={<FontAwesomeIcon icon={faEnvelope} />} onClick={() => setMailOpen(true)}>{__( 'Email', 'memberglut' )}</Button>

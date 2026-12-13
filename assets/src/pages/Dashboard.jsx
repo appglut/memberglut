@@ -3,8 +3,9 @@ import { __, sprintf } from '@wordpress/i18n';
 import { Button, Skeleton, Segmented, Progress, Tooltip, Empty } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faUsers, faSackDollar, faUserPlus, faHourglassHalf, faPlus, faLayerGroup, faShieldHalved,
-  faCircleCheck, faCircle, faArrowRight, faCreditCard, faUserXmark, faRightToBracket, faUserClock, faClockRotateLeft,
+  faRectangleList, faSackDollar, faSquarePlus, faHourglassHalf, faPlus, faLayerGroup, faShieldHalved,
+  faCircleCheck, faCircle, faArrowRight, faCreditCard, faSquareXmark, faRightToBracket, faClock,
+  faClockRotateLeft,
 } from '@fortawesome/free-solid-svg-icons';
 import Page, { PageHeader, StatCard } from '../components/Page';
 import { link } from '../components/adminData';
@@ -34,8 +35,8 @@ function BarChart({ data, field, format }) {
 }
 
 const ACTIVITY_ICON = {
-  grant: faUserPlus, payment: faCreditCard, cancel: faUserXmark, expire: faHourglassHalf,
-  pending: faUserClock, login: faRightToBracket,
+  grant: faSquarePlus, payment: faCreditCard, cancel: faSquareXmark, expire: faHourglassHalf,
+  pending: faClock, login: faRightToBracket,
 };
 
 /** Event type → icon group. */
@@ -83,9 +84,9 @@ function Dashboard() {
       {!stats ? <Skeleton active paragraph={{ rows: 8 }} /> : (
         <>
           <div className="mg-stats-row">
-            <StatCard icon={<FontAwesomeIcon icon={faUsers} />} label={__( 'Active members', 'memberglut' )} value={stats.active_members.toLocaleString()} hint={sprintf( __( '%d waiting for approval', 'memberglut' ), stats.pending )} />
+            <StatCard icon={<FontAwesomeIcon icon={faRectangleList} />} label={__( 'Active members', 'memberglut' )} value={stats.active_members.toLocaleString()} hint={sprintf( __( '%d waiting for approval', 'memberglut' ), stats.pending )} />
             <StatCard icon={<FontAwesomeIcon icon={faSackDollar} />} label={__( 'Revenue this month', 'memberglut' )} value={money(stats.revenue_month)} hint={trendText(stats.revenue_change, __( '%1$s %2$s%% vs last month', 'memberglut' ))} trend={stats.revenue_change >= 0 ? 'up' : 'down'} />
-            <StatCard icon={<FontAwesomeIcon icon={faUserPlus} />} label={__( 'New members (30 days)', 'memberglut' )} value={stats.new_members_30d} hint={`${trendText(stats.new_members_change, __( '%1$s %2$s%%', 'memberglut' ))} · ${sprintf( __( '%d canceled', 'memberglut' ), stats.canceled_30d )}`} trend={stats.new_members_change >= 0 ? 'up' : 'down'} />
+            <StatCard icon={<FontAwesomeIcon icon={faSquarePlus} />} label={__( 'New members (30 days)', 'memberglut' )} value={stats.new_members_30d} hint={`${trendText(stats.new_members_change, __( '%1$s %2$s%%', 'memberglut' ))} · ${sprintf( __( '%d canceled', 'memberglut' ), stats.canceled_30d )}`} trend={stats.new_members_change >= 0 ? 'up' : 'down'} />
             <StatCard icon={<FontAwesomeIcon icon={faHourglassHalf} />} label={__( 'Expiring in 7 days', 'memberglut' )} value={stats.expiring_7d} hint={sprintf( __( 'Churn %s%% this month', 'memberglut' ), stats.churn )} trend="down" />
           </div>
 

@@ -1,20 +1,20 @@
-import { ag as __, c5 as faSliders, c4 as faShieldHalved, bI as faLayerGroup, co as faUserTag, b$ as faRightToBracket, cm as faUserSecret, cg as faUserCheck, bM as faMessage, aY as faArrowRightFromBracket, cb as faTags, bu as faEyeSlash, cr as faVial, dn as jsxRuntimeExports, d as Button, u as FontAwesomeIcon, ct as faXmark, bW as faPlus, dD as reactExports, P as Page, b as App, dB as queryArg, bd as faChevronLeft, dp as link } from "./chunks/client-CXQCJcAM.js";
+import { ag as __, c5 as faSliders, c3 as faShieldHalved, bH as faLayerGroup, cd as faTag, bZ as faRightToBracket, bp as faDoorOpen, c6 as faSquareCheck, bL as faMessage, aY as faArrowRightFromBracket, ce as faTags, b1 as faBan, ci as faVial, de as jsxRuntimeExports, d as Button, u as FontAwesomeIcon, ck as faXmark, bU as faPlus, du as reactExports, P as Page, b as App, ds as queryArg, bd as faChevronLeft, df as link } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { S as SettingsPanel } from "./chunks/SettingsPanel-Deg-9sZL.js";
+import { S as SettingsPanel } from "./chunks/SettingsPanel-C71lRQ9w.js";
 import { a as ruleTargets, r as ruleConditions } from "./chunks/registry-Cs5PTTmS.js";
-import { S as Select, a_ as searchUsers, j as Space, aZ as searchTerms, aY as searchPosts, b7 as testRule, ap as getRule, aW as saveRule } from "./chunks/api-D3pCcIhq.js";
-import { b as planOptions, c as roleOptions, L, p as pageOptions } from "./chunks/lookups-D33jbRfC.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { A as Alert } from "./chunks/index-CMB2nnls.js";
-import { S as Spin } from "./chunks/index-D8lQN59U.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/index-Cw5hvG0g.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/index-B1DDnouv.js";
-import "./chunks/index--DGdBh8_.js";
-import "./chunks/index-CJsbyNxj.js";
-import "./chunks/index-wb_oYAmD.js";
-import "./chunks/index-DaSLHpbg.js";
+import { S as Select, a_ as searchUsers, j as Space, aZ as searchTerms, aY as searchPosts, b7 as testRule, ap as getRule, aW as saveRule } from "./chunks/api-B-GsO6A3.js";
+import { b as planOptions, c as roleOptions, L, p as pageOptions } from "./chunks/lookups-DDNN6qCJ.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { A as Alert } from "./chunks/index-BI_3zg60.js";
+import { S as Spin } from "./chunks/index-DGruVG5r.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/index-CM2M8dCY.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/index-ilCn0rNq.js";
+import "./chunks/index-CjnHDT4I.js";
+import "./chunks/index-DPBlurF5.js";
+import "./chunks/index-Cu52Tzlv.js";
+import "./chunks/index-D5ruxSxb.js";
 const TARGETS = [
   { value: "site", label: __("Whole site", "memberglut") },
   { value: "post_type", label: __("All of a post type", "memberglut") },
@@ -222,7 +222,7 @@ const SECTIONS = [
   {
     key: "access",
     title: __("Who can access", "memberglut"),
-    icon: faUserCheck,
+    icon: faSquareCheck,
     desc: __("Everyone else is shown the action in “What others see”. Administrators always have access.", "memberglut"),
     fields: [
       {
@@ -231,10 +231,10 @@ const SECTIONS = [
         label: __("Allow", "memberglut"),
         options: [
           { value: "plans", label: __("Members of plans", "memberglut"), icon: faLayerGroup, desc: __("Active, trialing or canceled-but-not-ended members.", "memberglut") },
-          { value: "roles", label: __("User roles", "memberglut"), icon: faUserTag, desc: __("Any user with one of the roles.", "memberglut") },
+          { value: "roles", label: __("User roles", "memberglut"), icon: faTag, desc: __("Any user with one of the roles.", "memberglut") },
           { value: "logged_in", label: __("Logged-in users", "memberglut"), icon: faRightToBracket, desc: __("Any account, no plan needed.", "memberglut") },
-          { value: "logged_out", label: __("Logged-out visitors", "memberglut"), icon: faUserSecret, desc: __("e.g. a “join now” landing page.", "memberglut") },
-          ...ruleConditions().map((c) => ({ value: c.value, label: c.label, icon: faUserCheck, desc: c.desc || "" }))
+          { value: "logged_out", label: __("Logged-out visitors", "memberglut"), icon: faDoorOpen, desc: __("e.g. a “join now” landing page.", "memberglut") },
+          ...ruleConditions().map((c) => ({ value: c.value, label: c.label, icon: faSquareCheck, desc: c.desc || "" }))
         ]
       },
       // Fields of add-on conditions, shown when the condition is chosen.
@@ -247,7 +247,7 @@ const SECTIONS = [
   {
     key: "action",
     title: __("What others see", "memberglut"),
-    icon: faEyeSlash,
+    icon: faBan,
     desc: __("Leave on “Use global setting” to follow Global Settings › Content restriction.", "memberglut"),
     fields: [
       {

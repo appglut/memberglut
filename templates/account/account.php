@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="mg-account" data-tab="<?php echo esc_attr( $current ); ?>">
 	<nav class="mg-account-nav" aria-label="<?php esc_attr_e( 'Account', 'memberglut' ); ?>">
 		<div class="mg-account-user">
-			<?php echo get_avatar( $user->ID, 48 ); ?>
+			<?php echo memberglut_avatar( $user->ID, 48 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<span><?php echo esc_html( $user->display_name ); ?></span>
 		</div>
 		<ul>

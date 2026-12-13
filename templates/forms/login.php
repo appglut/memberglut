@@ -38,7 +38,7 @@ $memberglut_id = 'mg-login-' . wp_rand( 100, 999 );
 			<span class="mg-password">
 				<input type="password" id="<?php echo esc_attr( $memberglut_id ); ?>-pass" name="pwd" autocomplete="current-password" required>
 				<?php if ( $toggle ) : ?>
-					<button type="button" class="mg-password-toggle" aria-label="<?php esc_attr_e( 'Show password', 'memberglut' ); ?>" data-mg-toggle><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+					<button type="button" class="mg-password-toggle" aria-label="<?php esc_attr_e( 'Show password', 'memberglut' ); ?>" data-mg-toggle><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg></button>
 				<?php endif; ?>
 			</span>
 			<span class="mg-field-error" role="alert"></span>

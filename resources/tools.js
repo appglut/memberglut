@@ -1,22 +1,22 @@
-import { ag as __, dn as jsxRuntimeExports, P as Page, O as PageHeader, dB as queryArg, b as App, dD as reactExports, u as FontAwesomeIcon, cq as faUsers, d as Button, bv as faFileExport, ci as faUserGear, bA as faGear, bw as faFileImport, bL as faMagnifyingGlass, cd as faTrashCan, bk as faCopy, bf as faCircleCheck, ce as faTriangleExclamation, bD as faHourglassEnd, b7 as faCalculator, c0 as faRotate, b5 as faBroom, bs as faEraser } from "./chunks/client-CXQCJcAM.js";
+import { ag as __, de as jsxRuntimeExports, P as Page, O as PageHeader, ds as queryArg, b as App, du as reactExports, u as FontAwesomeIcon, bW as faRectangleList, d as Button, bv as faFileExport, bA as faGear, bw as faFileImport, bK as faMagnifyingGlass, cg as faTrashCan, bl as faCopy, bf as faCircleCheck, ch as faTriangleExclamation, bD as faHourglassEnd, b7 as faCalculator, b_ as faRotate, b5 as faBroom, bu as faEraser } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { ao as getRoles, S as Select, Y as exportSetup, ab as getLogs, t as clearLogs, a7 as getEvents, av as getStatus, V as exportMembers, w as convertUsers, aM as previewSetupImport, aX as saveSettings, aO as runMaintenance, az as importSetup } from "./chunks/api-D3pCcIhq.js";
-import { a as dateTime } from "./chunks/format-CWCzI5Gp.js";
-import { b as planOptions } from "./chunks/lookups-D33jbRfC.js";
-import { T as Tabs } from "./chunks/index-Cw5hvG0g.js";
-import { C as Checkbox, F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
-import { U as Upload } from "./chunks/index-IIGDDmda.js";
-import { S as Switch } from "./chunks/index-wb_oYAmD.js";
-import { T as TypedInputNumber } from "./chunks/index--DGdBh8_.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { D as DatePicker } from "./chunks/index-CJsbyNxj.js";
-import { T as Tag } from "./chunks/index-DaSLHpbg.js";
-import { S as Spin } from "./chunks/index-D8lQN59U.js";
-import { M as Modal } from "./chunks/index-DbJIp47U.js";
-import { A as Alert } from "./chunks/index-CMB2nnls.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
-import "./chunks/progress-D47F8DsY.js";
+import { ao as getRoles, S as Select, Y as exportSetup, ab as getLogs, t as clearLogs, a7 as getEvents, av as getStatus, V as exportMembers, w as convertUsers, aM as previewSetupImport, aX as saveSettings, aO as runMaintenance, az as importSetup } from "./chunks/api-B-GsO6A3.js";
+import { a as dateTime } from "./chunks/format-BWj7CE-w.js";
+import { b as planOptions } from "./chunks/lookups-DDNN6qCJ.js";
+import { T as Tabs } from "./chunks/index-CM2M8dCY.js";
+import { C as Checkbox, F as ForwardTable } from "./chunks/Table-DTi7ltWQ.js";
+import { U as Upload } from "./chunks/index-9pFdJPsM.js";
+import { S as Switch } from "./chunks/index-Cu52Tzlv.js";
+import { T as TypedInputNumber } from "./chunks/index-CjnHDT4I.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { D as DatePicker } from "./chunks/index-DPBlurF5.js";
+import { T as Tag } from "./chunks/index-D5ruxSxb.js";
+import { S as Spin } from "./chunks/index-DGruVG5r.js";
+import { M as Modal } from "./chunks/index-D4h4xRh0.js";
+import { A as Alert } from "./chunks/index-BI_3zg60.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
+import "./chunks/progress-DORR4x8Z.js";
 const LEVEL_COLOR = { info: "blue", warning: "orange", error: "red", debug: "default" };
 const SECTIONS = [
   ["settings", __("Global settings", "memberglut")],
@@ -127,7 +127,7 @@ function ImportExport() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-tools-grid", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-card mg-tools-card", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-tool-h", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUsers }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faRectangleList }),
         " ",
         __("Export members", "memberglut")
       ] }),
@@ -141,7 +141,7 @@ function ImportExport() {
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-card mg-tools-card", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-tool-h", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserGear }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faGear }),
         " ",
         __("Turn existing users into members", "memberglut")
       ] }),

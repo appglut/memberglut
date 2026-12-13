@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Drawer } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faGaugeHigh, faUsers, faLayerGroup, faShieldHalved, faUserGear, faCreditCard, faTicket,
-  faEnvelope, faEnvelopeOpenText, faGear, faToolbox, faStar, faHouse,
+  faGaugeHigh, faRectangleList, faLayerGroup, faShieldHalved, faGear, faCreditCard, faTicket,
+  faEnvelope, faEnvelopeOpenText, faToolbox, faStar, faHouse,
 } from '@fortawesome/free-solid-svg-icons';
 import { faFileLines } from '@fortawesome/free-regular-svg-icons';
 import { __ } from '@wordpress/i18n';
@@ -33,10 +33,10 @@ const CURRENT = {
 
 const CORE_MENU = [
   { key: 'dashboard', label: __( 'Dashboard', 'memberglut' ), icon: faGaugeHigh, href: _pg.dashboard },
-  { key: 'members', label: __( 'Members', 'memberglut' ), icon: faUsers, href: _pg.members },
+  { key: 'members', label: __( 'Members', 'memberglut' ), icon: faRectangleList, href: _pg.members },
   { key: 'plans', label: __( 'Membership Plans', 'memberglut' ), icon: faLayerGroup, href: _pg.plans },
   { key: 'rules', label: __( 'Content Rules', 'memberglut' ), icon: faShieldHalved, href: _pg.rules },
-  { key: 'roles', label: __( 'Roles & Capabilities', 'memberglut' ), icon: faUserGear, href: _pg.roles },
+  { key: 'roles', label: __( 'Roles & Capabilities', 'memberglut' ), icon: faGear, href: _pg.roles },
   { key: 'payments', label: __( 'Payments', 'memberglut' ), icon: faCreditCard, href: _pg.payments },
   { key: 'coupons', label: __( 'Coupons', 'memberglut' ), icon: faTicket, href: _pg.coupons },
   { key: 'emails', label: __( 'Emails', 'memberglut' ), icon: faEnvelope, href: _pg.emails },

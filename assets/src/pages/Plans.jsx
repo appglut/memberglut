@@ -3,7 +3,8 @@ import { __, sprintf } from '@wordpress/i18n';
 import { App, Table, Button, Switch, Popconfirm, Tooltip, Segmented, Tag, Checkbox } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faPlus, faPenToSquare, faCopy, faLink, faTrashCan, faArrowRight, faTableList, faTableCellsLarge, faStar, faUsers,
+  faPlus, faPenToSquare, faCopy, faLink, faTrashCan, faArrowRight, faTableList,
+  faTableCellsLarge, faStar, faRectangleList,
 } from '@fortawesome/free-solid-svg-icons';
 import Page, { PageHeader } from '../components/Page';
 import { link } from '../components/adminData';
@@ -151,7 +152,7 @@ function Plans() {
               <div className="mg-plan-tile-price">{planPrice(p)}</div>
               <div className="mg-muted">{p.description}</div>
               <div className="mg-plan-tile-stats">
-                <span><FontAwesomeIcon icon={faUsers} /> {p.members}</span>
+                <span><FontAwesomeIcon icon={faRectangleList} /> {p.members}</span>
                 <span>{money(p.revenue)}</span>
                 <Tooltip title={__( 'Active', 'memberglut' )}><Switch size="small" checked={p.status === 'active'} onChange={(on) => toggle(p, on)} /></Tooltip>
               </div>

@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { __ } from '@wordpress/i18n';
 import { App, Spin, Table, Select, Input } from 'antd';
 import {
-  faGear, faShieldHalved, faRightToBracket, faArrowsTurnRight, faCircleUser, faCreditCard,
-  faEnvelope, faUserLock, faUserShield, faScaleBalanced, faSliders, faPalette,
+  faGear, faShieldHalved, faRightToBracket, faArrowsTurnRight, faTableColumns, faCreditCard, faEnvelope,
+  faLock, faShield, faScaleBalanced, faSliders, faPalette,
 } from '@fortawesome/free-solid-svg-icons';
 import Page from '../components/Page';
 import SettingsPanel, { CopyCode } from '../components/SettingsPanel';
@@ -293,7 +293,7 @@ const SECTIONS = [
     render: ({ values, setValues }) => <RoleRedirects values={values} setValues={setValues} />,
   },
   {
-    key: 'account', title: __( 'Member account', 'memberglut' ), icon: faCircleUser, desc: __( 'The My Account page and what members can do on their own.', 'memberglut' ), fields: [
+    key: 'account', title: __( 'Member account', 'memberglut' ), icon: faTableColumns, desc: __( 'The My Account page and what members can do on their own.', 'memberglut' ), fields: [
       { type: 'heading', key: 'h_tabs', label: __( 'Account tabs', 'memberglut' ), tip: __( 'Tabs shown on the My Account page.', 'memberglut' ) },
       { key: 'tab_dashboard', type: 'switch', label: __( 'Dashboard', 'memberglut' ), tip: __( 'Greeting, active plans and quick links.', 'memberglut' ) },
       { key: 'tab_profile', type: 'switch', label: __( 'Edit profile', 'memberglut' ) },
@@ -382,7 +382,7 @@ const SECTIONS = [
     ],
   },
   {
-    key: 'security', title: __( 'Security', 'memberglut' ), icon: faUserLock, desc: __( 'Stop account sharing, password guessing and bot sign-ups.', 'memberglut' ), fields: [
+    key: 'security', title: __( 'Security', 'memberglut' ), icon: faLock, desc: __( 'Stop account sharing, password guessing and bot sign-ups.', 'memberglut' ), fields: [
       { key: 'limit_sessions', type: 'switch', label: __( 'Prevent account sharing', 'memberglut' ), tip: __( 'Limit how many devices can be logged in to one account at the same time.', 'memberglut' ) },
       { key: 'max_sessions', type: 'number', label: __( 'Devices at once', 'memberglut' ), min: 1, max: 10, show: (v) => v.limit_sessions },
       { key: 'session_behavior', type: 'radio', label: __( 'When the limit is reached', 'memberglut' ), options: [{ value: 'logout_oldest', label: __( 'Log out the oldest device', 'memberglut' ) }, { value: 'block', label: __( 'Block the new login', 'memberglut' ) }], show: (v) => v.limit_sessions },
@@ -413,7 +413,7 @@ const SECTIONS = [
     ],
   },
   {
-    key: 'captcha', title: __( 'Captcha', 'memberglut' ), icon: faUserShield, desc: __( 'Create keys in the provider’s dashboard and paste them here.', 'memberglut' ), fields: [
+    key: 'captcha', title: __( 'Captcha', 'memberglut' ), icon: faShield, desc: __( 'Create keys in the provider’s dashboard and paste them here.', 'memberglut' ), fields: [
       { key: 'captcha_provider', type: 'radio', label: __( 'Provider', 'memberglut' ), options: [{ value: 'none', label: __( 'None', 'memberglut' ) }, { value: 'recaptcha', label: 'reCAPTCHA' }, { value: 'hcaptcha', label: 'hCaptcha' }, { value: 'turnstile', label: 'Turnstile' }] },
       { key: 'captcha_on', type: 'multiselect', label: __( 'Protect these forms', 'memberglut' ), options: [{ value: 'register', label: __( 'Registration', 'memberglut' ) }, { value: 'login', label: __( 'Login', 'memberglut' ) }, { value: 'lost_password', label: __( 'Lost password', 'memberglut' ) }, { value: 'checkout', label: __( 'Checkout', 'memberglut' ) }], show: (v) => v.captcha_provider !== 'none' },
       { key: 'recaptcha_version', type: 'select', label: __( 'Version', 'memberglut' ), options: [{ value: 'v3', label: __( 'reCAPTCHA v3 (invisible, score based)', 'memberglut' ) }, { value: 'v2', label: __( 'reCAPTCHA v2 (“I’m not a robot” checkbox)', 'memberglut' ) }], show: (v) => v.captcha_provider === 'recaptcha' },

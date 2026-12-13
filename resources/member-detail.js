@@ -1,26 +1,26 @@
-import { dn as jsxRuntimeExports, P as Page, b as App, dB as queryArg, dD as reactExports, ag as __, dp as link, a6 as Skeleton, u as FontAwesomeIcon, bd as faChevronLeft, d as Button, cg as faUserCheck, cp as faUserXmark, V as React, bp as faEnvelope, ck as faUserPen, bW as faPlus, bR as faPaperPlane, bP as faNoteSticky, cd as faTrashCan, bH as faKey, b_ as faRightFromBracket, a8 as StatusBadge, bo as faEllipsis, bI as faLayerGroup, ba as faCalendarPlus, b1 as faBan } from "./chunks/client-CXQCJcAM.js";
+import { de as jsxRuntimeExports, P as Page, b as App, ds as queryArg, du as reactExports, ag as __, df as link, a6 as Skeleton, u as FontAwesomeIcon, bd as faChevronLeft, d as Button, c6 as faSquareCheck, c8 as faSquareXmark, V as React, br as faEnvelope, bS as faPenToSquare, bU as faPlus, bQ as faPaperPlane, bO as faNoteSticky, cg as faTrashCan, bG as faKey, bY as faRightFromBracket, a8 as StatusBadge, bq as faEllipsis, bH as faLayerGroup, ba as faCalendarPlus, b1 as faBan } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { E as EditSubscriptionModal, C as ChangePlanModal } from "./chunks/MemberModals-CKfVKpqh.js";
-import { aH as memberAction, E as Empty, H as deleteNote, o as addNote, b5 as subscriptionAction, ad as getMember, N as deleteSubscription, ah as getPayments, a7 as getEvents, aa as getLogins, n as addMember, b9 as updateSubscription } from "./chunks/api-D3pCcIhq.js";
+import { E as EditSubscriptionModal, C as ChangePlanModal } from "./chunks/MemberModals-QTktv6aa.js";
+import { aH as memberAction, E as Empty, H as deleteNote, o as addNote, b5 as subscriptionAction, ad as getMember, N as deleteSubscription, ah as getPayments, a7 as getEvents, aa as getLogins, n as addMember, b9 as updateSubscription } from "./chunks/api-B-GsO6A3.js";
 import { t as toolbarFor } from "./chunks/registry-Cs5PTTmS.js";
-import { i as initials, d as date, b as fromNow, m as money, a as dateTime, S as SUB_STATUS, G as GATEWAY, c as planPrice, P as PAY_STATUS } from "./chunks/format-CWCzI5Gp.js";
-import { r as roleName } from "./chunks/lookups-D33jbRfC.js";
-import { A as Alert } from "./chunks/index-CMB2nnls.js";
-import { A as Avatar } from "./chunks/index-cC6ag994.js";
-import { T as Tag } from "./chunks/index-DaSLHpbg.js";
-import { P as Popconfirm } from "./chunks/index-lfKf6Wlr.js";
-import { T as Tabs } from "./chunks/index-Cw5hvG0g.js";
-import { D as Descriptions, T as Timeline } from "./chunks/Timeline-evWjAVZ5.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { D as Dropdown, F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/index-DbJIp47U.js";
-import "./chunks/index--DGdBh8_.js";
-import "./chunks/index-CJsbyNxj.js";
-import "./chunks/index-BsytWfIB.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/index-D8lQN59U.js";
+import { i as initials, d as date, b as fromNow, m as money, a as dateTime, S as SUB_STATUS, G as GATEWAY, c as planPrice, P as PAY_STATUS } from "./chunks/format-BWj7CE-w.js";
+import { r as roleName } from "./chunks/lookups-DDNN6qCJ.js";
+import { A as Alert } from "./chunks/index-BI_3zg60.js";
+import { A as Avatar } from "./chunks/index-CCr_qUGR.js";
+import { T as Tag } from "./chunks/index-D5ruxSxb.js";
+import { P as Popconfirm } from "./chunks/index-9_4iA7-D.js";
+import { T as Tabs } from "./chunks/index-CM2M8dCY.js";
+import { D as Descriptions, T as Timeline } from "./chunks/Timeline-CQUA0H6_.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { D as Dropdown, F as ForwardTable } from "./chunks/Table-DTi7ltWQ.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/index-D4h4xRh0.js";
+import "./chunks/index-CjnHDT4I.js";
+import "./chunks/index-DPBlurF5.js";
+import "./chunks/index-BwMCRuJF.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/index-DGruVG5r.js";
 const EVENT_COLOR = { grant: "green", activate: "green", approve: "green", payment: "blue", renew: "blue", cancel: "orange", hold: "orange", expire: "red", revoke: "red", reject: "red", pending: "gray" };
 function SubscriptionCard({ s, onAction }) {
   const plan = s.plan || { name: `#${s.plan_id}`, color: "#94a3b8" };
@@ -43,7 +43,7 @@ function SubscriptionCard({ s, onAction }) {
         items: [
           { key: "change", label: __("Change plan", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faLayerGroup }) },
           { key: "edit", label: __("Change dates / status", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faCalendarPlus }) },
-          { key: "activate", label: __("Activate", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserCheck }), disabled: !["pending", "on_hold", "expired"].includes(s.status) },
+          { key: "activate", label: __("Activate", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faSquareCheck }), disabled: !["pending", "on_hold", "expired"].includes(s.status) },
           { key: "cancel", label: __("Cancel (keep access until it ends)", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faBan }), disabled: ["canceled", "expired"].includes(s.status) },
           { key: "expire", label: __("Expire now", "memberglut"), icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faBan }), danger: true, disabled: s.status === "expired" },
           { type: "divider" },
@@ -207,7 +207,7 @@ function MemberDetail() {
       __("All members", "memberglut")
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-member-hero", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(Avatar, { size: 64, src: u.avatar, style: { background: "#e94560", fontSize: 22, fontWeight: 700 }, children: initials(u.name) }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(Avatar, { size: 64, style: { background: "#e94560", fontSize: 22, fontWeight: 700 }, children: initials(u.name) }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-member-hero-main", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-page-title", children: [
           u.name,
@@ -224,11 +224,11 @@ function MemberDetail() {
         ] })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-page-actions", children: [
-        pending && /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { type: "primary", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserCheck }), onClick: () => run(() => memberAction(userId, "approve"), __("Member approved.", "memberglut")), children: __("Approve", "memberglut") }),
-        pending && /* @__PURE__ */ jsxRuntimeExports.jsx(Popconfirm, { title: __("Reject this registration?", "memberglut"), okButtonProps: { danger: true }, onConfirm: () => run(() => memberAction(userId, "reject"), __("Registration rejected.", "memberglut")), children: /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { danger: true, icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserXmark }), children: __("Reject", "memberglut") }) }),
+        pending && /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { type: "primary", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faSquareCheck }), onClick: () => run(() => memberAction(userId, "approve"), __("Member approved.", "memberglut")), children: __("Approve", "memberglut") }),
+        pending && /* @__PURE__ */ jsxRuntimeExports.jsx(Popconfirm, { title: __("Reject this registration?", "memberglut"), okButtonProps: { danger: true }, onConfirm: () => run(() => memberAction(userId, "reject"), __("Registration rejected.", "memberglut")), children: /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { danger: true, icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faSquareXmark }), children: __("Reject", "memberglut") }) }),
         toolbarFor("member").map((t) => /* @__PURE__ */ jsxRuntimeExports.jsx(React.Fragment, { children: t.render({ userId, member: m, reload: load }) }, t.key)),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faEnvelope }), href: `mailto:${u.email}`, children: __("Email", "memberglut") }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserPen }), href: u.edit_url, children: __("Edit user", "memberglut") }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faPenToSquare }), href: u.edit_url, children: __("Edit user", "memberglut") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { type: "primary", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faPlus }), onClick: () => setEdit({ sub: null, isNew: true }), children: __("Add plan", "memberglut") })
       ] })
     ] }),

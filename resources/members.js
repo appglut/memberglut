@@ -1,23 +1,23 @@
-import { dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, dB as queryArg, ag as __, dp as link, a8 as StatusBadge, d as Button, u as FontAwesomeIcon, bo as faEllipsis, bI as faLayerGroup, ba as faCalendarPlus, b1 as faBan, O as PageHeader, bp as faEnvelope, bW as faPlus, a7 as StatCard, cq as faUsers, bf as faCircleCheck, ch as faUserClock, bD as faHourglassEnd, ar as _n, cg as faUserCheck, cd as faTrashCan, ct as faXmark, bL as faMagnifyingGlass, bv as faFileExport, bt as faEye, cp as faUserXmark, bR as faPaperPlane } from "./chunks/client-CXQCJcAM.js";
+import { de as jsxRuntimeExports, P as Page, b as App, du as reactExports, ds as queryArg, ag as __, df as link, a8 as StatusBadge, d as Button, u as FontAwesomeIcon, bq as faEllipsis, bH as faLayerGroup, ba as faCalendarPlus, b1 as faBan, O as PageHeader, br as faEnvelope, bU as faPlus, a7 as StatCard, bW as faRectangleList, bf as faCircleCheck, bi as faClock, bD as faHourglassEnd, ar as _n, c6 as faSquareCheck, cg as faTrashCan, ck as faXmark, bK as faMagnifyingGlass, bv as faFileExport, c8 as faSquareXmark, bQ as faPaperPlane } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { b as planOptions, d as dayjs } from "./chunks/lookups-D33jbRfC.js";
-import { C as ChangePlanModal, a as ExtendModal } from "./chunks/MemberModals-CKfVKpqh.js";
-import { ae as getMembers, S as Select, T as Tooltip, s as bulkMembers, V as exportMembers, R as Radio, n as addMember, r as broadcast } from "./chunks/api-D3pCcIhq.js";
-import { S as SUB_STATUS, d as date, i as initials, G as GATEWAY, m as money } from "./chunks/format-CWCzI5Gp.js";
-import { U as UserSearch } from "./chunks/UserSearch-C_q6-mTo.js";
-import { A as Avatar } from "./chunks/index-cC6ag994.js";
-import { D as Dropdown, F as ForwardTable, C as Checkbox } from "./chunks/Table-8QKZiRaM.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { P as Popconfirm } from "./chunks/index-lfKf6Wlr.js";
-import { F as Form } from "./chunks/index-BsytWfIB.js";
-import { M as Modal } from "./chunks/index-DbJIp47U.js";
-import { D as DatePicker } from "./chunks/index-CJsbyNxj.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/index-CMB2nnls.js";
-import "./chunks/index--DGdBh8_.js";
-import "./chunks/index-D8lQN59U.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
-import "./chunks/index-CEzeyhZe.js";
+import { b as planOptions, d as dayjs } from "./chunks/lookups-DDNN6qCJ.js";
+import { C as ChangePlanModal, a as ExtendModal } from "./chunks/MemberModals-QTktv6aa.js";
+import { ae as getMembers, S as Select, T as Tooltip, s as bulkMembers, V as exportMembers, R as Radio, n as addMember, r as broadcast } from "./chunks/api-B-GsO6A3.js";
+import { S as SUB_STATUS, d as date, i as initials, G as GATEWAY, m as money } from "./chunks/format-BWj7CE-w.js";
+import { U as UserSearch } from "./chunks/UserSearch-D6a2FE1Y.js";
+import { A as Avatar } from "./chunks/index-CCr_qUGR.js";
+import { D as Dropdown, F as ForwardTable, C as Checkbox } from "./chunks/Table-DTi7ltWQ.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { P as Popconfirm } from "./chunks/index-9_4iA7-D.js";
+import { F as Form } from "./chunks/index-BwMCRuJF.js";
+import { M as Modal } from "./chunks/index-D4h4xRh0.js";
+import { D as DatePicker } from "./chunks/index-DPBlurF5.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/index-BI_3zg60.js";
+import "./chunks/index-CjnHDT4I.js";
+import "./chunks/index-DGruVG5r.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
+import "./chunks/index-DtaK1n3q.js";
 function AddMemberModal({ open, onClose, onSaved }) {
   const { message } = App.useApp();
   const [form] = Form.useForm();
@@ -146,13 +146,13 @@ function Members() {
   const tabs = [["", __("All", "memberglut"), counts.all || 0], ...Object.keys(SUB_STATUS).map((s) => [s, SUB_STATUS[s], counts[s] || 0])];
   const rowActions = (r) => /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-row-actions", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: link("member_detail", { user: r.user_id }), children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faEye }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faMagnifyingGlass }),
       " ",
       __("View", "memberglut")
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mg-action-sep", children: "|" }),
     !r.approved ? /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { onClick: () => bulk("approve", [r.id], {}, __("Approved", "memberglut")), children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserCheck }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faSquareCheck }),
       " ",
       __("Approve", "memberglut")
     ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { href: `mailto:${r.email}`, children: [
@@ -162,7 +162,7 @@ function Members() {
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "mg-action-sep", children: "|" }),
     r.account_only ? /* @__PURE__ */ jsxRuntimeExports.jsx(Popconfirm, { title: __("Reject this registration?", "memberglut"), description: __("The account cannot log in. The “Account rejected” email is sent if it is on.", "memberglut"), okButtonProps: { danger: true }, onConfirm: () => bulk("reject", [r.id], {}, __("Rejected", "memberglut")), children: /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { className: "mg-action-delete", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserXmark }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faSquareXmark }),
       " ",
       __("Reject", "memberglut")
     ] }) }) : /* @__PURE__ */ jsxRuntimeExports.jsx(Popconfirm, { title: __("Remove this membership?", "memberglut"), description: __("The WordPress user and payments are kept.", "memberglut"), okButtonProps: { danger: true }, onConfirm: () => bulk("remove", [r.id], {}, __("Membership removed", "memberglut")), children: /* @__PURE__ */ jsxRuntimeExports.jsxs("a", { className: "mg-action-delete", children: [
@@ -245,9 +245,9 @@ function Members() {
       }
     ),
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-stats-row", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUsers }), label: __("All members", "memberglut"), value: counts.all || 0 }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faRectangleList }), label: __("All members", "memberglut"), value: counts.all || 0 }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faCircleCheck }), label: __("Active", "memberglut"), value: (counts.active || 0) + (counts.trialing || 0), hint: sprintf(__("%d on a free trial", "memberglut"), counts.trialing || 0), trend: "up" }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserClock }), label: __("Pending", "memberglut"), value: counts.pending || 0, hint: __("Waiting for approval or payment", "memberglut") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faClock }), label: __("Pending", "memberglut"), value: counts.pending || 0, hint: __("Waiting for approval or payment", "memberglut") }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faHourglassEnd }), label: __("Expired or canceled", "memberglut"), value: (counts.expired || 0) + (counts.canceled || 0), trend: "down" })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-filter-tabs", children: tabs.map(([key, label, n]) => /* @__PURE__ */ jsxRuntimeExports.jsxs("button", { type: "button", className: `mg-filter-tab ${status === key ? "active" : ""}`, onClick: () => {
@@ -261,7 +261,7 @@ function Members() {
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-table-wrap", children: [
       selected.length > 0 ? /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-bulk-bar", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: sprintf(_n("%d selected", "%d selected", selected.length, "memberglut"), selected.length) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mg-bulk-btn", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserCheck }), onClick: () => bulk("approve", selected, {}, __("Approve", "memberglut")), children: __("Approve", "memberglut") }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mg-bulk-btn", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faSquareCheck }), onClick: () => bulk("approve", selected, {}, __("Approve", "memberglut")), children: __("Approve", "memberglut") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mg-bulk-btn", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faLayerGroup }), onClick: () => setPlanModal({ ids: selected.filter((id) => id > 0) }), children: __("Change plan", "memberglut") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mg-bulk-btn", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faCalendarPlus }), onClick: () => setExtendModal({ ids: selected.filter((id) => id > 0) }), children: __("Extend", "memberglut") }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { className: "mg-bulk-btn", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faEnvelope }), onClick: () => setMailOpen(true), children: __("Email", "memberglut") }),

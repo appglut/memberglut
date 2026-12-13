@@ -3,8 +3,9 @@ import { __, sprintf } from '@wordpress/i18n';
 import { App, Spin, Select, Input, Button, Alert, Space } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faChevronLeft, faSliders, faShieldHalved, faUserCheck, faEyeSlash, faVial, faPlus, faXmark,
-  faLayerGroup, faUserTag, faRightToBracket, faUserSecret, faMessage, faArrowRightFromBracket, faTags,
+  faChevronLeft, faSliders, faShieldHalved, faSquareCheck, faBan, faVial, faPlus,
+  faXmark, faLayerGroup, faTag, faRightToBracket, faDoorOpen, faMessage, faArrowRightFromBracket,
+  faTags,
 } from '@fortawesome/free-solid-svg-icons';
 import Page from '../components/Page';
 import SettingsPanel from '../components/SettingsPanel';
@@ -192,14 +193,14 @@ const SECTIONS = [
     ],
   },
   {
-    key: 'access', title: __( 'Who can access', 'memberglut' ), icon: faUserCheck, desc: __( 'Everyone else is shown the action in “What others see”. Administrators always have access.', 'memberglut' ), fields: [
+    key: 'access', title: __( 'Who can access', 'memberglut' ), icon: faSquareCheck, desc: __( 'Everyone else is shown the action in “What others see”. Administrators always have access.', 'memberglut' ), fields: [
       {
         key: 'who', type: 'cards', label: __( 'Allow', 'memberglut' ), options: [
           { value: 'plans', label: __( 'Members of plans', 'memberglut' ), icon: faLayerGroup, desc: __( 'Active, trialing or canceled-but-not-ended members.', 'memberglut' ) },
-          { value: 'roles', label: __( 'User roles', 'memberglut' ), icon: faUserTag, desc: __( 'Any user with one of the roles.', 'memberglut' ) },
+          { value: 'roles', label: __( 'User roles', 'memberglut' ), icon: faTag, desc: __( 'Any user with one of the roles.', 'memberglut' ) },
           { value: 'logged_in', label: __( 'Logged-in users', 'memberglut' ), icon: faRightToBracket, desc: __( 'Any account, no plan needed.', 'memberglut' ) },
-          { value: 'logged_out', label: __( 'Logged-out visitors', 'memberglut' ), icon: faUserSecret, desc: __( 'e.g. a “join now” landing page.', 'memberglut' ) },
-          ...ruleConditions().map((c) => ({ value: c.value, label: c.label, icon: faUserCheck, desc: c.desc || '' })),
+          { value: 'logged_out', label: __( 'Logged-out visitors', 'memberglut' ), icon: faDoorOpen, desc: __( 'e.g. a “join now” landing page.', 'memberglut' ) },
+          ...ruleConditions().map((c) => ({ value: c.value, label: c.label, icon: faSquareCheck, desc: c.desc || '' })),
         ],
       },
       // Fields of add-on conditions, shown when the condition is chosen.
@@ -210,7 +211,7 @@ const SECTIONS = [
     ],
   },
   {
-    key: 'action', title: __( 'What others see', 'memberglut' ), icon: faEyeSlash, desc: __( 'Leave on “Use global setting” to follow Global Settings › Content restriction.', 'memberglut' ), fields: [
+    key: 'action', title: __( 'What others see', 'memberglut' ), icon: faBan, desc: __( 'Leave on “Use global setting” to follow Global Settings › Content restriction.', 'memberglut' ), fields: [
       {
         key: 'action', type: 'cards', label: __( 'Action', 'memberglut' ), options: [
           { value: 'inherit', label: __( 'Use global setting', 'memberglut' ), icon: faSliders, desc: GLOBAL_ACTION[(L.settings_global || {}).action] },

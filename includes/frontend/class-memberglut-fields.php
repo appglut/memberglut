@@ -131,7 +131,7 @@ class MemberGlut_Fields {
 			case 'password':
 				$input = '<span class="mg-password"><input type="password" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" autocomplete="' . ( 'password' === $key ? 'new-password' : 'new-password' ) . '"' . $req_attr . ( 'password' === $key ? ' data-mg-strength="' . esc_attr( memberglut_setting( 'password_strength', 'medium' ) ) . '" minlength="' . (int) memberglut_setting( 'password_min', 8 ) . '"' : '' ) . '>';
 				if ( memberglut_setting( 'show_password_toggle', true ) ) {
-					$input .= '<button type="button" class="mg-password-toggle" aria-label="' . esc_attr__( 'Show password', 'memberglut' ) . '" data-mg-toggle><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></button>';
+					$input .= '<button type="button" class="mg-password-toggle" aria-label="' . esc_attr__( 'Show password', 'memberglut' ) . '" data-mg-toggle><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0"/></svg></button>';
 				}
 				$input .= '</span>';
 				if ( 'password' === $key && 'any' !== memberglut_setting( 'password_strength', 'medium' ) ) {

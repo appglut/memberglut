@@ -1,18 +1,18 @@
-import { aY as faArrowRightFromBracket, ag as __, b$ as faRightToBracket, bM as faMessage, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, dp as link, u as FontAwesomeIcon, bJ as faLink, c8 as faTableColumns, ck as faUserPen, b4 as faBoxArchive, bz as faFolderTree, bx as faFileLines, bC as faGlobe, bT as faPenToSquare, bk as faCopy, cd as faTrashCan, O as PageHeader, d as Button, bW as faPlus, a7 as StatCard, c4 as faShieldHalved, cj as faUserLock, bL as faMagnifyingGlass, bn as faCubes, b2 as faBars, bj as faCode, c5 as faSliders } from "./chunks/client-CXQCJcAM.js";
+import { aY as faArrowRightFromBracket, ag as __, bZ as faRightToBracket, bL as faMessage, de as jsxRuntimeExports, P as Page, b as App, du as reactExports, df as link, u as FontAwesomeIcon, bI as faLink, cb as faTableColumns, bS as faPenToSquare, b4 as faBoxArchive, bz as faFolderTree, bx as faFileLines, bC as faGlobe, bl as faCopy, cg as faTrashCan, O as PageHeader, d as Button, bU as faPlus, a7 as StatCard, c3 as faShieldHalved, bJ as faLock, bK as faMagnifyingGlass, bo as faCubes, b2 as faBars, bk as faCode, c5 as faSliders } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { aq as getRuleStats, ai as getPerPostRules, ar as getRules, Q as duplicateRule, K as deleteRule, b0 as setRuleStatus } from "./chunks/api-D3pCcIhq.js";
-import { b as fromNow } from "./chunks/format-CWCzI5Gp.js";
-import { L, r as roleName, a as planById } from "./chunks/lookups-D33jbRfC.js";
-import { P as Popconfirm } from "./chunks/index-lfKf6Wlr.js";
-import { S as Switch } from "./chunks/index-wb_oYAmD.js";
-import { T as Tabs } from "./chunks/index-Cw5hvG0g.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
-import { T as Tag } from "./chunks/index-DaSLHpbg.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
-import "./chunks/index-D8lQN59U.js";
+import { aq as getRuleStats, ai as getPerPostRules, ar as getRules, Q as duplicateRule, K as deleteRule, b0 as setRuleStatus } from "./chunks/api-B-GsO6A3.js";
+import { b as fromNow } from "./chunks/format-BWj7CE-w.js";
+import { L, r as roleName, a as planById } from "./chunks/lookups-DDNN6qCJ.js";
+import { P as Popconfirm } from "./chunks/index-9_4iA7-D.js";
+import { S as Switch } from "./chunks/index-Cu52Tzlv.js";
+import { T as Tabs } from "./chunks/index-CM2M8dCY.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { F as ForwardTable } from "./chunks/Table-DTi7ltWQ.js";
+import { T as Tag } from "./chunks/index-D5ruxSxb.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
+import "./chunks/index-DGruVG5r.js";
 const PROTECT_ICON = {
   site: faGlobe,
   post_type: faFileLines,
@@ -21,7 +21,7 @@ const PROTECT_ICON = {
   children: faFileLines,
   taxonomy: faFolderTree,
   archive: faBoxArchive,
-  author: faUserPen,
+  author: faPenToSquare,
   template: faTableColumns,
   url: faLink
 };
@@ -151,7 +151,7 @@ function ContentRules() {
     /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-stats-row", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faShieldHalved }), label: __("Active rules", "memberglut"), value: stats ? stats.active : "…" }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faFileLines }), label: __("Protected posts & pages", "memberglut"), value: stats ? stats.protected.toLocaleString() : "…", hint: __("by rules + per-post settings", "memberglut") }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserLock }), label: __("Blocked views (7 days)", "memberglut"), value: stats ? stats.views.toLocaleString() : "…", hint: __("visitors who saw a paywall", "memberglut") }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faLock }), label: __("Blocked views (7 days)", "memberglut"), value: stats ? stats.views.toLocaleString() : "…", hint: __("visitors who saw a paywall", "memberglut") }),
       /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faRightToBracket }), label: __("Joined after a paywall", "memberglut"), value: stats ? stats.conversions : "…", hint: stats ? sprintf(__("%s%% conversion", "memberglut"), stats.rate) : "", trend: "up" })
     ] }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-table-wrap mg-tabs-wrap", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Tabs, { onChange: (k) => {

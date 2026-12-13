@@ -5,8 +5,9 @@ import {
 } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faChevronLeft, faEnvelope, faUserPen, faLayerGroup, faCalendarPlus, faBan, faPlus, faEllipsis, faNoteSticky,
-  faTrashCan, faKey, faRightFromBracket, faUserCheck, faUserXmark, faPaperPlane,
+  faChevronLeft, faEnvelope, faPenToSquare, faLayerGroup, faCalendarPlus, faBan, faPlus,
+  faEllipsis, faNoteSticky, faTrashCan, faKey, faRightFromBracket, faSquareCheck, faSquareXmark,
+  faPaperPlane,
 } from '@fortawesome/free-solid-svg-icons';
 import Page, { StatusBadge } from '../components/Page';
 import { link, queryArg } from '../components/adminData';
@@ -31,7 +32,7 @@ function SubscriptionCard({ s, onAction }) {
           items: [
             { key: 'change', label: __( 'Change plan', 'memberglut' ), icon: <FontAwesomeIcon icon={faLayerGroup} /> },
             { key: 'edit', label: __( 'Change dates / status', 'memberglut' ), icon: <FontAwesomeIcon icon={faCalendarPlus} /> },
-            { key: 'activate', label: __( 'Activate', 'memberglut' ), icon: <FontAwesomeIcon icon={faUserCheck} />, disabled: !['pending', 'on_hold', 'expired'].includes(s.status) },
+            { key: 'activate', label: __( 'Activate', 'memberglut' ), icon: <FontAwesomeIcon icon={faSquareCheck} />, disabled: !['pending', 'on_hold', 'expired'].includes(s.status) },
             { key: 'cancel', label: __( 'Cancel (keep access until it ends)', 'memberglut' ), icon: <FontAwesomeIcon icon={faBan} />, disabled: ['canceled', 'expired'].includes(s.status) },
             { key: 'expire', label: __( 'Expire now', 'memberglut' ), icon: <FontAwesomeIcon icon={faBan} />, danger: true, disabled: s.status === 'expired' },
             { type: 'divider' },
@@ -161,7 +162,7 @@ function MemberDetail() {
     <>
       <a href={link('members')} className="mg-back-link"><FontAwesomeIcon icon={faChevronLeft} /> {__( 'All members', 'memberglut' )}</a>
       <div className="mg-member-hero">
-        <Avatar size={64} src={u.avatar} style={{ background: '#e94560', fontSize: 22, fontWeight: 700 }}>{initials(u.name)}</Avatar>
+        <Avatar size={64} style={{ background: '#e94560', fontSize: 22, fontWeight: 700 }}>{initials(u.name)}</Avatar>
         <div className="mg-member-hero-main">
           <div className="mg-page-title">{u.name} {m.account_status === 'rejected' && <Tag color="red" bordered={false}>{__( 'Rejected', 'memberglut' )}</Tag>}</div>
           <div className="mg-member-meta">
@@ -169,11 +170,11 @@ function MemberDetail() {
           </div>
         </div>
         <div className="mg-page-actions">
-          {pending && <Button type="primary" icon={<FontAwesomeIcon icon={faUserCheck} />} onClick={() => run(() => api.memberAction(userId, 'approve'), __( 'Member approved.', 'memberglut' ))}>{__( 'Approve', 'memberglut' )}</Button>}
-          {pending && <Popconfirm title={__( 'Reject this registration?', 'memberglut' )} okButtonProps={{ danger: true }} onConfirm={() => run(() => api.memberAction(userId, 'reject'), __( 'Registration rejected.', 'memberglut' ))}><Button danger icon={<FontAwesomeIcon icon={faUserXmark} />}>{__( 'Reject', 'memberglut' )}</Button></Popconfirm>}
+          {pending && <Button type="primary" icon={<FontAwesomeIcon icon={faSquareCheck} />} onClick={() => run(() => api.memberAction(userId, 'approve'), __( 'Member approved.', 'memberglut' ))}>{__( 'Approve', 'memberglut' )}</Button>}
+          {pending && <Popconfirm title={__( 'Reject this registration?', 'memberglut' )} okButtonProps={{ danger: true }} onConfirm={() => run(() => api.memberAction(userId, 'reject'), __( 'Registration rejected.', 'memberglut' ))}><Button danger icon={<FontAwesomeIcon icon={faSquareXmark} />}>{__( 'Reject', 'memberglut' )}</Button></Popconfirm>}
           {toolbarFor('member').map((t) => <React.Fragment key={t.key}>{t.render({ userId, member: m, reload: load })}</React.Fragment>)}
           <Button icon={<FontAwesomeIcon icon={faEnvelope} />} href={`mailto:${u.email}`}>{__( 'Email', 'memberglut' )}</Button>
-          <Button icon={<FontAwesomeIcon icon={faUserPen} />} href={u.edit_url}>{__( 'Edit user', 'memberglut' )}</Button>
+          <Button icon={<FontAwesomeIcon icon={faPenToSquare} />} href={u.edit_url}>{__( 'Edit user', 'memberglut' )}</Button>
           <Button type="primary" icon={<FontAwesomeIcon icon={faPlus} />} onClick={() => setEdit({ sub: null, isNew: true })}>{__( 'Add plan', 'memberglut' )}</Button>
         </div>
       </div>

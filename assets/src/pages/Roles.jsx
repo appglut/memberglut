@@ -5,8 +5,9 @@ import {
 } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faPlus, faCopy, faTrashCan, faFloppyDisk, faMagnifyingGlass, faFileExport, faFileImport, faLock, faCheck, faBan,
-  faMinus, faEllipsis, faUserShield, faCircleInfo, faXmark,
+  faPlus, faCopy, faTrashCan, faFloppyDisk, faMagnifyingGlass, faFileExport, faFileImport,
+  faLock, faCheck, faBan, faMinus, faEllipsis, faShield, faCircleInfo,
+  faXmark,
 } from '@fortawesome/free-solid-svg-icons';
 import Page, { PageHeader } from '../components/Page';
 import * as api from '../services/api';
@@ -334,7 +335,7 @@ function Roles() {
               <Dropdown trigger={['click']} menu={{
                 items: [
                   { key: 'clone', icon: <FontAwesomeIcon icon={faCopy} />, label: __( 'Clone role', 'memberglut' ) },
-                  { key: 'default', icon: <FontAwesomeIcon icon={faUserShield} />, label: __( 'Make default for new users', 'memberglut' ), disabled: role.isDefault || locked },
+                  { key: 'default', icon: <FontAwesomeIcon icon={faShield} />, label: __( 'Make default for new users', 'memberglut' ), disabled: role.isDefault || locked },
                   { type: 'divider' },
                   { key: 'delete', icon: <FontAwesomeIcon icon={faTrashCan} />, label: __( 'Delete role', 'memberglut' ), danger: true, disabled: role.builtin || role.isDefault },
                 ],

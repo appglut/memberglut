@@ -1,20 +1,20 @@
-import { dn as jsxRuntimeExports, P as Page, dD as reactExports, O as PageHeader, d as Button, ag as __, dp as link, u as FontAwesomeIcon, c4 as faShieldHalved, bI as faLayerGroup, bW as faPlus, a6 as Skeleton, a7 as StatCard, cq as faUsers, c2 as faSackDollar, cl as faUserPlus, bE as faHourglassHalf, aX as faArrowRight, bf as faCircleCheck, be as faCircle, b$ as faRightToBracket, ch as faUserClock, cp as faUserXmark, bl as faCreditCard, bi as faClockRotateLeft } from "./chunks/client-CXQCJcAM.js";
+import { de as jsxRuntimeExports, P as Page, du as reactExports, O as PageHeader, d as Button, ag as __, df as link, u as FontAwesomeIcon, c3 as faShieldHalved, bH as faLayerGroup, bU as faPlus, a6 as Skeleton, a7 as StatCard, bW as faRectangleList, c0 as faSackDollar, c7 as faSquarePlus, bE as faHourglassHalf, aX as faArrowRight, bf as faCircleCheck, be as faCircle, bZ as faRightToBracket, bi as faClock, c8 as faSquareXmark, bm as faCreditCard, bj as faClockRotateLeft } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { a as CopyCode } from "./chunks/SettingsPanel-Deg-9sZL.js";
-import { au as getStats, am as getPlans, a7 as getEvents, at as getSetupChecklist, E as Empty, T as Tooltip } from "./chunks/api-D3pCcIhq.js";
-import { d as dayjs } from "./chunks/lookups-D33jbRfC.js";
-import { m as money, b as fromNow } from "./chunks/format-CWCzI5Gp.js";
-import { S as Segmented } from "./chunks/index-B1DDnouv.js";
-import { P as Progress } from "./chunks/progress-D47F8DsY.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
+import { a as CopyCode } from "./chunks/SettingsPanel-C71lRQ9w.js";
+import { au as getStats, am as getPlans, a7 as getEvents, at as getSetupChecklist, E as Empty, T as Tooltip } from "./chunks/api-B-GsO6A3.js";
+import { d as dayjs } from "./chunks/lookups-DDNN6qCJ.js";
+import { m as money, b as fromNow } from "./chunks/format-BWj7CE-w.js";
+import { S as Segmented } from "./chunks/index-ilCn0rNq.js";
+import { P as Progress } from "./chunks/progress-DORR4x8Z.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
 import "./chunks/registry-Cs5PTTmS.js";
-import "./chunks/index-Cw5hvG0g.js";
-import "./chunks/index-BdEI9yZI.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/index--DGdBh8_.js";
-import "./chunks/index-CJsbyNxj.js";
-import "./chunks/index-wb_oYAmD.js";
-import "./chunks/index-DaSLHpbg.js";
+import "./chunks/index-CM2M8dCY.js";
+import "./chunks/index-CEhkuBvl.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/index-CjnHDT4I.js";
+import "./chunks/index-DPBlurF5.js";
+import "./chunks/index-Cu52Tzlv.js";
+import "./chunks/index-D5ruxSxb.js";
 function BarChart({ data, field, format }) {
   const max = Math.max(...data.map((d) => d[field]), 1);
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-bars", children: data.map((d, i) => {
@@ -26,11 +26,11 @@ function BarChart({ data, field, format }) {
   }) });
 }
 const ACTIVITY_ICON = {
-  grant: faUserPlus,
+  grant: faSquarePlus,
   payment: faCreditCard,
-  cancel: faUserXmark,
+  cancel: faSquareXmark,
   expire: faHourglassHalf,
-  pending: faUserClock,
+  pending: faClock,
   login: faRightToBracket
 };
 const ACTIVITY_GROUP = {
@@ -86,9 +86,9 @@ function Dashboard() {
     ),
     !stats ? /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { active: true, paragraph: { rows: 8 } }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-stats-row", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUsers }), label: __("Active members", "memberglut"), value: stats.active_members.toLocaleString(), hint: sprintf(__("%d waiting for approval", "memberglut"), stats.pending) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faRectangleList }), label: __("Active members", "memberglut"), value: stats.active_members.toLocaleString(), hint: sprintf(__("%d waiting for approval", "memberglut"), stats.pending) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faSackDollar }), label: __("Revenue this month", "memberglut"), value: money(stats.revenue_month), hint: trendText(stats.revenue_change, __("%1$s %2$s%% vs last month", "memberglut")), trend: stats.revenue_change >= 0 ? "up" : "down" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUserPlus }), label: __("New members (30 days)", "memberglut"), value: stats.new_members_30d, hint: `${trendText(stats.new_members_change, __("%1$s %2$s%%", "memberglut"))} · ${sprintf(__("%d canceled", "memberglut"), stats.canceled_30d)}`, trend: stats.new_members_change >= 0 ? "up" : "down" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faSquarePlus }), label: __("New members (30 days)", "memberglut"), value: stats.new_members_30d, hint: `${trendText(stats.new_members_change, __("%1$s %2$s%%", "memberglut"))} · ${sprintf(__("%d canceled", "memberglut"), stats.canceled_30d)}`, trend: stats.new_members_change >= 0 ? "up" : "down" }),
         /* @__PURE__ */ jsxRuntimeExports.jsx(StatCard, { icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faHourglassHalf }), label: __("Expiring in 7 days", "memberglut"), value: stats.expiring_7d, hint: sprintf(__("Churn %s%% this month", "memberglut"), stats.churn), trend: "down" })
       ] }),
       /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-dash-grid", children: [

@@ -3,8 +3,9 @@ import { __, sprintf } from '@wordpress/i18n';
 import { App, Spin, Select, Button, Switch, Input, Tag, Modal, Form, Tooltip, Alert } from 'antd';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faFileLines, faUserPlus, faRightToBracket, faIdCard, faTableColumns, faCode, faPlus, faArrowUp, faArrowDown,
-  faTrashCan, faLock, faArrowUpRightFromSquare, faWandMagicSparkles, faCheck, faTriangleExclamation, faPen,
+  faFileLines, faSquarePlus, faRightToBracket, faClipboard, faTableColumns, faCode, faPlus,
+  faArrowUp, faArrowDown, faTrashCan, faLock, faArrowUpRightFromSquare, faWandMagicSparkles, faCheck,
+  faTriangleExclamation, faPen,
 } from '@fortawesome/free-solid-svg-icons';
 import Page from '../components/Page';
 import SettingsPanel, { CopyCode } from '../components/SettingsPanel';
@@ -201,7 +202,7 @@ function sections(extra) {
       render: (ctx) => <PagesSlots {...ctx} {...extra} />,
     },
     {
-      key: 'register', title: __( 'Registration form', 'memberglut' ), icon: faUserPlus, desc: __( 'Fields and text of the sign-up and checkout form.', 'memberglut' ), errorKeys: ['reg_fields'], fields: [
+      key: 'register', title: __( 'Registration form', 'memberglut' ), icon: faSquarePlus, desc: __( 'Fields and text of the sign-up and checkout form.', 'memberglut' ), errorKeys: ['reg_fields'], fields: [
         { key: 'reg_title', type: 'text', label: __( 'Form title', 'memberglut' ) },
         { key: 'reg_button', type: 'text', label: __( 'Button text', 'memberglut' ) },
         { key: 'plan_picker', type: 'radio', label: __( 'Plan choice style', 'memberglut' ), tip: __( 'Hidden when the form is opened with a ?plan= link. Only active plans that are not hidden from the pricing table are offered.', 'memberglut' ), options: [{ value: 'cards', label: __( 'Cards', 'memberglut' ) }, { value: 'radio', label: __( 'List', 'memberglut' ) }, { value: 'select', label: __( 'Dropdown', 'memberglut' ) }] },
@@ -222,7 +223,7 @@ function sections(extra) {
       ],
     },
     {
-      key: 'profile', title: __( 'Profile form', 'memberglut' ), icon: faIdCard, desc: __( 'What members can change in My Account › Edit profile.', 'memberglut' ), fields: [
+      key: 'profile', title: __( 'Profile form', 'memberglut' ), icon: faClipboard, desc: __( 'What members can change in My Account › Edit profile.', 'memberglut' ), fields: [
         { key: 'profile_fields', type: 'custom', label: __( 'Editable fields', 'memberglut' ), render: ({ value, onChange, values }) => <Select mode="multiple" value={value || []} onChange={onChange} style={{ width: '100%' }} options={(values.reg_fields || []).filter((f) => !NO_PROFILE.includes(f.key)).map((f) => ({ value: f.key, label: f.label + (f.custom ? ` (${__( 'custom', 'memberglut' )})` : '') }))} /> },
         { key: 'profile_email_confirm', type: 'switch', label: __( 'Confirm email changes', 'memberglut' ), tip: __( 'The new address must be confirmed from a link (the “Confirm email change” email) before it is used.', 'memberglut' ) },
       ],

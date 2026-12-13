@@ -1,20 +1,20 @@
-import { ag as __, bA as faGear, c4 as faShieldHalved, b$ as faRightToBracket, b0 as faArrowsTurnRight, bh as faCircleUser, bl as faCreditCard, bp as faEnvelope, cj as faUserLock, bQ as faPalette, cn as faUserShield, c3 as faScaleBalanced, c5 as faSliders, dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports } from "./chunks/client-CXQCJcAM.js";
-import { a as CopyCode, S as SettingsPanel } from "./chunks/SettingsPanel-Deg-9sZL.js";
-import { S as Select, as as getSettings, aX as saveSettings } from "./chunks/api-D3pCcIhq.js";
-import { c as roleOptions$1, L, p as pageOptions$1 } from "./chunks/lookups-D33jbRfC.js";
-import { F as ForwardTable } from "./chunks/Table-8QKZiRaM.js";
-import { I as Input } from "./chunks/index-BdEI9yZI.js";
-import { S as Spin } from "./chunks/index-D8lQN59U.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
+import { ag as __, bA as faGear, c3 as faShieldHalved, bZ as faRightToBracket, b0 as faArrowsTurnRight, cb as faTableColumns, bm as faCreditCard, br as faEnvelope, bJ as faLock, bP as faPalette, c2 as faShield, c1 as faScaleBalanced, c5 as faSliders, de as jsxRuntimeExports, P as Page, b as App, du as reactExports } from "./chunks/client-BWMRZ2A5.js";
+import { a as CopyCode, S as SettingsPanel } from "./chunks/SettingsPanel-C71lRQ9w.js";
+import { S as Select, as as getSettings, aX as saveSettings } from "./chunks/api-B-GsO6A3.js";
+import { c as roleOptions$1, L, p as pageOptions$1 } from "./chunks/lookups-DDNN6qCJ.js";
+import { F as ForwardTable } from "./chunks/Table-DTi7ltWQ.js";
+import { I as Input } from "./chunks/index-CEhkuBvl.js";
+import { S as Spin } from "./chunks/index-DGruVG5r.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
 import "./chunks/registry-Cs5PTTmS.js";
-import "./chunks/index-Cw5hvG0g.js";
-import "./chunks/index-CEzeyhZe.js";
-import "./chunks/index-B1DDnouv.js";
-import "./chunks/index--DGdBh8_.js";
-import "./chunks/index-CJsbyNxj.js";
-import "./chunks/index-wb_oYAmD.js";
-import "./chunks/index-DaSLHpbg.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
+import "./chunks/index-CM2M8dCY.js";
+import "./chunks/index-DtaK1n3q.js";
+import "./chunks/index-ilCn0rNq.js";
+import "./chunks/index-CjnHDT4I.js";
+import "./chunks/index-DPBlurF5.js";
+import "./chunks/index-Cu52Tzlv.js";
+import "./chunks/index-D5ruxSxb.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
 const roleOptions = roleOptions$1();
 const freePlanOptions = L.plans.filter((p) => p.type === "free" && p.status === "active").map((p) => ({ value: p.id, label: p.name }));
 const pageOptions = pageOptions$1();
@@ -333,7 +333,7 @@ const SECTIONS = [
   {
     key: "account",
     title: __("Member account", "memberglut"),
-    icon: faCircleUser,
+    icon: faTableColumns,
     desc: __("The My Account page and what members can do on their own.", "memberglut"),
     fields: [
       { type: "heading", key: "h_tabs", label: __("Account tabs", "memberglut"), tip: __("Tabs shown on the My Account page.", "memberglut") },
@@ -448,7 +448,7 @@ const SECTIONS = [
   {
     key: "security",
     title: __("Security", "memberglut"),
-    icon: faUserLock,
+    icon: faLock,
     desc: __("Stop account sharing, password guessing and bot sign-ups.", "memberglut"),
     fields: [
       { key: "limit_sessions", type: "switch", label: __("Prevent account sharing", "memberglut"), tip: __("Limit how many devices can be logged in to one account at the same time.", "memberglut") },
@@ -487,7 +487,7 @@ const SECTIONS = [
   {
     key: "captcha",
     title: __("Captcha", "memberglut"),
-    icon: faUserShield,
+    icon: faShield,
     desc: __("Create keys in the provider’s dashboard and paste them here.", "memberglut"),
     fields: [
       { key: "captcha_provider", type: "radio", label: __("Provider", "memberglut"), options: [{ value: "none", label: __("None", "memberglut") }, { value: "recaptcha", label: "reCAPTCHA" }, { value: "hcaptcha", label: "hCaptcha" }, { value: "turnstile", label: "Turnstile" }] },

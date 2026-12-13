@@ -1,17 +1,17 @@
-import { dn as jsxRuntimeExports, P as Page, b as App, dD as reactExports, dp as link, u as FontAwesomeIcon, c6 as faStar, ag as __, O as PageHeader, d as Button, bW as faPlus, V as React, aX as faArrowRight, c9 as faTableList, c7 as faTableCellsLarge, cq as faUsers, bT as faPenToSquare, bk as faCopy, bJ as faLink, cd as faTrashCan } from "./chunks/client-CXQCJcAM.js";
+import { de as jsxRuntimeExports, P as Page, b as App, du as reactExports, df as link, u as FontAwesomeIcon, c9 as faStar, ag as __, O as PageHeader, d as Button, bU as faPlus, V as React, aX as faArrowRight, cc as faTableList, ca as faTableCellsLarge, bW as faRectangleList, bS as faPenToSquare, bl as faCopy, bI as faLink, cg as faTrashCan } from "./chunks/client-BWMRZ2A5.js";
 import { s as sprintf } from "./chunks/sprintf-DmNrJSYG.js";
-import { T as Tooltip, am as getPlans, a$ as setPlanStatus, O as duplicatePlan, I as deletePlan } from "./chunks/api-D3pCcIhq.js";
-import { c as planPrice, m as money, p as planDuration } from "./chunks/format-CWCzI5Gp.js";
-import { r as roleName } from "./chunks/lookups-D33jbRfC.js";
-import { T as Tag } from "./chunks/index-DaSLHpbg.js";
-import { S as Switch } from "./chunks/index-wb_oYAmD.js";
-import { S as Segmented } from "./chunks/index-B1DDnouv.js";
-import { F as ForwardTable, C as Checkbox } from "./chunks/Table-8QKZiRaM.js";
-import { P as Popconfirm } from "./chunks/index-lfKf6Wlr.js";
-import { b as boot } from "./chunks/boot-CbCazIKA.js";
-import "./chunks/useBreakpoint-Ck_jmB6E.js";
-import "./chunks/index-D8lQN59U.js";
-import "./chunks/index-CEzeyhZe.js";
+import { T as Tooltip, am as getPlans, a$ as setPlanStatus, O as duplicatePlan, I as deletePlan } from "./chunks/api-B-GsO6A3.js";
+import { c as planPrice, m as money, p as planDuration } from "./chunks/format-BWj7CE-w.js";
+import { r as roleName } from "./chunks/lookups-DDNN6qCJ.js";
+import { T as Tag } from "./chunks/index-D5ruxSxb.js";
+import { S as Switch } from "./chunks/index-Cu52Tzlv.js";
+import { S as Segmented } from "./chunks/index-ilCn0rNq.js";
+import { F as ForwardTable, C as Checkbox } from "./chunks/Table-DTi7ltWQ.js";
+import { P as Popconfirm } from "./chunks/index-9_4iA7-D.js";
+import { b as boot } from "./chunks/boot-b95n_mLs.js";
+import "./chunks/useBreakpoint-Bg4ikNh1.js";
+import "./chunks/index-DGruVG5r.js";
+import "./chunks/index-DtaK1n3q.js";
 function Plans() {
   const { message, modal } = App.useApp();
   const [plans, setPlans] = reactExports.useState([]);
@@ -176,7 +176,7 @@ function Plans() {
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-muted", children: p.description }),
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-plan-tile-stats", children: [
           /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faUsers }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faRectangleList }),
             " ",
             p.members
           ] }),
