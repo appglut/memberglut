@@ -12,7 +12,9 @@ Sell memberships, take payments, protect content and manage user roles — all i
 
 == Description ==
 
-MemberGlut turns your WordPress site into a membership site in minutes.
+MemberGlut turns your WordPress site into a membership site in minutes: sell free and paid plans, take payments, protect your content and give every member their own account page.
+
+📚 [Documentation](https://www.documentation.appglut.com/memberglut/) | 🎓 [Step-by-step tutorial](https://www.appglut.com/create-membership-site-wordpress/) | ⭐ [MemberGlut Pro](https://www.appglut.com/memberglut/) | 💬 [Support](https://wordpress.org/support/plugin/memberglut/)
 
 **In short:**
 
@@ -24,7 +26,14 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * ✅ Full user role & capability editor
 * ✅ 25 ready-to-use emails, with an email log
 * ✅ WooCommerce Subscriptions, Easy Digital Downloads and GiveWP work with your plans
-* ✅ Everything below is free — no locked features
+* ✅ Everything in the feature lists below is free — no locked features
+
+= 🚀 Live in Four Steps =
+
+1. **Create the pages** – registration, login, account and pricing pages in one click. ([Guide](https://www.documentation.appglut.com/documentation/memberglut-installation/))
+2. **Add a plan** – free, one-time or recurring.
+3. **Connect payments** – Stripe, PayPal or bank transfer. ([Guide](https://www.documentation.appglut.com/documentation/memberglut-payment-gateways/))
+4. **Protect content** – choose what only members can see. ([Guide](https://www.documentation.appglut.com/documentation/memberglut-first-membership/))
 
 = 📦 Membership Plans =
 
@@ -110,6 +119,7 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * Custom login URL and redirect away from wp-login.php
 * Redirects after login, logout and registration (also per role)
 * Pricing table with cards, comparison or list layout
+* Monthly / yearly switch on the pricing table
 * Brand the WordPress login page (logo, colours, background)
 
 = 🛡️ Security =
@@ -207,6 +217,58 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 * Works with caching plugins (member pages are never cached)
 * Multisite compatible
 
+= ⭐ MemberGlut Pro =
+
+The free plugin is complete on its own. **MemberGlut Pro** is a paid add-on for sites that want to grow further: 73 modules, and you turn on only the ones you need.
+
+**🔒 Content and paywalls**
+
+* Content dripping: release lessons over time
+* Protected downloads with secure, expiring links
+* Metered paywall and pay per post
+* AND / OR / NOT access conditions
+
+**💳 Billing and monetization**
+
+* More gateways: Mollie, Paystack, Razorpay, Authorize.Net, Paddle, PayPal Payflow and ClickBank
+* Team memberships, gift memberships, pause and pay what you want
+* Pro-rated plan changes, order bumps and advanced coupons
+* Tax and EU VAT, PDF invoices and multiple currencies
+
+**📝 Forms and login**
+
+* More field types, conditional logic, multi-step and popup forms
+* Social login, two-factor and passwordless login
+* Invite codes, password policies and SMS verification
+
+**👥 Community**
+
+* Member directory and profile pages
+* Private messages, notifications, groups and an activity wall
+
+**📣 Marketing and automation**
+
+* Mailchimp, Brevo, MailerLite, Kit, ActiveCampaign and MailPoet
+* Webhooks and Zapier, email automations and an email designer
+
+**🔌 Integrations and reports**
+
+* LearnDash, LifterLMS, Tutor LMS, Sensei and more courses by plan
+* WooCommerce member discounts, forums and affiliate plugins
+* Revenue reports (MRR, churn, lifetime value) and CSV member import
+
+👉 **[Get MemberGlut Pro](https://www.appglut.com/memberglut/#pricing)** | [Compare Free and Pro](https://www.appglut.com/memberglut/#compare) | [Pro documentation](https://www.documentation.appglut.com/memberglut-pro/)
+
+= 📚 Documentation and Links =
+
+* [MemberGlut documentation](https://www.documentation.appglut.com/memberglut/)
+* [Your first membership site](https://www.documentation.appglut.com/documentation/memberglut-first-membership/)
+* [Shortcodes and blocks](https://www.documentation.appglut.com/documentation/memberglut-shortcodes/)
+* [All features, free and Pro](https://www.documentation.appglut.com/documentation/memberglut-all-features/)
+* [Tutorial: how to create a membership site in WordPress](https://www.appglut.com/create-membership-site-wordpress/)
+* [MemberGlut Pro: features and licenses](https://www.appglut.com/memberglut/)
+* [Support forum](https://wordpress.org/support/plugin/memberglut/)
+
 == Installation ==
 
 1. Install the plugin from Plugins › Add New, or upload the `memberglut` folder to `/wp-content/plugins/`.
@@ -214,6 +276,18 @@ MemberGlut turns your WordPress site into a membership site in minutes.
 3. Open MemberGlut › Dashboard and follow the “Get started” checklist: create the membership pages, a plan, a payment method and a content rule.
 
 == Frequently Asked Questions ==
+
+= Is MemberGlut free? =
+
+Yes. Plans, payments, content restriction, member accounts, emails and the role editor are all in the free plugin, with no limit on plans or members.
+
+= Is there a Pro version? =
+
+Yes. [MemberGlut Pro](https://www.appglut.com/memberglut/) is a paid add-on that works with the free plugin and adds content dripping, more payment gateways, team and gift memberships, community features, email marketing and more. You can see the current licenses [here](https://www.appglut.com/memberglut/#pricing).
+
+= Where is the documentation? =
+
+The [MemberGlut documentation](https://www.documentation.appglut.com/memberglut/) has setup guides with screenshots, every setting and every shortcode. Pro has [its own documentation](https://www.documentation.appglut.com/memberglut-pro/).
 
 = Do I need a payment gateway? =
 
