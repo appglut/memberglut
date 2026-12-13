@@ -474,7 +474,9 @@ class MemberGlut_Checkout {
 			}
 		}
 		$single = 1 === count( $paid ) ? $paid[0] : null;
-		$s      = $single ? MemberGlut_Pricing::summary( $single, null, $user_id, array( 'change' => $user_id && MemberGlut_Subscription_Service::in_group( $user_id, $single['group'] ) ) ) : null;
+		$renew  = $single && self::renewable_sub( $user_id, $single );
+		$change = $single && ! $renew && $user_id && MemberGlut_Subscription_Service::in_group( $user_id, $single['group'] );
+		$s      = $single ? MemberGlut_Pricing::summary( $single, null, $user_id, array( 'change' => (bool) $change, 'renewal' => (bool) $renew ) ) : null;
 		ob_start();
 		?>
 		<div class="mg-checkout" data-mg-checkout>

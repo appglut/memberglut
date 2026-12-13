@@ -143,6 +143,38 @@ class MemberGlut_Auth {
 	 * ------------------------------------------------------------------ */
 
 	/**
+	 * Why a user cannot sign up for a plan, or renew it. Shared by the form and register() so they agree.
+	 *
+	 * @param array $plan    Plan.
+	 * @param int   $user_id User (0 = visitor).
+	 * @return string Message, or '' when the plan can be bought.
+	 */
+	public static function plan_error( $plan, $user_id ) {
+		$renewal = class_exists( 'MemberGlut_Checkout' ) && MemberGlut_Checkout::renewable_sub( $user_id, $plan );
+		if ( ! $renewal && $user_id && MemberGlut_Subscription_Service::user_has_plan( $user_id, $plan['id'] ) ) {
+			return __( 'You already have this plan.', 'memberglut' );
+		}
+		$can = MemberGlut_Plans::can_join( $plan, $user_id );
+		// Renewing a plan you have is not “joining”: buyer restrictions don't apply.
+		if ( is_wp_error( $can ) && ! ( $renewal && in_array( $can->get_error_code(), array( 'memberglut_plan_new_only', 'memberglut_plan_members_only', 'memberglut_plan_sold_out' ), true ) ) ) {
+			return $can->get_error_message();
+		}
+		return '';
+	}
+
+	/**
+	 * Captcha setting a registration form submission is checked against. A member buying a plan is a checkout; a
+	 * visitor buying one also creates an account, so “Checkout” or “Registration” protects it.
+	 *
+	 * @param bool $paid    Whether a paid plan is submitted.
+	 * @param int  $user_id Logged-in user (0 = visitor).
+	 * @return string checkout|register
+	 */
+	public static function guard_key( $paid, $user_id ) {
+		return $paid && ( $user_id || MemberGlut_Form_Guard::captcha_on( 'checkout' ) ) ? 'checkout' : 'register';
+	}
+
+	/**
 	 * Register (visitor) or join a plan (logged-in member).
 	 *
 	 * @param array $data Raw form data: mg[] fields, plan, coupon, redirect_to, gateway, captcha/honeypot fields.
@@ -154,7 +186,7 @@ class MemberGlut_Auth {
 		$errors  = array();
 		$plan    = self::requested_plan( $data );
 
-		$guard = MemberGlut_Form_Guard::verify( $plan && 'paid' === $plan['type'] ? 'checkout' : 'register', $data );
+		$guard = MemberGlut_Form_Guard::verify( self::guard_key( $plan && 'paid' === $plan['type'], $user_id ), $data );
 		if ( is_wp_error( $guard ) ) {
 			return $guard;
 		}
@@ -167,16 +199,9 @@ class MemberGlut_Auth {
 		if ( ! $plan && self::pickable_plans( $user_id ) && 'none' !== ( isset( $data['plan'] ) ? $data['plan'] : '' ) ) {
 			$errors['plan'] = __( 'Choose a plan.', 'memberglut' );
 		}
-		if ( $plan ) {
-			$renewal = class_exists( 'MemberGlut_Checkout' ) && MemberGlut_Checkout::renewable_sub( $user_id, $plan );
-			$can     = MemberGlut_Plans::can_join( $plan, $user_id );
-			// Renewing a plan you have is not “joining”: buyer restrictions don't apply.
-			if ( is_wp_error( $can ) && ! ( $renewal && in_array( $can->get_error_code(), array( 'memberglut_plan_new_only', 'memberglut_plan_members_only', 'memberglut_plan_sold_out' ), true ) ) ) {
-				$errors['plan'] = $can->get_error_message();
-			}
-			if ( ! $renewal && $user_id && MemberGlut_Subscription_Service::user_has_plan( $user_id, $plan['id'] ) ) {
-				$errors['plan'] = __( 'You already have this plan.', 'memberglut' );
-			}
+		$plan_error = $plan ? self::plan_error( $plan, $user_id ) : '';
+		if ( $plan_error ) {
+			$errors['plan'] = $plan_error;
 		}
 
 		$clean = array();

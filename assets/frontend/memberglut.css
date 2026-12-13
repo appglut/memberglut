@@ -121,6 +121,8 @@
 .mg-checkout { display: grid; gap: 1em; }
 form[data-mg-form]:not([data-plan-type="paid"]) .mg-checkout { display: none; }
 .mg-checkout.no-payment .mg-gateways { display: none; }
+/* Consents asked only for paid plans. Needs the attribute set by JavaScript: without it they stay visible. */
+form[data-plan-type]:not([data-plan-type="paid"]) .mg-agreement-paid { display: none; }
 .mg-coupon-row { display: flex; gap: .5em; }
 .mg-coupon-row input { flex: 1; }
 .mg-button-secondary { background: transparent; color: var(--mg-accent) !important; border: 1px solid var(--mg-accent); padding: .55em 1em; }

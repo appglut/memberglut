@@ -54,9 +54,43 @@ class MemberGlut_Agreements {
 	 * @return string
 	 */
 	public static function render( $context, $user_id = 0 ) {
+		return self::markup( self::items( $context, $user_id ) );
+	}
+
+	/**
+	 * Checkboxes of the registration form: everything MemberGlut_Auth::register() may validate. A form that can
+	 * submit a paid plan also gets the checkout ones (data storage consent; for members, whatever they have not
+	 * accepted yet). Those are only validated for paid plans, so they are hidden while a free plan is chosen.
+	 *
+	 * @param array[] $plans   Plans the form may submit.
+	 * @param int     $user_id Logged-in user (0 = visitor).
+	 * @return string
+	 */
+	public static function render_form( $plans, $user_id = 0 ) {
+		$items = $user_id ? array() : self::items( 'register' );
+		if ( in_array( 'paid', wp_list_pluck( (array) $plans, 'type' ), true ) ) {
+			$shown = wp_list_pluck( $items, 'type' );
+			foreach ( self::items( 'checkout', $user_id ) as $item ) {
+				if ( ! in_array( $item['type'], $shown, true ) ) {
+					$item['paid_only'] = true;
+					$items[]           = $item;
+				}
+			}
+		}
+		return self::markup( $items );
+	}
+
+	/**
+	 * Checkbox HTML.
+	 *
+	 * @param array[] $items Agreements.
+	 * @return string
+	 */
+	private static function markup( $items ) {
 		$html = '';
-		foreach ( self::items( $context, $user_id ) as $item ) {
-			$html .= '<div class="mg-field mg-agreement" data-field="agree_' . esc_attr( $item['type'] ) . '"><label class="mg-check"><input type="checkbox" name="mg[agree_' . esc_attr( $item['type'] ) . ']" value="1" required> <span>' . wp_kses( $item['html'], array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) ) ) . '</span></label><span class="mg-field-error" role="alert"></span></div>';
+		foreach ( $items as $item ) {
+			$class = 'mg-field mg-agreement' . ( empty( $item['paid_only'] ) ? '' : ' mg-agreement-paid' );
+			$html .= '<div class="' . esc_attr( $class ) . '" data-field="agree_' . esc_attr( $item['type'] ) . '"><label class="mg-check"><input type="checkbox" name="mg[agree_' . esc_attr( $item['type'] ) . ']" value="1" required> <span>' . wp_kses( $item['html'], array( 'a' => array( 'href' => true, 'target' => true, 'rel' => true ) ) ) . '</span></label><span class="mg-field-error" role="alert"></span></div>';
 		}
 		return $html;
 	}

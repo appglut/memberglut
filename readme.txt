@@ -3,7 +3,7 @@ Contributors: appglut
 Tags: membership, subscriptions, content restriction, paywall, user roles
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -291,6 +291,13 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 
 == Changelog ==
 
+= 2.2.1 =
+* Fix: sign-ups for paid plans failed with “Please accept the Data storage consent” because the form did not show that checkbox.
+* Fix: logged-in members buying a paid plan now see the Terms, Privacy Policy and consent checkboxes they have not accepted yet.
+* Fix: the “Renew” button in My Account led to “You already have this plan” instead of the renewal checkout.
+* Fix: the order summary of a renewal is no longer calculated as a plan change.
+* Fix: captcha with only “Checkout” ticked blocked paid sign-ups; with only “Registration” ticked, new visitors buying a plan were shown a captcha that was not checked.
+
 = 2.2.0 =
 * NEW: Monthly / yearly switch on the pricing table. Turn it on in Forms & Pages > Pricing table, or with [memberglut_plans toggle="yes"]
 * Tested with WordPress 7.2
@@ -339,6 +346,9 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.1 =
+Important fix: sign-ups for paid plans could fail on a consent checkbox that was not shown. Also fixes renewals and the registration captcha.
 
 = 2.1.0 =
 Adds the Email Log, member-chosen reminder times and a WooCommerce Subscriptions bridge. A new database table is created automatically.

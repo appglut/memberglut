@@ -253,16 +253,9 @@ class MemberGlut_Shortcodes {
 				return ! MemberGlut_Subscription_Service::user_has_plan( $user_id, $p['id'] );
 			} ) );
 		}
-		$plan_error = '';
-		if ( $plan ) {
-			$can = MemberGlut_Plans::can_join( $plan, $user_id );
-			if ( is_wp_error( $can ) ) {
-				$plan_error = $can->get_error_message();
-				$plan       = null;
-			} elseif ( $user_id && MemberGlut_Subscription_Service::user_has_plan( $user_id, $plan['id'] ) ) {
-				$plan_error = __( 'You already have this plan.', 'memberglut' );
-				$plan       = null;
-			}
+		$plan_error = $plan ? MemberGlut_Auth::plan_error( $plan, $user_id ) : '';
+		if ( $plan_error ) {
+			$plan = null;
 		}
 		if ( $user_id && ! $plan && ! $plans ) {
 			$account = memberglut_page_url( 'account' );
@@ -292,14 +285,31 @@ class MemberGlut_Shortcodes {
 				'title'       => $user_id ? __( 'Choose your plan', 'memberglut' ) : memberglut_form_setting( 'reg_title', '' ),
 				'button'      => memberglut_form_setting( 'reg_button', __( 'Join now', 'memberglut' ) ),
 				'login_link'  => ! $user_id && memberglut_form_setting( 'reg_show_login_link', true ) ? self::login_link( __( 'Already a member?', 'memberglut' ) ) : '',
-				'agreements'  => ( $user_id ? '' : MemberGlut_Agreements::render( 'register' ) ),
+				'agreements'  => MemberGlut_Agreements::render_form( $plan ? array( $plan ) : $plans, $user_id ),
 				'checkout'    => $checkout,
-				'guard'       => MemberGlut_Form_Guard::render( 'register' ),
+				'guard'       => self::register_guard( $plan ? array( $plan ) : $plans, $user_id ),
 				'hidden'      => self::form_hidden( 'register', self::requested_redirect( $a['redirect'] ) ) . ( $a['form'] ? '<input type="hidden" name="mg_form" value="' . esc_attr( sanitize_key( $a['form'] ) ) . '">' : '' ),
 				'ajax'        => (bool) memberglut_form_setting( 'reg_ajax', true ),
 				'selected'    => is_wp_error( $result ) && isset( $_POST['plan'] ) ? sanitize_text_field( wp_unslash( $_POST['plan'] ) ) : ( $plan ? $plan['id'] : '' ), // phpcs:ignore WordPress.Security.NonceVerification.Missing
 			)
 		);
+	}
+
+	/**
+	 * Anti-bot fields of the registration form: the captcha is shown when any plan the form may submit is checked.
+	 *
+	 * @param array[] $plans   Plans the form may submit.
+	 * @param int     $user_id Logged-in user (0 = visitor).
+	 * @return string
+	 */
+	private static function register_guard( $plans, $user_id ) {
+		$keys = array();
+		foreach ( (array) $plans as $p ) {
+			$keys[] = MemberGlut_Auth::guard_key( 'paid' === $p['type'], $user_id );
+		}
+		$keys = $keys ? $keys : array( 'register' );
+		$on   = array_filter( $keys, array( 'MemberGlut_Form_Guard', 'captcha_on' ) );
+		return MemberGlut_Form_Guard::render( $on ? reset( $on ) : $keys[0] );
 	}
 
 	/**
