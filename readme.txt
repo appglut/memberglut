@@ -205,18 +205,6 @@ MemberGlut turns your WordPress site into a membership site in minutes: sell fre
 * Elementor widget, and show or hide elements by plan or role in Elementor, Beaver Builder and Bricks
 * WPML and Polylang compatible
 
-= ⚙️ For Developers =
-
-* REST API
-* WP-CLI commands (wp memberglut plans, members, grant, revoke, run)
-* WordPress Abilities API (AI / MCP): list plans and members, give and remove plans
-* Template overrides in your theme (including the My Account Emails tab)
-* 100+ actions and filters
-* Background jobs with Action Scheduler
-* Translation ready, RTL ready, WPML and Polylang compatible
-* Works with caching plugins (member pages are never cached)
-* Multisite compatible
-
 = ⭐ MemberGlut Pro =
 
 The free plugin is complete on its own. **MemberGlut Pro** is a paid add-on for sites that want to grow further: 73 modules, and you turn on only the ones you need.
