@@ -263,6 +263,7 @@ class MemberGlut_Settings {
 			'pricing_layout'        => array( 'type' => 'enum', 'default' => 'cards', 'options' => array( 'cards', 'compare', 'list' ) ),
 			'pricing_plans'         => array( 'type' => 'plans', 'default' => array() ),
 			'pricing_features'      => array( 'type' => 'bool', 'default' => true ),
+			'pricing_toggle'        => array( 'type' => 'bool', 'default' => false ),
 			'pricing_button'        => array( 'type' => 'text', 'default' => 'Choose plan' ),
 			'pricing_current'       => array( 'type' => 'bool', 'default' => true ),
 			'pricing_dark'          => array( 'type' => 'bool', 'default' => false ),

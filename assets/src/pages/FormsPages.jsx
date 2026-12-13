@@ -233,6 +233,7 @@ function sections(extra) {
         { key: 'pricing_plans', type: 'multiselect', label: __( 'Plans to show', 'memberglut' ), tip: __( 'In this order. Empty shows every active plan, grouped and ordered by their upgrade path.', 'memberglut' ), placeholder: __( 'All active plans', 'memberglut' ), options: planOptions() },
         { key: 'pricing_columns', type: 'number', label: __( 'Columns', 'memberglut' ), min: 1, max: 4, show: (v) => v.pricing_layout === 'cards' },
         { key: 'pricing_features', type: 'switch', label: __( 'Show feature lists', 'memberglut' ) },
+        { key: 'pricing_toggle', type: 'switch', label: __( 'Monthly / yearly switch', 'memberglut' ), tip: __( 'Visitors switch between plans billed every month and every year. It appears when you have both kinds. Other plans always show.', 'memberglut' ) },
         { key: 'pricing_current', type: 'switch', label: __( 'Mark the member’s current plan', 'memberglut' ), tip: __( 'Logged-in members see “Current plan” and Upgrade / Downgrade buttons (when allowed by the plan and Global Settings › Member account).', 'memberglut' ) },
         { key: 'pricing_button', type: 'text', label: __( 'Button text', 'memberglut' ) },
         { key: 'pricing_dark', type: 'switch', label: __( 'Dark style', 'memberglut' ) },

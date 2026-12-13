@@ -9,6 +9,7 @@
  * @var int     $columns  Columns (cards).
  * @var bool    $features Show feature lists.
  * @var bool    $dark     Dark style.
+ * @var bool    $toggle   Show the monthly / yearly switch. Each row has a period: month, year or ''.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -32,6 +33,20 @@ $memberglut_price = static function ( $memberglut_p ) {
 	return '<span class="mg-amount">' . esc_html( memberglut_format_price( $memberglut_p['price'] ) ) . '</span> ' . $period;
 };
 $memberglut_class = 'mg-pricing mg-pricing-' . $layout . ( $dark ? ' is-dark' : '' );
+$memberglut_toggle = ! empty( $toggle );
+$memberglut_period = static function ( $memberglut_row ) {
+	return empty( $memberglut_row['period'] ) ? '' : ' data-period="' . esc_attr( $memberglut_row['period'] ) . '"';
+};
+
+if ( $memberglut_toggle ) :
+	?>
+	<div class="mg-pricing-wrap">
+	<div class="mg-period-switch<?php echo $dark ? ' is-dark' : ''; ?>" role="group" aria-label="<?php esc_attr_e( 'Billing period', 'memberglut' ); ?>" hidden>
+		<button type="button" data-mg-period="month" aria-pressed="true"><?php esc_html_e( 'Monthly', 'memberglut' ); ?></button>
+		<button type="button" data-mg-period="year" aria-pressed="false"><?php esc_html_e( 'Yearly', 'memberglut' ); ?></button>
+	</div>
+	<?php
+endif;
 
 if ( 'compare' === $layout ) :
 	$memberglut_all = array();
@@ -47,7 +62,7 @@ if ( 'compare' === $layout ) :
 				<tr>
 					<th></th>
 					<?php foreach ( $rows as $memberglut_r ) : ?>
-						<th class="<?php echo $memberglut_r['plan']['featured'] ? 'is-featured' : ''; ?>" style="--c:<?php echo esc_attr( $memberglut_r['plan']['color'] ); ?>">
+						<th class="<?php echo $memberglut_r['plan']['featured'] ? 'is-featured' : ''; ?>" style="--c:<?php echo esc_attr( $memberglut_r['plan']['color'] ); ?>"<?php echo $memberglut_period( $memberglut_r ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>>
 							<?php if ( $memberglut_r['plan']['featured'] ) : ?><span class="mg-ribbon"><?php esc_html_e( 'Most popular', 'memberglut' ); ?></span><?php endif; ?>
 							<strong><?php echo esc_html( $memberglut_r['plan']['name'] ); ?></strong>
 							<div class="mg-price"><?php echo wp_kses_post( $memberglut_price( $memberglut_r['plan'] ) ); ?></div>
@@ -60,14 +75,14 @@ if ( 'compare' === $layout ) :
 					<tr>
 						<th scope="row"><?php echo esc_html( $memberglut_feature ); ?></th>
 						<?php foreach ( $rows as $memberglut_r ) : ?>
-							<td><?php echo in_array( $memberglut_feature, (array) $memberglut_r['plan']['features'], true ) ? '<span class="mg-yes" aria-label="' . esc_attr__( 'Included', 'memberglut' ) . '">✓</span>' : '<span class="mg-no" aria-label="' . esc_attr__( 'Not included', 'memberglut' ) . '">—</span>'; ?></td>
+							<td<?php echo $memberglut_period( $memberglut_r ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>><?php echo in_array( $memberglut_feature, (array) $memberglut_r['plan']['features'], true ) ? '<span class="mg-yes" aria-label="' . esc_attr__( 'Included', 'memberglut' ) . '">✓</span>' : '<span class="mg-no" aria-label="' . esc_attr__( 'Not included', 'memberglut' ) . '">—</span>'; ?></td>
 						<?php endforeach; ?>
 					</tr>
 				<?php endforeach; ?>
 				<tr class="mg-buttons">
 					<th></th>
 					<?php foreach ( $rows as $memberglut_r ) : ?>
-						<td><?php echo $memberglut_button( $memberglut_r['button'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?></td>
+						<td<?php echo $memberglut_period( $memberglut_r ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>><?php echo $memberglut_button( $memberglut_r['button'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?></td>
 					<?php endforeach; ?>
 				</tr>
 			</tbody>
@@ -76,7 +91,7 @@ if ( 'compare' === $layout ) :
 <?php else : ?>
 	<div class="<?php echo esc_attr( $memberglut_class ); ?>" style="--mg-cols:<?php echo esc_attr( 'list' === $layout ? 1 : $columns ); ?>">
 		<?php foreach ( $rows as $memberglut_r ) : $memberglut_p = $memberglut_r['plan']; // phpcs:ignore Squiz.ControlStructures.ControlSignature.NewlineAfterOpenBrace ?>
-			<div class="mg-plan<?php echo $memberglut_p['featured'] ? ' is-featured' : ''; ?><?php echo 'current' === $memberglut_r['button']['state'] ? ' is-current' : ''; ?>" style="--c:<?php echo esc_attr( $memberglut_p['color'] ); ?>">
+			<div class="mg-plan<?php echo $memberglut_p['featured'] ? ' is-featured' : ''; ?><?php echo 'current' === $memberglut_r['button']['state'] ? ' is-current' : ''; ?>" style="--c:<?php echo esc_attr( $memberglut_p['color'] ); ?>"<?php echo $memberglut_period( $memberglut_r ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?>>
 				<?php if ( $memberglut_p['featured'] ) : ?><span class="mg-ribbon"><?php esc_html_e( 'Most popular', 'memberglut' ); ?></span><?php endif; ?>
 				<div class="mg-plan-head">
 					<h3 class="mg-plan-name"><?php echo esc_html( $memberglut_p['name'] ); ?></h3>
@@ -101,5 +116,8 @@ if ( 'compare' === $layout ) :
 				<div class="mg-plan-cta"><?php echo $memberglut_button( $memberglut_r['button'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in the closure. ?></div>
 			</div>
 		<?php endforeach; ?>
+	</div>
+<?php endif; ?>
+<?php if ( $memberglut_toggle ) : ?>
 	</div>
 <?php endif; ?>

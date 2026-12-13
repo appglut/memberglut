@@ -195,3 +195,12 @@ form[data-mg-form]:not([data-plan-type="paid"]) .mg-checkout { display: none; }
 	.mg-account-nav .mg-account-logout { border: 0; margin: 0; padding: 0; }
 }
 .mg-muted { color: var(--mg-muted); }
+
+/* Monthly / yearly switch. The data attribute is set by the script, so every plan shows without it. */
+.mg-period-switch { display: flex; justify-content: center; gap: 4px; margin: 1.5em 0 0; }
+.mg-period-switch[hidden] { display: none; }
+.mg-period-switch button { font: inherit; cursor: pointer; padding: .45em 1.4em; border: 1px solid #cbd5e1; background: transparent; color: inherit; border-radius: 999px; }
+.mg-period-switch button[aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.mg-period-switch.is-dark { color: #f1f5f9; }
+.mg-pricing-wrap[data-show="month"] [data-period="year"],
+.mg-pricing-wrap[data-show="year"] [data-period="month"] { display: none !important; }

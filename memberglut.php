@@ -3,7 +3,7 @@
  * Plugin Name: MemberGlut - Membership, Roles & Content Restriction
  * Plugin URI: https://wordpress.org/plugins/memberglut/
  * Description: Membership plans, subscriptions, payments, content restriction, member accounts and a full role & capability editor.
- * Version: 2.1.0
+ * Version: 2.2.0
  * Author: AppGlut
  * Author URI: https://appglut.com
  * License: GPL v2 or later
@@ -11,7 +11,7 @@
  * Text Domain: memberglut
  * Domain Path: /languages
  * Requires at least: 6.2
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  *
  * @package MemberGlut
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'MEMBERGLUT_VERSION', '2.1.0' );
+define( 'MEMBERGLUT_VERSION', '2.2.0' );
 define( 'MEMBERGLUT_PLUGIN_FILE', __FILE__ );
 define( 'MEMBERGLUT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'MEMBERGLUT_PLUGIN_PATH', plugin_dir_path( __FILE__ ) );

@@ -2,8 +2,8 @@
 Contributors: appglut
 Tags: membership, subscriptions, content restriction, paywall, user roles
 Requires at least: 6.2
-Tested up to: 7.1
-Stable tag: 2.1.0
+Tested up to: 7.2
+Stable tag: 2.2.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -290,6 +290,10 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 7. Role and capability editor.
 
 == Changelog ==
+
+= 2.2.0 =
+* NEW: Monthly / yearly switch on the pricing table. Turn it on in Forms & Pages > Pricing table, or with [memberglut_plans toggle="yes"]
+* Tested with WordPress 7.2
 
 = 2.1.0 =
 * New: Email Log screen — every email sent, to whom, when, and whether it was sent or failed, with filters and search.

@@ -14,6 +14,25 @@
 	function qs(el, sel) { return el.querySelector(sel); }
 	function qsa(el, sel) { return Array.prototype.slice.call(el.querySelectorAll(sel)); }
 
+	/* Monthly / yearly pricing switch */
+	function showPeriod(wrap, period) {
+		wrap.setAttribute('data-show', period);
+		qsa(wrap, '[data-mg-period]').forEach(function (b) {
+			b.setAttribute('aria-pressed', b.getAttribute('data-mg-period') === period ? 'true' : 'false');
+		});
+	}
+	function initPricing() {
+		qsa(document, '.mg-pricing-wrap').forEach(function (wrap) {
+			var bar = qs(wrap, '.mg-period-switch');
+			if (bar) { bar.hidden = false; showPeriod(wrap, 'month'); }
+		});
+	}
+	if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initPricing); } else { initPricing(); }
+	document.addEventListener('click', function (e) {
+		var btn = e.target.closest && e.target.closest('.mg-period-switch [data-mg-period]');
+		if (btn) { showPeriod(btn.closest('.mg-pricing-wrap'), btn.getAttribute('data-mg-period')); }
+	});
+
 	/* Password visibility */
 	document.addEventListener('click', function (e) {
 		var btn = e.target.closest && e.target.closest('[data-mg-toggle]');

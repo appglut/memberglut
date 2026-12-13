@@ -436,14 +436,14 @@ class MemberGlut_Shortcodes {
 	}
 
 	/**
-	 * [memberglut_plans group="" plans="" layout="" columns=""] — pricing table.
+	 * [memberglut_plans group="" plans="" layout="" columns="" toggle=""] — pricing table.
 	 *
 	 * @param array $atts Attributes.
 	 * @return string
 	 */
 	public static function plans( $atts = array() ) {
-		$a = shortcode_atts( array( 'group' => '', 'plans' => '', 'layout' => '', 'columns' => '', 'button' => '' ), $atts, 'memberglut_plans' );
-		MemberGlut_Assets::need( false );
+		$a = shortcode_atts( array( 'group' => '', 'plans' => '', 'layout' => '', 'columns' => '', 'button' => '', 'toggle' => '' ), $atts, 'memberglut_plans' );
+		$toggle = '' === $a['toggle'] ? (bool) memberglut_form_setting( 'pricing_toggle', false ) : wp_validate_boolean( 'no' === $a['toggle'] ? false : $a['toggle'] );
 		$user_id = get_current_user_id();
 		if ( $user_id ) {
 			MemberGlut_Cache::no_cache();
@@ -468,22 +468,49 @@ class MemberGlut_Shortcodes {
 				return strcmp( $x['group'], $y['group'] ) ?: ( $x['tier'] <=> $y['tier'] );
 			} );
 		}
-		$rows = array();
+		$rows  = array();
+		$count = array( 'month' => 0, 'year' => 0, '' => 0 );
 		foreach ( $plans as $p ) {
-			$rows[] = array( 'plan' => $p, 'button' => self::plan_button( $p, $user_id, $a['button'] ) );
+			$period = self::billing_period( $p );
+			++$count[ $period ];
+			$rows[] = array( 'plan' => $p, 'button' => self::plan_button( $p, $user_id, $a['button'] ), 'period' => $period );
 		}
+		// The switch needs something to switch between.
+		$toggle = $toggle && $count['month'] && $count['year'];
+		MemberGlut_Assets::need( $toggle );
 		$layout = in_array( $a['layout'], array( 'cards', 'compare', 'list' ), true ) ? $a['layout'] : memberglut_form_setting( 'pricing_layout', 'cards' );
 		$cols   = $a['columns'] ? max( 1, min( 4, (int) $a['columns'] ) ) : (int) memberglut_form_setting( 'pricing_columns', 3 );
+		// With the switch only one period shows at a time, so size the grid for the larger one.
+		$shown = $toggle ? max( $count['month'], $count['year'] ) + $count[''] : count( $rows );
 		return memberglut_get_template(
 			'pricing/table.php',
 			array(
 				'rows'     => $rows,
 				'layout'   => $layout,
-				'columns'  => min( $cols, max( 1, count( $rows ) ) ),
+				'columns'  => min( $cols, max( 1, $shown ) ),
+				'toggle'   => $toggle,
 				'features' => (bool) memberglut_form_setting( 'pricing_features', true ),
 				'dark'     => (bool) memberglut_form_setting( 'pricing_dark', false ),
 			)
 		);
+	}
+
+	/**
+	 * Which side of the monthly / yearly switch a plan belongs to.
+	 *
+	 * @param array $plan Plan.
+	 * @return string month, year or '' (always shown).
+	 */
+	private static function billing_period( $plan ) {
+		if ( 'paid' !== $plan['type'] || 'recurring' !== $plan['billing'] ) {
+			return '';
+		}
+		$length = (int) $plan['duration']['length'];
+		$unit   = $plan['duration']['unit'];
+		if ( 'month' === $unit && 1 === $length ) {
+			return 'month';
+		}
+		return ( ( 'year' === $unit && 1 === $length ) || ( 'month' === $unit && 12 === $length ) ) ? 'year' : '';
 	}
 
 	/**
