@@ -14,7 +14,7 @@ Sell memberships, take payments, protect content and manage user roles — all i
 
 MemberGlut turns your WordPress site into a membership site in minutes: sell free and paid plans, take payments, protect your content and give every member their own account page.
 
-📚 [Documentation](https://www.documentation.appglut.com/memberglut/) | 🎓 [Step-by-step tutorial](https://www.appglut.com/create-membership-site-wordpress/) | ⭐ [MemberGlut Pro](https://www.appglut.com/memberglut/) | 💬 [Support](https://wordpress.org/support/plugin/memberglut/)
+📚 [Documentation](https://www.documentation.appglut.com/memberglut/) | 🎓 [Step-by-step tutorial](https://www.appglut.com/create-membership-site-wordpress/) | ⭐ [MemberGlut Pro](https://www.appglut.com/memberglut/) | 💬 [Free support](https://wordpress.org/support/plugin/memberglut/) | 🛟 [Pro and extended support](https://www.appglut.com/support/)
 
 **In short:**
 
@@ -267,7 +267,8 @@ The free plugin is complete on its own. **MemberGlut Pro** is a paid add-on for 
 * [All features, free and Pro](https://www.documentation.appglut.com/documentation/memberglut-all-features/)
 * [Tutorial: how to create a membership site in WordPress](https://www.appglut.com/create-membership-site-wordpress/)
 * [MemberGlut Pro: features and licenses](https://www.appglut.com/memberglut/)
-* [Support forum](https://wordpress.org/support/plugin/memberglut/)
+* [Free support forum on WordPress.org](https://wordpress.org/support/plugin/memberglut/)
+* [Pro and extended support, and feature requests](https://www.appglut.com/support/)
 
 == Installation ==
 
@@ -280,6 +281,10 @@ The free plugin is complete on its own. **MemberGlut Pro** is a paid add-on for 
 = Is MemberGlut free? =
 
 Yes. Plans, payments, content restriction, member accounts, emails and the role editor are all in the free plugin, with no limit on plans or members.
+
+= Where do I get support? =
+
+For the free plugin, use the [support forum on WordPress.org](https://wordpress.org/support/plugin/memberglut/). For MemberGlut Pro, extended help and feature requests, use [AppGlut support](https://www.appglut.com/support/).
 
 = Is there a Pro version? =
 
