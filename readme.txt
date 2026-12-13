@@ -91,7 +91,7 @@ MemberGlut turns your WordPress site into a membership site in minutes: sell fre
 * Rule tester: see what any user would see on any URL
 * Administrators always keep access
 
-= 👤 Member Account Page =
+= 🏠 Member Account Page =
 
 * Dashboard with current memberships
 * Edit profile (with email change confirmation)
@@ -142,7 +142,7 @@ MemberGlut turns your WordPress site into a membership site in minutes: sell fre
 * Consent records with date and IP
 * Suggested privacy policy text
 
-= 👥 Members Management =
+= 📋 Members Management =
 
 * Members list with search, filters and bulk actions
 * Add members and give or remove plans by hand
@@ -154,7 +154,7 @@ MemberGlut turns your WordPress site into a membership site in minutes: sell fre
 * Export members to CSV
 * Turn existing users into members in one click
 
-= 🎭 Roles & Capabilities =
+= 🔑 Roles & Capabilities =
 
 * Create, edit, clone and delete roles
 * Add and remove capabilities
@@ -229,7 +229,7 @@ The free plugin is complete on its own. **MemberGlut Pro** is a paid add-on for 
 * Social login, two-factor and passwordless login
 * Invite codes, password policies and SMS verification
 
-**👥 Community**
+**💬 Community**
 
 * Member directory and profile pages
 * Private messages, notifications, groups and an activity wall
@@ -245,7 +245,7 @@ The free plugin is complete on its own. **MemberGlut Pro** is a paid add-on for 
 * WooCommerce member discounts, forums and affiliate plugins
 * Revenue reports (MRR, churn, lifetime value) and CSV member import
 
-👉 **[Get MemberGlut Pro](https://www.appglut.com/memberglut/#pricing)** | [Compare Free and Pro](https://www.appglut.com/memberglut/#compare) | [Pro documentation](https://www.documentation.appglut.com/memberglut-pro/)
+➡️ **[Get MemberGlut Pro](https://www.appglut.com/memberglut/#pricing)** | [Compare Free and Pro](https://www.appglut.com/memberglut/#compare) | [Pro documentation](https://www.documentation.appglut.com/memberglut-pro/)
 
 = 📚 Documentation and Links =
 
