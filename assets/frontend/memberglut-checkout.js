@@ -11,10 +11,16 @@
 
 	function qs(el, sel) { return el.querySelector(sel); }
 	function qsa(el, sel) { return Array.prototype.slice.call(el.querySelectorAll(sel)); }
-	function postJSON(path, body) {
+	/**
+	 * byKey: the endpoint is authorized by the payment key, so the REST nonce is left out. Registration logs a new buyer
+	 * in, and WordPress then rejects the nonce this page was given as a visitor (403 rest_cookie_invalid_nonce).
+	 */
+	function postJSON(path, body, byKey) {
+		var headers = { 'Content-Type': 'application/json' };
+		if (!byKey) { headers['X-WP-Nonce'] = (window.memberglutFront || {}).nonce || ''; }
 		return fetch(cfg.rest + path, {
 			method: 'POST', credentials: 'same-origin',
-			headers: { 'Content-Type': 'application/json', 'X-WP-Nonce': (window.memberglutFront || {}).nonce || '' },
+			headers: headers,
 			body: JSON.stringify(body)
 		}).then(function (r) { return r.json().then(function (d) { if (!r.ok) { throw d; } return d; }); });
 	}
@@ -142,12 +148,17 @@
 		var e = qs(area, '.mg-pay-error');
 		e.textContent = msg || i18n.failed;
 	}
-	function poll(payment, key, tries) {
-		return postJSON('status', { payment: payment, key: key }).then(function (d) {
+	/**
+	 * Wait until the site has recorded the payment. The buyer has already paid here, so if the check fails or takes too
+	 * long go to the return URL, which checks the payment on the server: never stay on "Processing…".
+	 */
+	function poll(payment, key, returnUrl, tries) {
+		function leave() { window.location.href = returnUrl; }
+		return postJSON('status', { payment: payment, key: key }, true).then(function (d) {
 			if (d.status === 'completed' && d.redirect) { window.location.href = d.redirect; return; }
-			if (tries > 0) { return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return poll(payment, key, tries - 1); }); }
-			window.location.reload();
-		});
+			if (tries > 0) { return new Promise(function (r) { setTimeout(r, 1500); }).then(function () { return poll(payment, key, returnUrl, tries - 1); }); }
+			leave();
+		}).catch(leave);
 	}
 
 	function payStripe(form, c, res) {
@@ -178,7 +189,7 @@
 						payError(area, r.error.message);
 						return;
 					}
-					poll(res.payment, key, 8);
+					poll(res.payment, key, c.return_url, 8);
 				});
 			});
 		}).catch(function () { payError(area, i18n.stripeError); });
@@ -188,7 +199,7 @@
 		var area = lockForm(form);
 		var src = 'https://www.paypal.com/sdk/js?client-id=' + encodeURIComponent(c.client_id) + '&currency=' + encodeURIComponent(c.currency) + (c.type === 'subscription' ? '&vault=true&intent=subscription' : '&intent=capture');
 		var base = { payment: c.payment, key: c.key };
-		function call(op, extra) { return postJSON('paypal', Object.assign({ op: op }, base, extra || {})); }
+		function call(op, extra) { return postJSON('paypal', Object.assign({ op: op }, base, extra || {}), true); }
 		function done(d) { if (d.redirect) { window.location.href = d.redirect; } else { window.location.href = c.return_url; } }
 		loadScript(src).then(function () {
 			var opts = { style: { layout: 'vertical', label: c.type === 'subscription' ? 'subscribe' : 'pay' }, onError: function (err) { payError(area, err && err.message); }, onCancel: function () { payError(area, i18n.failed); } };

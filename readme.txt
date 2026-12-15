@@ -3,7 +3,7 @@ Contributors: appglut
 Tags: membership, subscriptions, content restriction, paywall, user roles
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.2.2
+Stable tag: 2.2.3
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -358,6 +358,11 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 
 == Changelog ==
 
+= 2.2.3 =
+* Fix: after a new visitor paid by card (Stripe), the page stayed on “Processing…” although the payment went through. The sign-up logs the buyer in, and the payment check was then refused (403 rest_cookie_invalid_nonce).
+* Fix: new visitors paying with PayPal could not finish the checkout, for the same reason.
+* Change: if the payment check fails, the buyer goes on to the Thank You page, where the payment is confirmed, instead of waiting.
+
 = 2.2.2 =
 * New: MemberGlut logo and admin menu icon
 * New: members without a picture show their initials instead of a placeholder figure
@@ -419,6 +424,9 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.3 =
+Important fix: new members who paid by card stayed on “Processing…”, and new members could not pay with PayPal.
 
 = 2.2.2 =
 New logo and icons, initials for members without a picture, and a working “Upgrade to Pro” link.
