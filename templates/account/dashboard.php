@@ -8,6 +8,7 @@
  * @var array[] $subs    Current memberships (see MemberGlut_Account::subscriptions()).
  * @var array   $tabs    Enabled tabs.
  * @var string  $pricing Pricing page URL.
+ * @var string  $member_number Membership number, empty when Membership numbers is off (not set in templates from before 2.2.4).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -18,6 +19,14 @@ defined( 'ABSPATH' ) || exit;
 	echo esc_html( sprintf( __( 'Hello, %s', 'memberglut' ), $user->first_name ? $user->first_name : $user->display_name ) );
 	?>
 </h2>
+<?php if ( ! empty( $member_number ) ) : ?>
+	<p class="mg-muted mg-member-number">
+		<?php
+		/* translators: %s: membership number, for example MG-00042 */
+		echo esc_html( sprintf( __( 'Membership number: %s', 'memberglut' ), $member_number ) );
+		?>
+	</p>
+<?php endif; ?>
 <?php if ( $subs ) : ?>
 	<div class="mg-cards">
 		<?php foreach ( $subs as $memberglut_row ) : ?>

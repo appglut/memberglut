@@ -42,11 +42,17 @@ class MemberGlut_Members {
 		$spent = "(SELECT COALESCE(SUM(p.amount - p.refunded_amount),0) FROM `{$pay}` p WHERE p.user_id = u.ID AND p.status IN ('completed','refunded'))";
 		$acct  = $wpdb->prepare( "(SELECT meta_value FROM {$wpdb->usermeta} m WHERE m.user_id = u.ID AND m.meta_key = %s LIMIT 1)", MemberGlut_Approval::META );
 		$last  = $wpdb->prepare( "(SELECT meta_value FROM {$wpdb->usermeta} m2 WHERE m2.user_id = u.ID AND m2.meta_key = %s LIMIT 1)", 'memberglut_last_login' );
+		$mno   = $wpdb->prepare( "(SELECT meta_value FROM {$wpdb->usermeta} m3 WHERE m3.user_id = u.ID AND m3.meta_key = %s LIMIT 1)", MemberGlut_Member_Numbers::META );
 		$where = array( "s.status != 'abandoned'" );
 		$search = '';
 		if ( ! empty( $f['search'] ) ) {
 			$like   = '%' . $wpdb->esc_like( $f['search'] ) . '%';
 			$search = $wpdb->prepare( '(u.display_name LIKE %s OR u.user_email LIKE %s OR u.user_login LIKE %s)', $like, $like, $like );
+			// A membership number (MG-00042, or just 42) finds that member.
+			$digits = preg_replace( '/\D+/', '', (string) $f['search'] );
+			if ( MemberGlut_Member_Numbers::enabled() && '' !== $digits && strlen( $digits ) <= 12 ) {
+				$search = '(' . substr( $search, 1, -1 ) . $wpdb->prepare( ' OR u.ID IN (SELECT nm.user_id FROM ' . $wpdb->usermeta . ' nm WHERE nm.meta_key = %s AND nm.meta_value = %s)', MemberGlut_Member_Numbers::META, (string) (int) $digits ) . ')';
+			}
 			$where[] = $search;
 		}
 		if ( ! empty( $f['status'] ) ) {
@@ -75,7 +81,7 @@ class MemberGlut_Members {
 			$where[] = $sub_ids ? 's.id IN (' . implode( ',', array_map( 'intval', $sub_ids ) ) . ')' : '1=0';
 		}
 		$sql = "SELECT s.id, s.user_id, s.plan_id, s.status, s.start_date, s.expires_at, s.next_payment_at, s.trial_ends_at, s.gateway, s.gateway_subscription_id, s.source, s.created_at,
-				u.display_name, u.user_email, u.user_login, u.user_registered, {$spent} AS total_spent, {$acct} AS account_status, {$last} AS last_login
+				u.display_name, u.user_email, u.user_login, u.user_registered, {$spent} AS total_spent, {$acct} AS account_status, {$last} AS last_login, {$mno} AS member_no
 			FROM `{$subs}` s JOIN {$wpdb->users} u ON u.ID = s.user_id WHERE " . implode( ' AND ', $where );
 
 		// Accounts waiting for approval that have no subscription at all.
@@ -92,7 +98,7 @@ class MemberGlut_Members {
 				$aw[] = 'u.ID IN (' . implode( ',', array_map( 'intval', $user_ids ) ) . ')';
 			}
 			$sql .= " UNION ALL SELECT -u.ID AS id, u.ID AS user_id, 0 AS plan_id, 'pending' AS status, u.user_registered AS start_date, NULL AS expires_at, NULL AS next_payment_at, NULL AS trial_ends_at, '' AS gateway, '' AS gateway_subscription_id, 'registration' AS source, u.user_registered AS created_at,
-				u.display_name, u.user_email, u.user_login, u.user_registered, {$spent} AS total_spent, pm.meta_value AS account_status, {$last} AS last_login
+				u.display_name, u.user_email, u.user_login, u.user_registered, {$spent} AS total_spent, pm.meta_value AS account_status, {$last} AS last_login, {$mno} AS member_no
 				FROM {$wpdb->users} u JOIN {$wpdb->usermeta} pm ON pm.user_id = u.ID WHERE " . implode( ' AND ', $aw );
 		}
 		return $sql;
@@ -152,6 +158,7 @@ class MemberGlut_Members {
 			'account_status' => $r['account_status'] ? $r['account_status'] : 'approved',
 			'approved'       => ! in_array( $r['account_status'], array( 'pending_email', 'pending_admin', 'rejected' ), true ),
 			'account_only'   => (int) $r['id'] < 0,
+			'member_number'  => MemberGlut_Member_Numbers::enabled() ? MemberGlut_Member_Numbers::format( isset( $r['member_no'] ) ? $r['member_no'] : 0 ) : '',
 		);
 	}
 
@@ -234,6 +241,7 @@ class MemberGlut_Members {
 				'avatar'     => get_avatar_url( $user_id, array( 'size' => 128 ) ),
 				'is_admin'   => user_can( $user, 'manage_options' ),
 				'edit_url'   => get_edit_user_link( $user_id ),
+				'member_number' => MemberGlut_Member_Numbers::get( $user_id ),
 			),
 			'account_status' => MemberGlut_Approval::status( $user_id ),
 			'ltv'            => round( $spent, 2 ),
@@ -588,6 +596,10 @@ class MemberGlut_Members {
 		foreach ( $fields as $field ) {
 			$cols[] = $field['label'];
 		}
+		$numbered = MemberGlut_Member_Numbers::enabled();
+		if ( $numbered ) {
+			array_splice( $cols, 2, 0, array( 'Member number' ) ); // After User ID; only when the feature is on, so the file is unchanged otherwise.
+		}
 		$cols = apply_filters( 'memberglut_member_export_columns', $cols );
 
 		nocache_headers();
@@ -627,6 +639,9 @@ class MemberGlut_Members {
 					$user ? $user->user_registered : '',
 					is_array( $consents ) && $consents ? end( $consents )['time'] : '',
 				);
+				if ( $numbered ) {
+					array_splice( $line, 2, 0, array( $r['member_number'] ) );
+				}
 				foreach ( $fields as $field ) {
 					$v      = get_user_meta( $r['user_id'], $field['key'], true );
 					$line[] = is_array( $v ) ? implode( ', ', $v ) : $v;

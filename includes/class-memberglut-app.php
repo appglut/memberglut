@@ -264,6 +264,7 @@ class MemberGlut_App {
 			'dashboard_url' => admin_url( 'index.php' ),
 			'version'       => MEMBERGLUT_VERSION,
 			'pro'           => memberglut_is_pro_active(),
+			'member_numbers' => MemberGlut_Member_Numbers::enabled(),
 			'screen'        => ! empty( $extra['screen'] ) ? sanitize_key( $extra['screen'] ) : '',
 			'lookups'       => MemberGlut_Lookups::all(),
 			'rtl'           => is_rtl(),

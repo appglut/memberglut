@@ -220,6 +220,7 @@ function MemberDetail() {
             "@",
             u.username
           ] }),
+          u.member_number && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: u.member_number }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: sprintf(__("Registered %s", "memberglut"), date(u.registered)) })
         ] })
       ] }),
@@ -251,6 +252,7 @@ function MemberDetail() {
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-card-title", children: __("Profile", "memberglut") }),
           /* @__PURE__ */ jsxRuntimeExports.jsx(Descriptions, { column: 1, size: "small", className: "mg-desc", items: [
             { label: __("User ID", "memberglut"), children: u.id },
+            ...u.member_number ? [{ label: __("Membership number", "memberglut"), children: /* @__PURE__ */ jsxRuntimeExports.jsx("b", { children: u.member_number }) }] : [],
             { label: __("Roles", "memberglut"), children: u.roles.map((r) => /* @__PURE__ */ jsxRuntimeExports.jsx(Tag, { bordered: false, children: r }, r)) },
             { label: __("Registered", "memberglut"), children: date(u.registered) },
             { label: __("Last login", "memberglut"), children: u.last_login ? fromNow(u.last_login) : "—" },

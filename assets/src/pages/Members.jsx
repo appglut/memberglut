@@ -196,6 +196,7 @@ function Members() {
           <div>
             <a href={link('member_detail', { user: r.user_id })} className="mg-strong-link">{r.name}</a>
             <div className="mg-muted">{r.email}</div>
+            {r.member_number && <div className="mg-muted mg-member-no">{r.member_number}</div>}
             {rowActions(r)}
           </div>
         </div>
@@ -287,7 +288,7 @@ function Members() {
         ) : (
           <div className="mg-table-toolbar">
             <div className="mg-table-toolbar-left">
-              <Input allowClear prefix={<FontAwesomeIcon icon={faMagnifyingGlass} />} placeholder={__( 'Search name, email or username…', 'memberglut' )} value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} style={{ width: 300 }} />
+              <Input allowClear prefix={<FontAwesomeIcon icon={faMagnifyingGlass} />} placeholder={(typeof memberglut_admin !== 'undefined' && memberglut_admin.member_numbers) ? __( 'Search name, email, username or member number…', 'memberglut' ) : __( 'Search name, email or username…', 'memberglut' )} value={search} onChange={(e) => { setSearch(e.target.value); setPage(1); }} style={{ width: 300 }} />
               <Select allowClear placeholder={__( 'All plans', 'memberglut' )} value={plan} onChange={(v) => { setPlan(v || null); setPage(1); }} options={planOptions()} style={{ width: 170 }} />
               <Select allowClear placeholder={__( 'All payment methods', 'memberglut' )} value={gateway} onChange={(v) => { setGateway(v || null); setPage(1); }} options={Object.entries(GATEWAY).map(([value, label]) => ({ value, label }))} style={{ width: 200 }} />
             </div>

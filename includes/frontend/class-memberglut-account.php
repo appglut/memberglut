@@ -362,10 +362,11 @@ class MemberGlut_Account {
 		return memberglut_get_template(
 			'account/dashboard.php',
 			array(
-				'user'    => $user,
-				'subs'    => $subs,
-				'tabs'    => self::tabs( $user->ID ),
-				'pricing' => memberglut_page_url( 'pricing' ),
+				'user'          => $user,
+				'subs'          => $subs,
+				'tabs'          => self::tabs( $user->ID ),
+				'pricing'       => memberglut_page_url( 'pricing' ),
+				'member_number' => MemberGlut_Member_Numbers::get( $user->ID ),
 			)
 		);
 	}

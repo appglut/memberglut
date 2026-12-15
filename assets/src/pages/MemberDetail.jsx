@@ -166,7 +166,7 @@ function MemberDetail() {
         <div className="mg-member-hero-main">
           <div className="mg-page-title">{u.name} {m.account_status === 'rejected' && <Tag color="red" bordered={false}>{__( 'Rejected', 'memberglut' )}</Tag>}</div>
           <div className="mg-member-meta">
-            <span>{u.email}</span><span>@{u.username}</span><span>{sprintf( __( 'Registered %s', 'memberglut' ), date(u.registered) )}</span>
+            <span>{u.email}</span><span>@{u.username}</span>{u.member_number && <span>{u.member_number}</span>}<span>{sprintf( __( 'Registered %s', 'memberglut' ), date(u.registered) )}</span>
           </div>
         </div>
         <div className="mg-page-actions">
@@ -203,6 +203,7 @@ function MemberDetail() {
             <div className="mg-card-title">{__( 'Profile', 'memberglut' )}</div>
             <Descriptions column={1} size="small" className="mg-desc" items={[
               { label: __( 'User ID', 'memberglut' ), children: u.id },
+              ...(u.member_number ? [{ label: __( 'Membership number', 'memberglut' ), children: <b>{u.member_number}</b> }] : []),
               { label: __( 'Roles', 'memberglut' ), children: u.roles.map((r) => <Tag key={r} bordered={false}>{r}</Tag>) },
               { label: __( 'Registered', 'memberglut' ), children: date(u.registered) },
               { label: __( 'Last login', 'memberglut' ), children: u.last_login ? fromNow(u.last_login) : '—' },

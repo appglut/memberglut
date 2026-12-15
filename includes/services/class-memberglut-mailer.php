@@ -199,6 +199,7 @@ class MemberGlut_Mailer {
 			'{first_name}'          => __( 'First name', 'memberglut' ),
 			'{last_name}'           => __( 'Last name', 'memberglut' ),
 			'{username}'            => __( 'Username', 'memberglut' ),
+			'{member_number}'       => __( 'Membership number (when Membership numbers is on)', 'memberglut' ),
 			'{user_email}'          => __( 'Member email', 'memberglut' ),
 			'{plan_name}'           => __( 'Plan name', 'memberglut' ),
 			'{plan_price}'          => __( 'Plan price', 'memberglut' ),

@@ -72,6 +72,7 @@ final class MemberGlut_Plugin {
 			'MemberGlut_Roles_Service',
 			'MemberGlut_Subscription_Service',
 			'MemberGlut_Members',
+			'MemberGlut_Member_Numbers',
 			'MemberGlut_Mailer',
 			'MemberGlut_Mail_Log',
 			'MemberGlut_Email_Triggers',

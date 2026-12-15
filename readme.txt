@@ -3,7 +3,7 @@ Contributors: appglut
 Tags: membership, subscriptions, content restriction, paywall, user roles
 Requires at least: 6.2
 Tested up to: 7.2
-Stable tag: 2.2.3
+Stable tag: 2.2.4
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -152,6 +152,7 @@ MemberGlut turns your WordPress site into a membership site in minutes: sell fre
 * Full activity history for every member
 * Send an email to members of chosen plans
 * Export members to CSV
+* Membership numbers: a unique, formatted ID for every member (such as MG-00042), shown in My Account and the admin, found by the Members search and available in emails
 * Turn existing users into members in one click
 
 = 🔑 Roles & Capabilities =
@@ -358,6 +359,10 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 
 == Changelog ==
 
+= 2.2.4 =
+* New: Membership numbers (Settings › Member account). Every member gets a unique, formatted ID such as MG-00042: choose the prefix, the number of digits and the first number. It shows on the member's My Account page, on the member's page and in the Members list, the Members search finds a member by number, the CSV export gets a "Member number" column, and emails can use the {member_number} tag.
+* New: Members who already exist are numbered by sign-up date when you switch it on; new members get a number when they register or are added.
+
 = 2.2.3 =
 * Fix: after a new visitor paid by card (Stripe), the page stayed on “Processing…” although the payment went through. The sign-up logs the buyer in, and the payment check was then refused (403 rest_cookie_invalid_nonce).
 * Fix: new visitors paying with PayPal could not finish the checkout, for the same reason.
@@ -424,6 +429,9 @@ Used when Turnstile is chosen in Global Settings › Captcha. The script is load
 * Initial release.
 
 == Upgrade Notice ==
+
+= 2.2.4 =
+New: Membership numbers, a unique ID such as MG-00042 for every member (off until you switch it on in Settings).
 
 = 2.2.3 =
 Important fix: new members who paid by card stayed on “Processing…”, and new members could not pay with PayPal.

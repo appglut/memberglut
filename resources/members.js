@@ -182,6 +182,7 @@ function Members() {
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("a", { href: link("member_detail", { user: r.user_id }), className: "mg-strong-link", children: r.name }),
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-muted", children: r.email }),
+          r.member_number && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mg-muted mg-member-no", children: r.member_number }),
           rowActions(r)
         ] })
       ] })
@@ -270,7 +271,7 @@ function Members() {
         /* @__PURE__ */ jsxRuntimeExports.jsx(Button, { type: "text", className: "mg-bulk-clear", icon: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faXmark }), onClick: () => setSelected([]), children: __("Clear", "memberglut") })
       ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-table-toolbar", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mg-table-toolbar-left", children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx(Input, { allowClear: true, prefix: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faMagnifyingGlass }), placeholder: __("Search name, email or username…", "memberglut"), value: search, onChange: (e) => {
+          /* @__PURE__ */ jsxRuntimeExports.jsx(Input, { allowClear: true, prefix: /* @__PURE__ */ jsxRuntimeExports.jsx(FontAwesomeIcon, { icon: faMagnifyingGlass }), placeholder: typeof memberglut_admin !== "undefined" && memberglut_admin.member_numbers ? __("Search name, email, username or member number…", "memberglut") : __("Search name, email or username…", "memberglut"), value: search, onChange: (e) => {
             setSearch(e.target.value);
             setPage(1);
           }, style: { width: 300 } }),
